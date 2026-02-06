@@ -4,11 +4,12 @@
 #include <iostream>
 #include <algorithm>
 #include <sstream>
+#include <random>
 
 typedef long double ld;
 #define PRINT(x) std::cout << x << std::endl;
 
-bool isWhiteSpace(char c) { return c == '\n'; }
+bool isWhiteSpace(char c) { return c == '\n' || c == ' '; }
 
 void removeWhiteSpaces(std::string &str)
 {
@@ -16,14 +17,25 @@ void removeWhiteSpaces(std::string &str)
     str.erase(it, str.end());
 }
 
+std::string generateRandomId()
+{
+    static std::mt19937_64 rng(std::random_device{}());  // get random number generator with seed from the system
+    static std::uniform_int_distribution<uint64_t> dist; // convert the bits from rng into a value in the range [0, 2^64 - 1]
+    uint64_t randomValue = dist(rng);                    // get a random value
+    std::ostringstream ss;
+    ss << "id_";
+    ss << std::hex << randomValue; // convert to hexa and append to id_
+    return ss.str();
+}
+
 class GraphicsObject
 {
 protected:
     std::string id = "Default";
-    ld x, y;
-    std::string fill;
-    std::string stroke;
-    ld strokeWidth;
+    ld x = 0, y = 0;
+    std::string fill = "#000000";
+    std::string stroke = "none";
+    ld strokeWidth = 1;
 
 public:
     virtual void print()
@@ -35,8 +47,10 @@ public:
     void setY(ld y) { this->y = y; }
     void setStyle(std::string style)
     {
+        removeWhiteSpaces(style);
         std::string property;
-        while (std::getline(std::stringstream(style), property, ';'))
+        std::stringstream styleBuff(style);
+        while (std::getline(styleBuff, property, ';'))
         {
             std::string propName, propValue;
             std::stringstream propBuff(property);
@@ -45,7 +59,7 @@ public:
             if (propName == "fill")
                 setFill(propValue);
             if (propName == "stroke-width")
-                setStrokeWidth(stol(propValue));
+                setStrokeWidth(std::stold(propValue));
             if (propName == "stroke")
                 setStroke(propValue);
         }
@@ -64,16 +78,24 @@ public:
     Circle(std::string xml)
     {
         removeWhiteSpaces(xml);
-        std::stringstream ss(xml);
-        std::string property;
-        while (ss >> property)
+        int i = 0;
+        int start = 0;
+        while (i < xml.size())
         {
+            start = i;
+            while (i < xml.size() && xml[i] != '=')
+                i++;
+
             std::string propName, propValue;
-            std::stringstream propBuff(property);
-            std::getline(propBuff, propName, '=');
-            std::getline(propBuff, propValue, '=');
-            propValue.erase(0, 1);
-            propValue.erase(propValue.size() - 1);
+            propName = xml.substr(start, i - start);
+
+            i += 2;
+            start = i;
+            while (i < xml.size() && xml[i] != '"' && xml[i] != '\'')
+                i++;
+            propValue = xml.substr(start, i - start);
+            i++;
+            start = i;
             std::cout << "Prop name is " << propName << " and prop value is " << propValue << std::endl;
             if (propName == "id")
                 this->setId(propValue);
@@ -92,6 +114,8 @@ public:
             if (propName == "stroke-width")
                 this->setStrokeWidth(std::stold(propValue));
         }
+        if (this->id == "Default")
+            this->setId(generateRandomId());
     }
     void print() override
     {
@@ -100,43 +124,6 @@ public:
     }
     void setRadius(ld r) { this->radius = r; }
 };
-
-// Circle *getCircle(std::string xml)
-// {
-
-//     Circle *circle = new Circle;
-//     removeWhiteSpaces(xml);
-//     std::stringstream ss(xml);
-//     std::string property;
-//     while (ss >> property)
-//     {
-//         std::string propName, propValue;
-//         std::stringstream propBuff(property);
-//         std::getline(propBuff, propName, '=');
-//         std::getline(propBuff, propValue, '=');
-//         propValue.erase(0, 1);
-//         propValue.erase(propValue.size() - 1);
-//         std::cout << "Prop name is " << propName << " and prop value is " << propValue << std::endl;
-//         if (propName == "id")
-//             circle->setId(propValue);
-//         if (propName == "cx")
-//             circle->setX(std::stold(propValue));
-//         if (propName == "cy")
-//             circle->setY(std::stold(propValue));
-//         if (propName == "r")
-//             circle->setRadius(std::stold(propValue));
-//         if (propName == "style")
-//             circle->setStyle(propValue);
-//         if (propName == "fill")
-//             circle->setFill(propValue);
-//         if (propName == "stroke")
-//             circle->setStroke(propValue);
-//         if (propName == "stroke-width")
-//             circle->setStrokeWidth(std::stold(propValue));
-//     }
-//     circle->print();
-//     return circle;
-// }
 
 bool readSvgXml(const std::string &path)
 {
@@ -151,10 +138,14 @@ bool readSvgXml(const std::string &path)
     bool ongoing = false;
     while (std::getline(file, line))
     {
-        if (line.find("<circle") != line.npos)
+        if (line.find("<") != line.npos && line.find("svg") == line.npos)
         {
+            int i = line.find("<");
+            while (i < line.size() && line[i] != ' ')
+                i++;
+            std::string shape = line.substr(line.find("<") + 1, i - line.find("<") - 1);
+            line.erase(line.find("<"), i - line.find("<"));
             ongoing = true;
-            line.erase(line.find("<circle"), 7);
         }
         if (ongoing && line.find("/>") != line.npos)
         {
