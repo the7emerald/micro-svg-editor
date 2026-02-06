@@ -24,4 +24,17 @@
 
 
 ## TODO
-- add lower upper case checks (Circle and circle : both work in xml)
+- add lower upper case checks
+
+
+
+## My knowedge
+
+- Qpainter : renderer hints: tells how to render like which modes like aliasing, antialiasing etc. to use
+- antialiasing vs aliasing: Aliasing is a digital image artifact that causes jagged, pixelated edges ("jaggies") or moiré patterns, resulting from undersampling high-frequency details. Anti-aliasing is a collection of techniques used to minimize these, creating smoother, more realistic images by blending edge pixels with the background or by increasing rendering resolution
+
+
+- use init method and not costuctor in graphics object as it wants to call a function of its child so the child needs to get constructed completely
+- we cant use the child ovveriredn functions from isnide the ocnstutcor of the parent class as the child class is not yet fully constructed at that time and it can lead to undefined behavior. The virtual function mechanism relies on the vtable, which is set up during the construction of the object. If you call a virtual function from the constructor of a base class, it will not call the overridden version in the derived class because the derived class's constructor has not yet been executed, and its vtable has not been set up. This can lead to unexpected results or crashes if the base class's constructor calls a virtual function that is meant to be overridden in the derived class. Therefore, it's generally recommended to avoid calling virtual functions from constructors and instead use an initialization method that can be called after the object is fully constructed.
+
+- when i retun back the uniqe ptr vector : ideally they cant be copied but returning them is kind of calling the `move` function and thus it moves the owenrhsip to the return vector i.e. to the drawing areas vector

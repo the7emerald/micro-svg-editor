@@ -39,10 +39,10 @@
      inkscape:groupmode="layer"
      id="layer1">
     <circle
-       style="fill:#ff0000;stroke-width:0.264583"
+       style="fill:#ff0000;stroke:none;stroke-width:1"
        id="path1"
-       cx="119.80678"
-       cy="120.98135"
+       cx="0"
+       cy="0"
        r="50.828815" />
   </g>
 </svg>
