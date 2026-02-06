@@ -7,3 +7,8 @@
    ```bash
    ./run.sh
    ```
+
+3. Run the project in debug mode:
+   ```bash
+   ./run.sh true
+   ```

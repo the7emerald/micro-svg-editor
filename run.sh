@@ -1,8 +1,16 @@
 #!/usr/bin/env bash
 set -e
+debugMode=$1
 
-APP=Assignment1
+APP=A1
 
-cmake -S . -B build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build
+
+if [ "$debugMode" = true ]; then
+echo "Running in debug mode"
+gdb -tui ./build/$APP
+else 
+echo "Running in normal mode"
 ./build/$APP
+fi
