@@ -1,7 +1,7 @@
 <svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
-  <rect id="d" x="000" y="000" width="200" height="200" fill="yellow" stroke="black" stroke-width="4" />
-  <rect id="d" x="000" y="000" ry="50.56" rx="50" width="200" height="200" fill="green" stroke="black" stroke-width="4" />
-  <circle cx="100" cy="100" r="100" fill="blue" stroke="red" stroke-width="10" />
+  <rect id="d" x="000" y="000" width="200" height="200" fill=" yellow" stroke="black" stroke-width="4" />
+  <rect id="d" x="000" y="000" ry="50.56" rx="50 " width="200" height="200" fill="green" stroke="black" stroke-width="4" />
+  <circle cx="100" cy="100" r="100" fill="blue " stroke="red" stroke-width="10" />
   <path d="M 100,350 Q 200,100 350,350" stroke="black" fill="cyan" stroke-width="5"/>
      
       <rect
@@ -13,8 +13,8 @@
        y="84.233902"
        ry="45.437285"  />
        <path
-       style="fill:#0073ff;stroke:#376737;stroke-width:2.465"
+       style="fill:#0073ff;stroke:#376737; stroke-width:2.465"
        id="path5"
        d ="M 126.51864,70.474576 94.228771,39.819212 104.63216,-3.4723137 147.32542,-16.108476 179.61528,14.546888 169.21189,57.838414 Z"/>
-       <!-- <polygon points="50,10 0,190 100,190 200,200 300,300 100,100" fill="lime" stroke="red" /> -->
+       <polygon points="50,10 0,190 100,190 200,200 300,300 100,100" fill="lime" stroke="red" />
 </svg> 

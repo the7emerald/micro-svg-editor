@@ -15,11 +15,18 @@
 typedef long double ld;
 #define PRINT(x) std::cout << x << std::endl;
 
-bool isWhiteSpace(char c) { return c == '\n' || c == ' '; }
+bool isEndline(char c) { return c == '\n'; }
+bool isSpace(char c) { return c == ' '; }
 
-void removeWhiteSpaces(std::string &str)
+void removeEndline(std::string &str)
 {
-    auto it = std::remove_if(str.begin(), str.end(), isWhiteSpace);
+    auto it = std::remove_if(str.begin(), str.end(), isEndline);
+    str.erase(it, str.end());
+}
+
+void removeSpaces(std::string &str)
+{
+    auto it = std::remove_if(str.begin(), str.end(), isSpace);
     str.erase(it, str.end());
 }
 
@@ -51,18 +58,23 @@ protected:
 public:
     void init(std::string xml)
     {
-        removeWhiteSpaces(xml);
+        removeEndline(xml);
         int i = 0;
         int start = 0;
         while (i < xml.size())
         {
-            start = i;
-            while (i < xml.size() && xml[i] != '=')
+            while (i < xml.size() && xml[i] == ' ')
                 i++;
-
+            start = i;
+            while (i < xml.size() && xml[i] != '=' && xml[i] != ' ')
+                i++;
+            if (i == xml.size()) // no spaces for propValue:error
+                break;
             std::string propName, propValue;
             propName = xml.substr(start, i - start);
 
+            while (i < xml.size() && xml[i] == ' ')
+                i++;
             i += 2;
             start = i;
             while (i < xml.size() && xml[i] != '"' && xml[i] != '\'')
@@ -125,7 +137,8 @@ public:
     void setY(ld y) { this->y = y; }
     void setStyle(std::string style)
     {
-        removeWhiteSpaces(style);
+        removeEndline(style);
+        removeSpaces(style);
         std::string property;
         std::stringstream styleBuff(style);
         while (std::getline(styleBuff, property, ';'))
@@ -314,31 +327,22 @@ private:
 public:
     Path(std::string xml)
     {
-        setPathParams(extractPathParams(xml));
         init(xml);
     }
 
-    std::string extractPathParams(std::string xml)
+    bool setPropValuePair(std::string propName, std::string propValue) override
     {
-        std::regex r("\\sd\\s*=\\s*\"([^\"]*)\"");
-        std::smatch m;
-        if (std::regex_search(xml, m, r))
-        {
-            PRINT("got");
-            PRINT(m[1]);
-            return m[1];
-        }
-        return "";
-    }
-
-    void setPathParams(std::string propValue)
-    {
+        if (propName != "d")
+            return false;
         int i = 0;
         int start = 0;
         int cnt = 0;
         char moveType = ' ';
         while (i < propValue.size())
         {
+            while (i < propValue.size() && propValue[i] == ' ') // take care of "M 80" and "M   80"
+                i++;
+            start = i;
             while (i < propValue.size() && propValue[i] != ' ' && propValue[i] != ',')
                 i++;
             std::string attribute = propValue.substr(start, i - start);
@@ -358,7 +362,7 @@ public:
                 moveType = 'L';
                 moves.push_back(std::make_unique<PathMove>('L'));
             }
-            else if(attribute == "Z")
+            else if (attribute == "Z")
             {
                 moves.push_back(std::make_unique<PathMove>('Z'));
             }
@@ -382,13 +386,13 @@ public:
             start = i;
             continue;
         }
+        return true;
     }
 
     void print() override
     {
         GraphicsObject::print();
         std::cout << "I am a path" << std::endl;
-        // std::cout << "Radius: " << this->r << std::endl;
     }
 
     void draw(QPainter &painter) override
@@ -411,6 +415,7 @@ public:
         painter.drawPath(path);
     }
 };
+
 
 std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path, std::pair<ld, ld> &svgSize)
 {

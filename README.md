@@ -25,7 +25,8 @@
 
 ## TODO
 - add lower upper case checks
-
+- path currently supports only M, L, Q and Z commands but there are more commands like C, S, H, V etc. that can be added to make it more robust
+- add more attributes to the objects like fill, stroke, stroke-width etc. and parse them
 
 
 ## My knowedge
@@ -38,3 +39,7 @@
 - we cant use the child ovveriredn functions from isnide the ocnstutcor of the parent class as the child class is not yet fully constructed at that time and it can lead to undefined behavior. The virtual function mechanism relies on the vtable, which is set up during the construction of the object. If you call a virtual function from the constructor of a base class, it will not call the overridden version in the derived class because the derived class's constructor has not yet been executed, and its vtable has not been set up. This can lead to unexpected results or crashes if the base class's constructor calls a virtual function that is meant to be overridden in the derived class. Therefore, it's generally recommended to avoid calling virtual functions from constructors and instead use an initialization method that can be called after the object is fully constructed.
 
 - when i retun back the uniqe ptr vector : ideally they cant be copied but returning them is kind of calling the `move` function and thus it moves the owenrhsip to the return vector i.e. to the drawing areas vector
+
+
+- path parsing-- remove whitepace se dikkat aa rhi thi as voh d attirbute ki value mess up kr rha tha
+- so i edited the main parser to skip whitepsaces manually and thus now it doesnt mess up the strings
