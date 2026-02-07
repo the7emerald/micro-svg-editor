@@ -10,7 +10,6 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QDebug>
-#include <regex>
 
 typedef long double ld;
 #define PRINT(x) std::cout << x << std::endl;
@@ -481,6 +480,64 @@ public:
     }
 };
 
+class Text : public GraphicsObject
+{
+private:
+    ld fontSize;
+    std::string text;
+
+public:
+    Text(std::string xml, std::string textData)
+    {
+        init(xml);
+        setText(textData);
+    }
+
+    bool setPropValuePair(std::string propName, std::string propValue) override
+    {
+        if (propName == "font-size")
+            this->setFontSize(std::stold(propValue));
+        else if (propName == "x")
+            setX(std::stold(propValue));
+        else if (propName == "y")
+            setY(std::stold(propValue));
+        else
+            return false;
+        return true;
+    }
+
+    void print() override
+    {
+        GraphicsObject::print();
+        std::cout << "Font size: " << fontSize << std::endl;
+    }
+
+    void draw(QPainter &painter) override
+    {
+        GraphicsObject::draw(painter);
+        painter.setFont(QFont("Arial", fontSize));
+        QPainterPath path;
+        path.addText(x, y, painter.font(), getQString());   // to correctly use the fill prop-- else it just goes solid
+        qDebug() << "Drawing text at (" << (double)x << ", " << (double)y << ") with size " << (double)fontSize;
+        painter.drawPath(path);
+    }
+
+    QString getQString()
+    {
+        QString qs = QString::fromUtf8(text.c_str());
+        qs.replace("&lt;", "<");
+        qs.replace("&gt;", ">");
+        return qs;
+    }
+
+    void setFontSize(ld size) { fontSize = size; }
+    void setText(std::string text)
+    {
+        removeEndline(text);
+        this->text = text;
+    }
+};
+
 std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path, std::pair<ld, ld> &svgSize)
 {
     std::vector<std::unique_ptr<GraphicsObject>> objects;
@@ -490,55 +547,48 @@ std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path,
         return objects;
     }
     std::string line;
-    std::string content = "";
-    std::stringstream ss(content);
-    bool ongoing = false;
     std::string shape = "";
-    while (std::getline(file, line))
+
+    while (std::getline(file, line, '<'))
     {
-        if (!ongoing && line.find("<") != line.npos)
+        int i = 0;
+        while (i < line.size() && line[i] != ' ' && line[i] != '\n')
+            i++;
+        shape = line.substr(0, i);
+        if (shape != "circle" && shape != "rect" && shape != "svg" && shape != "path" && shape != "polygon" && shape != "text")
+            continue;
+        line.erase(0, i);
+
+        if (shape == "svg")
         {
-            int i = line.find("<");
-            while (i < line.size() && line[i] != ' ')
-                i++;
-            shape = line.substr(line.find("<") + 1, i - line.find("<") - 1);
-            PRINT(shape);
-            if (shape != "circle" && shape != "rect" && shape != "svg" && shape != "path" && shape!="polygon")
-                continue;
-            line.erase(line.find("<"), i - line.find("<"));
-            ongoing = true;
-        }
-        if (shape == "svg" && ongoing && line.find(">") != line.npos)
-        {
-            ongoing = false;
             line.erase(line.find(">"));
-            ss << line;
-            svgSize = SVG(ss.str()).getSize();
-            ss.str(std::string());
+            svgSize = SVG(line).getSize();
             continue;
         }
-        if (ongoing && line.find("/>") != line.npos)
+        if (shape == "text")
         {
-            ongoing = false;
-            line.erase(line.find("/>"));
-            ss << line;
-            if (shape == "circle")
-                objects.push_back(std::make_unique<Circle>(ss.str()));
-            if (shape == "rect")
-                objects.push_back(std::make_unique<Rect>(ss.str()));
-            if (shape == "svg")
-                svgSize = SVG(ss.str()).getSize();
-            if (shape == "path")
-                objects.push_back(std::make_unique<Path>(ss.str()));
-            if (shape == "polygon")
-                objects.push_back(std::make_unique<Polygon>(ss.str()));
-            ss.str(std::string());
+            std::stringstream buff(line);
+            std::string tag, textData;
+            std::getline(buff, tag, '>');
+            std::getline(buff, textData, '>');
+            objects.push_back(std::make_unique<Text>(tag, textData));
             continue;
         }
-        if (ongoing)
-            ss << line;
+        line.erase(line.find("/>"));
+        if (shape == "circle")
+            objects.push_back(std::make_unique<Circle>(line));
+        if (shape == "rect")
+            objects.push_back(std::make_unique<Rect>(line));
+        if (shape == "svg")
+            svgSize = SVG(line).getSize();
+        if (shape == "path")
+            objects.push_back(std::make_unique<Path>(line));
+        if (shape == "polygon")
+            objects.push_back(std::make_unique<Polygon>(line));
     }
     file.close();
 
     return objects;
 }
+
+// line count

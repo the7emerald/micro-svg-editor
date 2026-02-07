@@ -1,4 +1,4 @@
-<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+<svg width="800" height="1000" xmlns="http://www.w3.org/2000/svg">
   <rect id="d" x="000" y="000" width="200" height="200" fill=" yellow" stroke="black" stroke-width="4" />
   <rect id="d" x="000" y="000" ry="50.56" rx="50 " width="200" height="200" fill="green" stroke="black" stroke-width="4" />
   <circle cx="100" cy="100" r="100" fill="blue " stroke="red" stroke-width="10" />
@@ -16,6 +16,8 @@
        style="fill:#0073ff;stroke:#376737; stroke-width:2.465"
        id="path5"
        d ="M 126.51864,70.474576 94.228771,39.819212 104.63216,-3.4723137 147.32542,-16.108476 179.61528,14.546888 169.21189,57.838414 Z"/>
-<polygon points="150,15 258,77 258,202 150,265 42,202 42,77"
+<polygon points="150,15 258,77 258,202 150,265"
   style="fill:lime;stroke:purple;stroke-width:3" /> 
+  <text x="100" y="105" fill="white" font-size="50" stroke="blue" stroke-width="1">I &lt;
+  3 SVG!</text>
   </svg> 

@@ -21,12 +21,18 @@
 - each type has deafult params if some params are absent in the xml (those params are also the deafult params that xml interprets if they are misisng in the tags)
 - if the object has no id than i assign it a random unique hash code 
 
+- path parsing-- remove whitepace se dikkat aa rhi thi as voh d attirbute ki value mess up kr rha tha
+- so i edited the main parser to skip whitepsaces manually and thus now it doesnt mess up the strings
+
+- text parsing: doesnt end with /> tags instead has <> and </> tags and this switch to getline with delimiter
+
 
 
 ## TODO
 - add lower upper case checks
 - path currently supports only M, L, Q and Z commands but there are more commands like C, S, H, V etc. that can be added to make it more robust
 - add more attributes to the objects like fill, stroke, stroke-width etc. and parse them
+- inkscape has mm for dimensions and some ratio mess -- see that
 
 
 ## My knowedge
@@ -39,7 +45,3 @@
 - we cant use the child ovveriredn functions from isnide the ocnstutcor of the parent class as the child class is not yet fully constructed at that time and it can lead to undefined behavior. The virtual function mechanism relies on the vtable, which is set up during the construction of the object. If you call a virtual function from the constructor of a base class, it will not call the overridden version in the derived class because the derived class's constructor has not yet been executed, and its vtable has not been set up. This can lead to unexpected results or crashes if the base class's constructor calls a virtual function that is meant to be overridden in the derived class. Therefore, it's generally recommended to avoid calling virtual functions from constructors and instead use an initialization method that can be called after the object is fully constructed.
 
 - when i retun back the uniqe ptr vector : ideally they cant be copied but returning them is kind of calling the `move` function and thus it moves the owenrhsip to the return vector i.e. to the drawing areas vector
-
-
-- path parsing-- remove whitepace se dikkat aa rhi thi as voh d attirbute ki value mess up kr rha tha
-- so i edited the main parser to skip whitepsaces manually and thus now it doesnt mess up the strings
