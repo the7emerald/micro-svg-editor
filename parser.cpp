@@ -5,9 +5,12 @@
 #include <algorithm>
 #include <sstream>
 #include <random>
+#include <unordered_map>
 #include <QColor>
 #include <QPainter>
+#include <QPainterPath>
 #include <QDebug>
+#include <regex>
 
 typedef long double ld;
 #define PRINT(x) std::cout << x << std::endl;
@@ -225,7 +228,7 @@ public:
     void print() override
     {
         GraphicsObject::print();
-        std::cout << "Width: " << w << ", Height: " << h << std::endl;
+        std::cout << "Width: " << w << ", Height: " << h << ", Rx: " << rx << ", Ry: " << ry << std::endl;
     }
 
     void draw(QPainter &painter) override
@@ -237,8 +240,18 @@ public:
 
     void setHeight(ld h) { this->h = h; }
     void setWidth(ld w) { this->w = w; }
-    void setRx(ld rx) { this->rx = rx; }
-    void setRy(ld ry) { this->ry = ry; }
+    void setRx(ld rx)
+    {
+        this->rx = rx;
+        if (ry == 0)
+            ry = rx;
+    }
+    void setRy(ld ry)
+    {
+        this->ry = ry;
+        if (rx == 0)
+            rx = ry;
+    }
     ld getHeight() { return h; }
     ld getWidth() { return w; }
 };
@@ -275,6 +288,138 @@ public:
     std::pair<ld, ld> getSize() { return std::pair<ld, ld>{w, h}; }
 };
 
+class Path : public GraphicsObject
+{
+private:
+    struct PathMove
+    {
+        char type;
+        std::vector<ld> coords;
+        PathMove(char type)
+        {
+            this->type = type;
+        }
+        void print()
+        {
+            std::cout << type << " ";
+            for (auto i : coords)
+                std::cout << i << " ";
+            std::cout << std::endl;
+        }
+    };
+
+    std::vector<PathMove *> moves;
+    const std::unordered_map<char, int> numAtt = {{'M', 2}, {'Q', 4}, {'L', 2}, {'Z', 0}};
+
+public:
+    Path(std::string xml)
+    {
+        setPathParams(extractPathParams(xml));
+        init(xml);
+    }
+
+    ~Path()
+    {
+        for (auto i : moves)
+        {
+            delete i;
+        }
+    }
+
+    std::string extractPathParams(std::string xml)
+    {
+        std::regex r("\\sd\\s*=\\s*\"([^\"]*)\"");
+        std::smatch m;
+        if (std::regex_search(xml, m, r))
+        {
+            PRINT("got");
+            PRINT(m[1]);
+            return m[1];
+        }
+        return "";
+    }
+
+    void setPathParams(std::string propValue)
+    {
+        int i = 0;
+        int start = 0;
+        int cnt = 0;
+        char moveType = ' ';
+        while (i < propValue.size())
+        {
+            while (i < propValue.size() && propValue[i] != ' ' && propValue[i] != ',')
+                i++;
+            std::string attribute = propValue.substr(start, i - start);
+            PRINT(attribute);
+            if (attribute == "Q")
+            {
+                moveType = 'Q';
+                moves.push_back(new PathMove('Q'));
+            }
+            else if (attribute == "M")
+            {
+                moveType = 'M';
+                moves.push_back(new PathMove('M'));
+            }
+            else if (attribute == "L")
+            {
+                moveType = 'L';
+                moves.push_back(new PathMove('L'));
+            }
+            else if(attribute == "Z")
+            {
+                moves.push_back(new PathMove('Z'));
+            }
+            else
+            {
+                if (moveType == ' ')
+                {
+                    moveType = 'L';
+                    moves.push_back(new PathMove('L'));
+                }
+                moves.back()->coords.push_back(std::stold(attribute));
+                cnt++;
+                if (cnt == numAtt.at(moveType))
+                {
+                    moves.back()->print();
+                    moveType = ' ';
+                    cnt = 0;
+                }
+            }
+            i++;
+            start = i;
+            continue;
+        }
+    }
+
+    void print() override
+    {
+        GraphicsObject::print();
+        std::cout << "I am a path" << std::endl;
+        // std::cout << "Radius: " << this->r << std::endl;
+    }
+
+    void draw(QPainter &painter) override
+    {
+        GraphicsObject::draw(painter);
+        qDebug() << "Drawing path at";
+        QPainterPath path;
+        for (auto &i : moves)
+        {
+            i->print();
+            if (i->type == 'M')
+                path.moveTo(i->coords[0], i->coords[1]);
+            else if (i->type == 'L')
+                path.lineTo(i->coords[0], i->coords[1]);
+            else if (i->type == 'Q')
+                path.quadTo(i->coords[0], i->coords[1], i->coords[2], i->coords[3]);
+            else if (i->type == 'Z')
+                path.closeSubpath();
+        }
+        painter.drawPath(path);
+    }
+};
+
 std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path, std::pair<ld, ld> &svgSize)
 {
     std::vector<std::unique_ptr<GraphicsObject>> objects;
@@ -296,7 +441,7 @@ std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path,
             while (i < line.size() && line[i] != ' ')
                 i++;
             shape = line.substr(line.find("<") + 1, i - line.find("<") - 1);
-            if (shape != "circle" && shape != "rect" && shape != "svg")
+            if (shape != "circle" && shape != "rect" && shape != "svg" && shape != "path")
                 continue;
             line.erase(line.find("<"), i - line.find("<"));
             ongoing = true;
@@ -321,6 +466,8 @@ std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path,
                 objects.push_back(std::make_unique<Rect>(ss.str()));
             if (shape == "svg")
                 svgSize = SVG(ss.str()).getSize();
+            if (shape == "path")
+                objects.push_back(std::make_unique<Path>(ss.str()));
             ss.str(std::string());
             continue;
         }
