@@ -5,30 +5,27 @@
 #include "parser.h"
 #include <QPushButton>
 
-class DrawingArea;
 
 class MenuBar : public QWidget
 {
 protected:
-    QPushButton *newButton ;
-    QPushButton *openButton ;
-    QPushButton *saveButton ;
-    QPushButton *saveAsButton;
-    QPushButton *closeButton;
-    QPushButton *cutButton ;
-    QPushButton *copyButton ;
-    QPushButton *pasteButton;
-    QPushButton *undoButton;
-    QPushButton *redoButton ;
-    DrawingArea *window;
-
-private slots:
-    void openFile();
-    void closeFile();
+    QPushButton *newButton = new QPushButton("New");
+    QPushButton *openButton = new QPushButton("Open");
+    QPushButton *saveButton = new QPushButton("Save");
+    QPushButton *saveAsButton = new QPushButton("Save As");
+    QPushButton *closeButton = new QPushButton("Close");
+    QPushButton *cutButton = new QPushButton("Cut");
+    QPushButton *copyButton = new QPushButton("Copy");
+    QPushButton *pasteButton = new QPushButton("Paste");
+    QPushButton *undoButton = new QPushButton("Undo");
+    QPushButton *redoButton = new QPushButton("Redo");
 
 public:
-    MenuBar(QWidget *parent = nullptr, DrawingArea *window = nullptr);
-};
+    QPushButton *getOpenButton() const;
+    QPushButton *getCloseButton() const;
 
+public:
+    MenuBar(QWidget *parent = nullptr);
+};
 
 #endif

@@ -6,16 +6,24 @@
 #include "parser.h"
 #include <QMainWindow>
 
-typedef long double ld;
+class DrawingArea;
+class MenuBar;
+class ToolBar;
 
 class MainWindow : public QMainWindow
 {
 protected:
     std::string file;
+    DrawingArea *canvas;
+    MenuBar *menuBar;
+    ToolBar *toolBar;
 
 public:
     MainWindow(QWidget *parent);
-    void updateFilePath(std::string file);
+
+private slots:
+    void openFile();
+    void closeFile();
 };
 
 
