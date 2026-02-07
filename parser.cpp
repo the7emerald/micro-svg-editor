@@ -17,6 +17,20 @@ typedef long double ld;
 bool isEndline(char c) { return c == '\n'; }
 bool isSpace(char c) { return c == ' '; }
 
+bool isNumber(std::string s)
+{
+    try
+    {
+        ld _ = std::stold(s);
+        PRINT(_);
+        return true;
+    }
+    catch (...)
+    {
+        return false;
+    }
+}
+
 void removeEndline(std::string &str)
 {
     auto it = std::remove_if(str.begin(), str.end(), isEndline);
@@ -368,7 +382,7 @@ public:
             {
                 moves.push_back(std::make_unique<PathMove>('Z'));
             }
-            else
+            else if (isNumber(attribute))
             {
                 if (moveType == ' ')
                 {
