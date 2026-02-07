@@ -308,7 +308,7 @@ private:
         }
     };
 
-    std::vector<PathMove *> moves;
+    std::vector<std::unique_ptr<PathMove>> moves;
     const std::unordered_map<char, int> numAtt = {{'M', 2}, {'Q', 4}, {'L', 2}, {'Z', 0}};
 
 public:
@@ -316,14 +316,6 @@ public:
     {
         setPathParams(extractPathParams(xml));
         init(xml);
-    }
-
-    ~Path()
-    {
-        for (auto i : moves)
-        {
-            delete i;
-        }
     }
 
     std::string extractPathParams(std::string xml)
@@ -354,28 +346,28 @@ public:
             if (attribute == "Q")
             {
                 moveType = 'Q';
-                moves.push_back(new PathMove('Q'));
+                moves.push_back(std::make_unique<PathMove>('Q'));
             }
             else if (attribute == "M")
             {
                 moveType = 'M';
-                moves.push_back(new PathMove('M'));
+                moves.push_back(std::make_unique<PathMove>('M'));
             }
             else if (attribute == "L")
             {
                 moveType = 'L';
-                moves.push_back(new PathMove('L'));
+                moves.push_back(std::make_unique<PathMove>('L'));
             }
             else if(attribute == "Z")
             {
-                moves.push_back(new PathMove('Z'));
+                moves.push_back(std::make_unique<PathMove>('Z'));
             }
             else
             {
                 if (moveType == ' ')
                 {
                     moveType = 'L';
-                    moves.push_back(new PathMove('L'));
+                    moves.push_back(std::make_unique<PathMove>('L'));
                 }
                 moves.back()->coords.push_back(std::stold(attribute));
                 cnt++;
