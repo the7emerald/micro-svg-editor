@@ -10,6 +10,7 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QDebug>
+#include "parser.h"
 
 typedef long double ld;
 #define PRINT(x) std::cout << x << std::endl;
@@ -59,18 +60,8 @@ QColor toQColor(const std::string &s)
     return QColor(QString::fromStdString(s));
 }
 
-class GraphicsObject
-{
-protected:
-    std::string id = "Default";
-    ld x = 0, y = 0;
-    std::string fill = "none";
-    std::string stroke = "none";
-    ld strokeWidth = 1;
-    int layer = -1;
 
-public:
-    void init(std::string xml, int layer)
+    void GraphicsObject::init(std::string xml, int layer)
     {
         this->layer = layer;
         removeEndline(xml);
@@ -107,7 +98,7 @@ public:
         print();
     }
 
-    virtual bool setPropValuePair(std::string propName, std::string propValue)
+     bool GraphicsObject::setPropValuePair(std::string propName, std::string propValue)
     {
         if (propName == "id")
             setId(propValue);
@@ -124,7 +115,7 @@ public:
         return true;
     }
 
-    virtual void draw(QPainter &painter)
+     void GraphicsObject::draw(QPainter &painter)
     {
         if (fill != "none")
             painter.setBrush(toQColor(fill));
@@ -142,15 +133,15 @@ public:
         painter.setPen(pen);
     }
 
-    virtual void print()
+     void GraphicsObject::print()
     {
         std::cout << "Element ID: " << id << ", X: " << x << ", Y: " << y << ", Fill: " << fill << ", Stroke: " << stroke << ", Stroke Width: " << strokeWidth << std::endl;
     }
 
-    void setId(std::string id) { this->id = id; }
-    void setX(ld x) { this->x = x; }
-    void setY(ld y) { this->y = y; }
-    void setStyle(std::string style)
+    void GraphicsObject::setId(std::string id) { this->id = id; }
+    void GraphicsObject::setX(ld x) { this->x = x; }
+    void GraphicsObject::setY(ld y) { this->y = y; }
+    void GraphicsObject::setStyle(std::string style)
     {
         removeEndline(style);
         removeSpaces(style);
@@ -170,31 +161,24 @@ public:
                 setStroke(propValue);
         }
     }
-    void setFill(std::string fill) { this->fill = fill; }
-    void setStroke(std::string stroke) { this->stroke = stroke; }
-    void setStrokeWidth(ld strokeWidth) { this->strokeWidth = strokeWidth; }
-    void setLayer(int layer) { this->layer = layer; }
+    void GraphicsObject::setFill(std::string fill) { this->fill = fill; }
+    void GraphicsObject::setStroke(std::string stroke) { this->stroke = stroke; }
+    void GraphicsObject::setStrokeWidth(ld strokeWidth) { this->strokeWidth = strokeWidth; }
+    void GraphicsObject::setLayer(int layer) { this->layer = layer; }
 
-    std::string getId() { return id; }
-    ld getX() { return x; }
-    ld getY() { return y; }
-    std::string getFill() { return fill; }
-    std::string getStroke() { return stroke; }
-    ld getStrokeWidth() { return strokeWidth; }
-};
+    std::string GraphicsObject::getId() { return id; }
+    ld GraphicsObject::getX() { return x; }
+    ld GraphicsObject::getY() { return y; }
+    std::string GraphicsObject::getFill() { return fill; }
+    std::string GraphicsObject::getStroke() { return stroke; }
+    ld GraphicsObject::getStrokeWidth() { return strokeWidth; }
 
-class Circle : public GraphicsObject
-{
-private:
-    ld r;
-
-public:
-    Circle(std::string xml, int layer)
+    Circle::Circle(std::string xml, int layer)
     {
         init(xml, layer);
     }
 
-    bool setPropValuePair(std::string propName, std::string propValue) override
+    bool Circle::setPropValuePair(std::string propName, std::string propValue)
     {
         if (propName == "cx")
             this->setX(std::stold(propValue));
@@ -207,35 +191,29 @@ public:
         return true;
     }
 
-    void print() override
+    void Circle::print()
     {
         GraphicsObject::print();
         std::cout << "Radius: " << this->r << std::endl;
     }
 
-    void draw(QPainter &painter) override
+    void Circle::draw(QPainter &painter)
     {
         GraphicsObject::draw(painter);
         qDebug() << "Drawing circle at (" << (double)x << ", " << (double)y << ") with radius " << (double)r;
         painter.drawEllipse(x - r, y - r, 2 * r, 2 * r);
     }
 
-    void setRadius(ld r) { this->r = r; }
-    ld getRadius() { return r; }
-};
+    void Circle::setRadius(ld r) { this->r = r; }
+    ld Circle::getRadius() { return r; }
 
-class Rect : public GraphicsObject
-{
-private:
-    ld w, h, rx = 0, ry = 0;
 
-public:
-    Rect(std::string xml, int layer)
+    Rect::Rect(std::string xml, int layer)
     {
         init(xml, layer);
     }
 
-    bool setPropValuePair(std::string propName, std::string propValue) override
+    bool Rect::setPropValuePair(std::string propName, std::string propValue)
     {
         if (propName == "x")
             setX(std::stold(propValue));
@@ -254,49 +232,42 @@ public:
         return true;
     }
 
-    void print() override
+    void Rect::print()
     {
         GraphicsObject::print();
         std::cout << "Width: " << w << ", Height: " << h << ", Rx: " << rx << ", Ry: " << ry << std::endl;
     }
 
-    void draw(QPainter &painter) override
+    void Rect::draw(QPainter &painter)
     {
         GraphicsObject::draw(painter);
         qDebug() << "Drawing rect at (" << (double)x << ", " << (double)y << ") with width " << (double)w << ") with height " << (double)h;
         painter.drawRoundedRect(x, y, w, h, rx, ry);
     }
 
-    void setHeight(ld h) { this->h = h; }
-    void setWidth(ld w) { this->w = w; }
-    void setRx(ld rx)
+    void Rect::setHeight(ld h) { this->h = h; }
+    void Rect::setWidth(ld w) { this->w = w; }
+    void Rect::setRx(ld rx)
     {
         this->rx = rx;
         if (ry == 0)
             ry = rx;
     }
-    void setRy(ld ry)
+    void Rect::setRy(ld ry)
     {
         this->ry = ry;
         if (rx == 0)
             rx = ry;
     }
-    ld getHeight() { return h; }
-    ld getWidth() { return w; }
-};
+    ld Rect::getHeight() { return h; }
+    ld Rect::getWidth() { return w; }
 
-class SVG : public GraphicsObject
-{
-private:
-    ld w, h;
-
-public:
-    SVG(std::string xml, int layer)
+    SVG::SVG(std::string xml, int layer)
     {
         init(xml, layer);
     }
 
-    bool setPropValuePair(std::string propName, std::string propValue) override
+    bool SVG::setPropValuePair(std::string propName, std::string propValue)
     {
         if (propName == "width")
             setWidth(std::stold(propValue));
@@ -307,46 +278,33 @@ public:
         return true;
     }
 
-    void print() override
+    void SVG::print()
     {
         std::cout << "Width: " << w << ", Height: " << h << std::endl;
     }
 
-    void setHeight(ld h) { this->h = h; }
-    void setWidth(ld w) { this->w = w; }
-    std::pair<ld, ld> getSize() { return std::pair<ld, ld>{w, h}; }
-};
+    void SVG::setHeight(ld h) { this->h = h; }
+    void SVG::setWidth(ld w) { this->w = w; }
+    std::pair<ld, ld> SVG::getSize() { return std::pair<ld, ld>{w, h}; }
 
-class Path : public GraphicsObject
-{
-private:
-    struct PathMove
-    {
-        char type;
-        std::vector<ld> coords;
-        PathMove(char type)
+        PathMove::PathMove(char type)
         {
             this->type = type;
         }
-        void print()
+        void PathMove::print()
         {
             std::cout << type << " ";
             for (auto i : coords)
                 std::cout << i << " ";
             std::cout << std::endl;
         }
-    };
 
-    std::vector<std::unique_ptr<PathMove>> moves;
-    const std::unordered_map<char, int> numAtt = {{'M', 2}, {'Q', 4}, {'L', 2}, {'Z', 0}};
-
-public:
-    Path(std::string xml, int layer)
+    Path::Path(std::string xml, int layer)
     {
         init(xml, layer);
     }
 
-    bool setPropValuePair(std::string propName, std::string propValue) override
+    bool Path::setPropValuePair(std::string propName, std::string propValue)
     {
         if (propName != "d")
             return false;
@@ -405,13 +363,13 @@ public:
         return true;
     }
 
-    void print() override
+    void Path::print()
     {
         GraphicsObject::print();
         std::cout << "I am a path" << std::endl;
     }
 
-    void draw(QPainter &painter) override
+    void Path::draw(QPainter &painter)
     {
         GraphicsObject::draw(painter);
         qDebug() << "Drawing path at";
@@ -430,20 +388,13 @@ public:
         }
         painter.drawPath(path);
     }
-};
 
-class Polygon : public GraphicsObject
-{
-private:
-    std::vector<std::pair<ld, ld>> points;
-
-public:
-    Polygon(std::string xml, int layer)
+    Polygon::Polygon(std::string xml, int layer)
     {
         init(xml, layer);
     }
 
-    bool setPropValuePair(std::string propName, std::string propValue) override
+    bool Polygon::setPropValuePair(std::string propName, std::string propValue)
     {
         if (propName != "points")
             return false;
@@ -478,13 +429,13 @@ public:
         return true;
     }
 
-    void print() override
+    void Polygon::print()
     {
         GraphicsObject::print();
         std::cout << "I am a polygon" << std::endl;
     }
 
-    void draw(QPainter &painter) override
+    void Polygon::draw(QPainter &painter)
     {
         GraphicsObject::draw(painter);
         qDebug() << "Drawing polygon at";
@@ -495,22 +446,14 @@ public:
         }
         painter.drawPolygon(polygon);
     }
-};
 
-class Text : public GraphicsObject
-{
-private:
-    ld fontSize;
-    std::string text;
-
-public:
-    Text(std::string xml, std::string textData, int layer)
+    Text::Text(std::string xml, std::string textData, int layer)
     {
         init(xml, layer);
         setText(textData);
     }
 
-    bool setPropValuePair(std::string propName, std::string propValue) override
+    bool Text::setPropValuePair(std::string propName, std::string propValue)
     {
         if (propName == "font-size")
             this->setFontSize(std::stold(propValue));
@@ -523,13 +466,13 @@ public:
         return true;
     }
 
-    void print() override
+    void Text::print()
     {
         GraphicsObject::print();
         std::cout << "Font size: " << fontSize << std::endl;
     }
 
-    void draw(QPainter &painter) override
+    void Text::draw(QPainter &painter)
     {
         GraphicsObject::draw(painter);
         painter.setFont(QFont("Arial", fontSize));
@@ -539,7 +482,7 @@ public:
         painter.drawPath(path);
     }
 
-    QString getQString()
+    QString Text::getQString()
     {
         QString qs = QString::fromUtf8(text.c_str());
         qs.replace("&lt;", "<");
@@ -547,26 +490,19 @@ public:
         return qs;
     }
 
-    void setFontSize(ld size) { fontSize = size; }
-    void setText(std::string text)
+    void Text::setFontSize(ld size) { fontSize = size; }
+    void Text::setText(std::string text)
     {
         removeEndline(text);
         this->text = text;
     }
-};
 
-class Line : public GraphicsObject
-{
-private:
-    ld x1, y1, x2, y2;
-
-public:
-    Line(std::string xml, int layer)
+    Line::Line(std::string xml, int layer)
     {
         init(xml, layer);
     }
 
-    bool setPropValuePair(std::string propName, std::string propValue) override
+    bool Line::setPropValuePair(std::string propName, std::string propValue) 
     {
         if (propName == "x1")
             setX1(std::stold(propValue));
@@ -581,24 +517,23 @@ public:
         return true;
     }
 
-    void print() override
+    void Line::print()
     {
         GraphicsObject::print();
         std::cout << "x1: " << x1 << ", y1: " << y1 << ", x2: " << x2 << ", y2: " << y2 << std::endl;
     }
 
-    void draw(QPainter &painter) override
+    void Line::draw(QPainter &painter)
     {
         GraphicsObject::draw(painter);
         qDebug() << "Drawing line from (" << (double)x1 << ", " << (double)y1 << ") to (" << (double)x2 << ", " << (double)y2 << ")";
         painter.drawLine(x1, y1, x2, y2);
     }
 
-    void setX1(ld x1) { this->x1 = x1; }
-    void setY1(ld y1) { this->y1 = y1; }
-    void setX2(ld x2) { this->x2 = x2; }
-    void setY2(ld y2) { this->y2 = y2; }
-};
+    void Line::setX1(ld x1) { this->x1 = x1; }
+    void Line::setY1(ld y1) { this->y1 = y1; }
+    void Line::setX2(ld x2) { this->x2 = x2; }
+    void Line::setY2(ld y2) { this->y2 = y2; }
 
 std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path, std::pair<ld, ld> &svgSize)
 {

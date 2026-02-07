@@ -5,7 +5,7 @@ debugMode=$1
 APP=A1
 
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-cmake --build build
+cmake --build build --parallel $(nproc)
 
 if [ "$debugMode" = true ]; then
 echo "Running in debug mode"
