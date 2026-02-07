@@ -16,5 +16,6 @@
        style="fill:#0073ff;stroke:#376737; stroke-width:2.465"
        id="path5"
        d ="M 126.51864,70.474576 94.228771,39.819212 104.63216,-3.4723137 147.32542,-16.108476 179.61528,14.546888 169.21189,57.838414 Z"/>
-       <polygon points="50,10 0,190 100,190 200,200 300,300 100,100" fill="lime" stroke="red" />
-</svg> 
+<polygon points="150,15 258,77 258,202 150,265 42,202 42,77"
+  style="fill:lime;stroke:purple;stroke-width:3" /> 
+  </svg> 

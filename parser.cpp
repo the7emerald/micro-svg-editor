@@ -416,6 +416,70 @@ public:
     }
 };
 
+class Polygon : public GraphicsObject
+{
+private:
+    std::vector<std::pair<ld, ld>> points;
+
+public:
+    Polygon(std::string xml)
+    {
+        init(xml);
+    }
+
+    bool setPropValuePair(std::string propName, std::string propValue) override
+    {
+        if (propName != "points")
+            return false;
+        int i = 0;
+        int start = 0;
+        int cnt = 0;
+        char moveType = ' ';
+        while (i < propValue.size())
+        {
+            while (i < propValue.size() && propValue[i] == ' ') // take care of "M 80" and "M   80"
+                i++;
+            start = i;
+            while (i < propValue.size() && propValue[i] != ' ' && propValue[i] != ',')
+                i++;
+            std::string attribute = propValue.substr(start, i - start);
+            PRINT(attribute);
+            if (cnt == 0)
+            {
+                points.emplace_back();
+                points.back().first = std::stold(attribute);
+                cnt++;
+            }
+            else
+            {
+                points.back().second = std::stold(attribute);
+                cnt = 0;
+            }
+            i++;
+            start = i;
+            continue;
+        }
+        return true;
+    }
+
+    void print() override
+    {
+        GraphicsObject::print();
+        std::cout << "I am a polygon" << std::endl;
+    }
+
+    void draw(QPainter &painter) override
+    {
+        GraphicsObject::draw(painter);
+        qDebug() << "Drawing polygon at";
+        QPolygon polygon;
+        for (auto &i : points)
+        {
+            polygon << QPoint(i.first, i.second);
+        }
+        painter.drawPolygon(polygon);
+    }
+};
 
 std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path, std::pair<ld, ld> &svgSize)
 {
@@ -432,13 +496,14 @@ std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path,
     std::string shape = "";
     while (std::getline(file, line))
     {
-        if (line.find("<") != line.npos)
+        if (!ongoing && line.find("<") != line.npos)
         {
             int i = line.find("<");
             while (i < line.size() && line[i] != ' ')
                 i++;
             shape = line.substr(line.find("<") + 1, i - line.find("<") - 1);
-            if (shape != "circle" && shape != "rect" && shape != "svg" && shape != "path")
+            PRINT(shape);
+            if (shape != "circle" && shape != "rect" && shape != "svg" && shape != "path" && shape!="polygon")
                 continue;
             line.erase(line.find("<"), i - line.find("<"));
             ongoing = true;
@@ -465,6 +530,8 @@ std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path,
                 svgSize = SVG(ss.str()).getSize();
             if (shape == "path")
                 objects.push_back(std::make_unique<Path>(ss.str()));
+            if (shape == "polygon")
+                objects.push_back(std::make_unique<Polygon>(ss.str()));
             ss.str(std::string());
             continue;
         }
