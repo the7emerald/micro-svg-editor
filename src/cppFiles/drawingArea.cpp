@@ -10,8 +10,10 @@
 #include <QMainWindow>
 #include <QGridLayout>
 #include <QFileDialog>
-#include "parser.h"
+
+#include "graphicsObject.h"
 #include "drawingArea.h"
+#include "parser.h"
 
 DrawingArea::DrawingArea(std::string file)
 {

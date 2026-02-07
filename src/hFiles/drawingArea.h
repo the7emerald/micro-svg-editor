@@ -1,10 +1,12 @@
 #ifndef DCANVAS_H
 #define DCANVAS_H
 
-
 #include <QPainter>
 #include <QWidget>
-#include "parser.h"
+
+#include "graphicsObject.h"
+
+typedef long double ld;
 
 class DrawingArea : public QWidget
 {
@@ -20,6 +22,5 @@ public:
 protected:
     void paintEvent(QPaintEvent *) override;
 };
-
 
 #endif

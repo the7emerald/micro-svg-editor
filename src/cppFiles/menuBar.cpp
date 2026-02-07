@@ -10,8 +10,8 @@
 #include <QMainWindow>
 #include <QGridLayout>
 #include <QFileDialog>
+
 #include "menuBar.h"
-#include "parser.h"
 
 MenuBar::MenuBar(QWidget *parent) : QWidget(parent)
 {
@@ -31,5 +31,5 @@ MenuBar::MenuBar(QWidget *parent) : QWidget(parent)
     this->setStyleSheet("background-color: #898989; border-bottom: 1px solid black;");
 }
 
-QPushButton *MenuBar::getCloseButton() const{return closeButton;}
-QPushButton *MenuBar::getOpenButton() const{return openButton;}
+QPushButton *MenuBar::getCloseButton() const { return closeButton; }
+QPushButton *MenuBar::getOpenButton() const { return openButton; }

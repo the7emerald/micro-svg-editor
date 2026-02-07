@@ -2,9 +2,7 @@
 #define MENU_H
 
 #include <QWidget>
-#include "parser.h"
 #include <QPushButton>
-
 
 class MenuBar : public QWidget
 {

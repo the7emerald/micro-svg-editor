@@ -1,0 +1,24 @@
+#ifndef CIRCLE_H
+#define CIRCLE_H
+
+#include "graphicsObject.h"
+
+class Circle : public GraphicsObject
+{
+private:
+    ld r;
+
+public:
+    Circle(std::string xml, int layer);
+
+    bool setPropValuePair(std::string propName, std::string propValue) override;
+
+    void print() override;
+
+    void draw(QPainter &painter) override;
+
+    void setRadius(ld r);
+    ld getRadius();
+};
+
+#endif

@@ -1,0 +1,107 @@
+#include "path.h"
+#include "parser.h"
+
+#include <iostream>
+#include <QDebug>
+
+PathMove::PathMove(char type)
+{
+    this->type = type;
+}
+void PathMove::print()
+{
+    std::cout << type << " ";
+    for (auto i : coords)
+        std::cout << i << " ";
+    std::cout << std::endl;
+}
+
+Path::Path(std::string xml, int layer)
+{
+    init(xml, layer);
+}
+
+bool Path::setPropValuePair(std::string propName, std::string propValue)
+{
+    if (propName != "d")
+        return false;
+    int i = 0;
+    int start = 0;
+    int cnt = 0;
+    char moveType = ' ';
+    while (i < propValue.size())
+    {
+        while (i < propValue.size() && propValue[i] == ' ') // take care of "M 80" and "M   80"
+            i++;
+        start = i;
+        while (i < propValue.size() && propValue[i] != ' ' && propValue[i] != ',')
+            i++;
+        std::string attribute = propValue.substr(start, i - start);
+        std::cout << attribute << std::endl;
+        if (attribute == "Q")
+        {
+            moveType = 'Q';
+            moves.push_back(std::make_unique<PathMove>('Q'));
+        }
+        else if (attribute == "M")
+        {
+            moveType = 'M';
+            moves.push_back(std::make_unique<PathMove>('M'));
+        }
+        else if (attribute == "L")
+        {
+            moveType = 'L';
+            moves.push_back(std::make_unique<PathMove>('L'));
+        }
+        else if (attribute == "Z")
+        {
+            moves.push_back(std::make_unique<PathMove>('Z'));
+        }
+        else if (isNumber(attribute))
+        {
+            if (moveType == ' ')
+            {
+                moveType = 'L';
+                moves.push_back(std::make_unique<PathMove>('L'));
+            }
+            moves.back()->coords.push_back(std::stold(attribute));
+            cnt++;
+            if (cnt == numAtt.at(moveType))
+            {
+                moves.back()->print();
+                moveType = ' ';
+                cnt = 0;
+            }
+        }
+        i++;
+        start = i;
+        continue;
+    }
+    return true;
+}
+
+void Path::print()
+{
+    GraphicsObject::print();
+    std::cout << "I am a path" << std::endl;
+}
+
+void Path::draw(QPainter &painter)
+{
+    GraphicsObject::draw(painter);
+    qDebug() << "Drawing path at";
+    QPainterPath path;
+    for (auto &i : moves)
+    {
+        i->print();
+        if (i->type == 'M')
+            path.moveTo(i->coords[0], i->coords[1]);
+        else if (i->type == 'L')
+            path.lineTo(i->coords[0], i->coords[1]);
+        else if (i->type == 'Q')
+            path.quadTo(i->coords[0], i->coords[1], i->coords[2], i->coords[3]);
+        else if (i->type == 'Z')
+            path.closeSubpath();
+    }
+    painter.drawPath(path);
+}

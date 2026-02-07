@@ -10,13 +10,13 @@
 #include <QMainWindow>
 #include <QGridLayout>
 #include <QFileDialog>
-#include "parser.h"
+
 #include "mainWindow.h"
 #include "drawingArea.h"
 #include "toolBar.h"
 #include "menuBar.h"
 
-MainWindow::MainWindow(QWidget *parent): QMainWindow(parent)
+MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 {
     QWidget *central = new QWidget(this);
     setCentralWidget(central);
@@ -37,18 +37,18 @@ MainWindow::MainWindow(QWidget *parent): QMainWindow(parent)
 
 void MainWindow::openFile()
 {
-    PRINT("hehe opening");
+    std::cout << "hehe opening" << std::endl;
     QString filePath = QFileDialog::getOpenFileName(this, tr("Open File"), "./", tr("SVG (*.svg)"));
     if (filePath.isEmpty())
         return;
-    std::cout << "opening: " << filePath.toStdString();
+    std::cout << "opening: " << filePath.toStdString() << std::endl;
     this->file = filePath.toStdString();
     canvas->updateFilePath(file);
 }
 
 void MainWindow::closeFile()
 {
-    PRINT("hehe closing");
+    std::cout << "hehe closing" << std::endl;
     this->file = "";
     canvas->updateFilePath(file);
 }

@@ -1,9 +1,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-
 #include <QWidget>
-#include "parser.h"
 #include <QMainWindow>
 
 class DrawingArea;
@@ -25,6 +23,5 @@ private slots:
     void openFile();
     void closeFile();
 };
-
 
 #endif
