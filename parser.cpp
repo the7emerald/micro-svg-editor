@@ -53,10 +53,12 @@ protected:
     std::string fill = "none";
     std::string stroke = "none";
     ld strokeWidth = 1;
+    int layer = -1;
 
 public:
-    void init(std::string xml)
+    void init(std::string xml, int layer)
     {
+        this->layer = layer;
         removeEndline(xml);
         int i = 0;
         int start = 0;
@@ -157,6 +159,7 @@ public:
     void setFill(std::string fill) { this->fill = fill; }
     void setStroke(std::string stroke) { this->stroke = stroke; }
     void setStrokeWidth(ld strokeWidth) { this->strokeWidth = strokeWidth; }
+    void setLayer(int layer) { this->layer = layer; }
 
     std::string getId() { return id; }
     ld getX() { return x; }
@@ -172,9 +175,9 @@ private:
     ld r;
 
 public:
-    Circle(std::string xml)
+    Circle(std::string xml, int layer)
     {
-        init(xml);
+        init(xml, layer);
     }
 
     bool setPropValuePair(std::string propName, std::string propValue) override
@@ -213,9 +216,9 @@ private:
     ld w, h, rx = 0, ry = 0;
 
 public:
-    Rect(std::string xml)
+    Rect(std::string xml, int layer)
     {
-        init(xml);
+        init(xml, layer);
     }
 
     bool setPropValuePair(std::string propName, std::string propValue) override
@@ -274,9 +277,9 @@ private:
     ld w, h;
 
 public:
-    SVG(std::string xml)
+    SVG(std::string xml, int layer)
     {
-        init(xml);
+        init(xml, layer);
     }
 
     bool setPropValuePair(std::string propName, std::string propValue) override
@@ -324,9 +327,9 @@ private:
     const std::unordered_map<char, int> numAtt = {{'M', 2}, {'Q', 4}, {'L', 2}, {'Z', 0}};
 
 public:
-    Path(std::string xml)
+    Path(std::string xml, int layer)
     {
-        init(xml);
+        init(xml, layer);
     }
 
     bool setPropValuePair(std::string propName, std::string propValue) override
@@ -421,9 +424,9 @@ private:
     std::vector<std::pair<ld, ld>> points;
 
 public:
-    Polygon(std::string xml)
+    Polygon(std::string xml, int layer)
     {
-        init(xml);
+        init(xml, layer);
     }
 
     bool setPropValuePair(std::string propName, std::string propValue) override
@@ -487,9 +490,9 @@ private:
     std::string text;
 
 public:
-    Text(std::string xml, std::string textData)
+    Text(std::string xml, std::string textData, int layer)
     {
-        init(xml);
+        init(xml, layer);
         setText(textData);
     }
 
@@ -517,7 +520,7 @@ public:
         GraphicsObject::draw(painter);
         painter.setFont(QFont("Arial", fontSize));
         QPainterPath path;
-        path.addText(x, y, painter.font(), getQString());   // to correctly use the fill prop-- else it just goes solid
+        path.addText(x, y, painter.font(), getQString()); // to correctly use the fill prop-- else it just goes solid
         qDebug() << "Drawing text at (" << (double)x << ", " << (double)y << ") with size " << (double)fontSize;
         painter.drawPath(path);
     }
@@ -544,9 +547,9 @@ private:
     ld x1, y1, x2, y2;
 
 public:
-    Line(std::string xml)
+    Line(std::string xml, int layer)
     {
-        init(xml);
+        init(xml, layer);
     }
 
     bool setPropValuePair(std::string propName, std::string propValue) override
@@ -583,7 +586,6 @@ public:
     void setY2(ld y2) { this->y2 = y2; }
 };
 
-
 std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path, std::pair<ld, ld> &svgSize)
 {
     std::vector<std::unique_ptr<GraphicsObject>> objects;
@@ -601,14 +603,14 @@ std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path,
         while (i < line.size() && line[i] != ' ' && line[i] != '\n')
             i++;
         shape = line.substr(0, i);
-        if (shape != "circle" && shape != "rect" && shape != "svg" && shape != "path" && shape != "polygon" && shape != "text" && shape!="line")
+        if (shape != "circle" && shape != "rect" && shape != "svg" && shape != "path" && shape != "polygon" && shape != "text" && shape != "line")
             continue;
         line.erase(0, i);
 
         if (shape == "svg")
         {
             line.erase(line.find(">"));
-            svgSize = SVG(line).getSize();
+            svgSize = SVG(line, -1).getSize();
             continue;
         }
         if (shape == "text")
@@ -617,22 +619,20 @@ std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path,
             std::string tag, textData;
             std::getline(buff, tag, '>');
             std::getline(buff, textData, '>');
-            objects.push_back(std::make_unique<Text>(tag, textData));
+            objects.push_back(std::make_unique<Text>(tag, textData, objects.size() + 1));
             continue;
         }
         line.erase(line.find("/>"));
         if (shape == "circle")
-            objects.push_back(std::make_unique<Circle>(line));
+            objects.push_back(std::make_unique<Circle>(line, objects.size() + 1));
         if (shape == "rect")
-            objects.push_back(std::make_unique<Rect>(line));
-        if (shape == "svg")
-            svgSize = SVG(line).getSize();
+            objects.push_back(std::make_unique<Rect>(line, objects.size() + 1));
         if (shape == "path")
-            objects.push_back(std::make_unique<Path>(line));
+            objects.push_back(std::make_unique<Path>(line, objects.size() + 1));
         if (shape == "polygon")
-            objects.push_back(std::make_unique<Polygon>(line));
+            objects.push_back(std::make_unique<Polygon>(line, objects.size() + 1));
         if (shape == "line")
-            objects.push_back(std::make_unique<Line>(line));
+            objects.push_back(std::make_unique<Line>(line, objects.size() + 1));
     }
     file.close();
 
