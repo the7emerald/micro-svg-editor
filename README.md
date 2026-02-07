@@ -15,6 +15,14 @@
 
 
 
+## What all done
+### SUpported tags
+- path : supports M, L, Q and Z commands (absolute) -- more can be added
+- circle
+- rect (rounded also)
+- polygon 
+- text
+
 ## My area
 - main.cpp - takes in path of svg file, reads its xml and calls the parser file
 - parser.cpp pareses it elegantly (hehe) including edge cases and creates objeects of the said types.

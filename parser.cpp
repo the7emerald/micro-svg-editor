@@ -538,6 +538,52 @@ public:
     }
 };
 
+class Line : public GraphicsObject
+{
+private:
+    ld x1, y1, x2, y2;
+
+public:
+    Line(std::string xml)
+    {
+        init(xml);
+    }
+
+    bool setPropValuePair(std::string propName, std::string propValue) override
+    {
+        if (propName == "x1")
+            setX1(std::stold(propValue));
+        else if (propName == "y1")
+            setY1(std::stold(propValue));
+        else if (propName == "x2")
+            setX2(std::stold(propValue));
+        else if (propName == "y2")
+            setY2(std::stold(propValue));
+        else
+            return false;
+        return true;
+    }
+
+    void print() override
+    {
+        GraphicsObject::print();
+        std::cout << "x1: " << x1 << ", y1: " << y1 << ", x2: " << x2 << ", y2: " << y2 << std::endl;
+    }
+
+    void draw(QPainter &painter) override
+    {
+        GraphicsObject::draw(painter);
+        qDebug() << "Drawing line from (" << (double)x1 << ", " << (double)y1 << ") to (" << (double)x2 << ", " << (double)y2 << ")";
+        painter.drawLine(x1, y1, x2, y2);
+    }
+
+    void setX1(ld x1) { this->x1 = x1; }
+    void setY1(ld y1) { this->y1 = y1; }
+    void setX2(ld x2) { this->x2 = x2; }
+    void setY2(ld y2) { this->y2 = y2; }
+};
+
+
 std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path, std::pair<ld, ld> &svgSize)
 {
     std::vector<std::unique_ptr<GraphicsObject>> objects;
@@ -555,7 +601,7 @@ std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path,
         while (i < line.size() && line[i] != ' ' && line[i] != '\n')
             i++;
         shape = line.substr(0, i);
-        if (shape != "circle" && shape != "rect" && shape != "svg" && shape != "path" && shape != "polygon" && shape != "text")
+        if (shape != "circle" && shape != "rect" && shape != "svg" && shape != "path" && shape != "polygon" && shape != "text" && shape!="line")
             continue;
         line.erase(0, i);
 
@@ -585,6 +631,8 @@ std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path,
             objects.push_back(std::make_unique<Path>(line));
         if (shape == "polygon")
             objects.push_back(std::make_unique<Polygon>(line));
+        if (shape == "line")
+            objects.push_back(std::make_unique<Line>(line));
     }
     file.close();
 
