@@ -36,6 +36,7 @@
 
 - polyline doesnt support fill: if u pass in fill - ignored
 
+- the stroke width also scales up with the scal transform --put setCosmetic to true
 
 
 ## TODO

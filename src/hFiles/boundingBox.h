@@ -17,9 +17,8 @@ private:
 
 public:
     BoundingBox(std::pair<ld, ld> c1, std::pair<ld, ld> c2);
-    // void scaleObject(int x, int y);
-    bool underMouse(int x, int y, ld &anchorX, ld &anchorY,int& scaleAnchorX, int& scaleAnchorY);
-    void draw(QPainter &painter);
+    bool underMouse(int x, int y, ld &anchorX, ld &anchorY, int &scaleAnchorX, int &scaleAnchorY);
+    void draw(QPainter &painter, ld scaleX, ld scaleY, ld translateX, ld translateY);
     ld getX1();
     ld getY1();
     ld getX2();

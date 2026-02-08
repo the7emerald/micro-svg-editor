@@ -14,7 +14,6 @@
 #include "boundingBox.h"
 #include "heheTransform.h"
 
-
 GraphicsObject::~GraphicsObject()
 {
     if (boundingBox != nullptr)
@@ -93,6 +92,7 @@ void GraphicsObject::draw(QPainter &painter)
     {
         pen.setColor(toQColor(stroke));
         pen.setWidthF(strokeWidth);
+        pen.setCosmetic(true);
     }
     else
         pen = Qt::NoPen;
@@ -111,11 +111,7 @@ void GraphicsObject::print()
 
 void GraphicsObject::paintBoundingBox(QPainter &painter)
 {
-    painter.save();
-    setTransform();
-    painter.setTransform(transform);
-    boundingBox->draw(painter);
-    painter.restore();
+    boundingBox->draw(painter, parsedTransform.scale.x, parsedTransform.scale.y, parsedTransform.translate.x, parsedTransform.translate.y);
 }
 
 void GraphicsObject::drawShape(QPainter &painter) {}

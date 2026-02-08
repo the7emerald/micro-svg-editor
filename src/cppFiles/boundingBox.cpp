@@ -4,6 +4,16 @@
 #include "parser.h"
 #include <iostream>
 
+ld getGlobalPntX(ld x, ld scaleX, ld translateX)
+{
+    return x * scaleX + translateX;
+}
+
+ld getGlobalPntY(ld y, ld scaleY, ld translateY)
+{
+    return y * scaleY + translateY;
+}
+
 BoundingBox::BoundingBox(std::pair<ld, ld> c1, std::pair<ld, ld> c2)
 {
     x1 = c1.first;
@@ -49,20 +59,26 @@ bool BoundingBox::underMouse(int x, int y, ld &anchorX, ld &anchorY, int &scaleA
     return false;
 }
 
-void BoundingBox::draw(QPainter &painter)
+void BoundingBox::draw(QPainter &painter, ld scaleX, ld scaleY, ld translateX, ld translateY)
 {
+    std::cout << "Drawing bounding box with corners (" << (double)x1 << ", " << (double)y1 << ") and (" << (double)x2 << ", " << (double)y2 << ")" << std::endl;
     painter.setBrush(Qt::NoBrush);
     QPen pen;
     pen.setJoinStyle(Qt::MiterJoin);
     pen.setColor(toQColor(color));
     pen.setWidthF(strokeWidth);
+    pen.setCosmetic(true);
     painter.setPen(pen);
-    std::cout << "Drawing bounding box with corners (" << (double)x1 << ", " << (double)y1 << ") and (" << (double)x2 << ", " << (double)y2 << ")" << std::endl;
-    painter.drawRect(x1, y1, x2 - x1, y2 - y1);
-    painter.drawEllipse(x1 - cornerRadius, y1 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
-    painter.drawEllipse(x2 - cornerRadius, y1 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
-    painter.drawEllipse(x1 - cornerRadius, y2 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
-    painter.drawEllipse(x2 - cornerRadius, y2 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
+    ld _x1 = getGlobalPntX(x1, scaleX, translateX);
+    ld _y1 = getGlobalPntY(y1, scaleY, translateY);
+    ld _x2 = getGlobalPntX(x2, scaleX, translateX);
+    ld _y2 = getGlobalPntY(y2, scaleY, translateY);
+    painter.drawRect(_x1, _y1, _x2 - _x1, _y2 - _y1);
+    painter.setBrush(toQColor("#d8d8d8"));
+    painter.drawEllipse(_x1 - cornerRadius, _y1 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
+    painter.drawEllipse(_x2 - cornerRadius, _y1 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
+    painter.drawEllipse(_x1 - cornerRadius, _y2 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
+    painter.drawEllipse(_x2 - cornerRadius, _y2 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
 }
 
 bool BoundingBox::checkCircle(int x, int y, int xm, int ym)
