@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <QColor>
 #include <QPainter>
 #include <QWidget>
@@ -54,8 +55,32 @@ void MainWindow::closeFile()
     drawingArea->updateFilePath(file);
 }
 
+void updateFileXML(std::string xml, std::string filePath)
+{
+    if (filePath.find(".svg") == std::string::npos)
+    {
+        std::cerr << "Error: Invalid file type. Please select an SVG file." << std::endl;
+        return;
+    }
+    std::ofstream file(filePath);
+    if (file.is_open())
+    {
+        file << xml;
+        file.close();
+        std::cout << "File saved successfully." << std::endl;
+    }
+    else
+    {
+        std::cerr << "Error: Unable to open file for writing." << std::endl;
+    }
+}
+
 void MainWindow::saveFile()
 {
+    if (file == "")
+        return;
     std::cout << "hehe saving" << std::endl;
-    std::cout<<drawingArea->getXML();
+    std::cout << drawingArea->getXML();
+    updateFileXML(drawingArea->getXML(), file);
+    drawingArea->updateFilePath(file);
 }
