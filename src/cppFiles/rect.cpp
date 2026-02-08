@@ -1,5 +1,6 @@
 #include "rect.h"
 #include "parser.h"
+#include "boundingBox.h"
 
 #include <iostream>
 #include <QDebug>
@@ -40,9 +41,9 @@ void Rect::drawShape(QPainter &painter)
     painter.drawRoundedRect(x, y, w, h, rx, ry);
 }
 
-void Rect::drawBoundingBox(QPainter &painter)
+void Rect::setBoundingBox()
 {
-    painter.drawRect(x - strokeWidth * 0.5, y - strokeWidth * 0.5, w + strokeWidth, h + strokeWidth);
+    boundingBox=new BoundingBox(std::pair<ld, ld>(x - 0.5 * strokeWidth, y - 0.5 * strokeWidth), std::pair<ld, ld>(x + w + 0.5 * strokeWidth, y + h + 0.5 * strokeWidth));
 }
 
 bool Rect::underMouse(int x, int y)

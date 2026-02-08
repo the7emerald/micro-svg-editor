@@ -12,6 +12,7 @@
 #include <QFileDialog>
 
 #include "graphicsObject.h"
+#include "boundingBox.h"
 #include "drawingArea.h"
 #include "parser.h"
 
@@ -67,9 +68,15 @@ void DrawingArea::mouseMoveEvent(QMouseEvent *event)
     {
         int x = event->pos().x();
         int y = event->pos().y();
-        if (isValidSelection())
+        if (isValidSelection() && !isScaling)
         {
             objects[selectedIndex]->moveObject(-mouseStartCoord.first + x, -mouseStartCoord.second + y);
+            mouseStartCoord = {x, y};
+            repaint();
+        }
+        else if (isValidSelection() && isScaling)
+        {
+            objects[selectedIndex]->scaleObject(-mouseStartCoord.first + x, -mouseStartCoord.second + y);
             mouseStartCoord = {x, y};
             repaint();
         }
@@ -82,6 +89,7 @@ void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
     if (event->button() == Qt::LeftButton && isMouseDown)
     {
         isMouseDown = false;
+        isScaling = false;
     }
 }
 
@@ -92,6 +100,14 @@ bool DrawingArea::isValidSelection()
 
 void DrawingArea::selectWidget(int x, int y)
 {
+    if (isValidSelection())
+    {
+        if (objects[selectedIndex]->boundingBoxUnderMouse(x, y))
+        {
+            isScaling = true;
+            return;
+        }
+    }
     for (int i = objects.size() - 1; i >= 0; i--)
     {
         if (objects[i]->underMouse(x, y))

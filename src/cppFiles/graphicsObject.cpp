@@ -11,6 +11,17 @@
 #include <sstream>
 
 #include "graphicsObject.h"
+#include "boundingBox.h"
+#include "heheTransform.h"
+
+
+GraphicsObject::~GraphicsObject()
+{
+    if (boundingBox != nullptr)
+    {
+        delete boundingBox;
+    }
+}
 
 void GraphicsObject::init(std::string xml, int layer)
 {
@@ -47,6 +58,7 @@ void GraphicsObject::init(std::string xml, int layer)
     if (id == "Default")
         setId(generateRandomId());
     print();
+    setBoundingBox();
 }
 
 bool GraphicsObject::setPropValuePair(std::string propName, std::string propValue)
@@ -62,7 +74,7 @@ bool GraphicsObject::setPropValuePair(std::string propName, std::string propValu
     else if (propName == "stroke-width")
         setStrokeWidth(std::stold(propValue));
     else if (propName == "transform")
-        setTransform(propValue);
+        setHeheTransform(propValue);
     else
         return false;
     return true;
@@ -86,6 +98,7 @@ void GraphicsObject::draw(QPainter &painter)
         pen = Qt::NoPen;
     painter.setPen(pen);
     painter.save();
+    setTransform();
     painter.setTransform(transform);
     drawShape(painter);
     painter.restore();
@@ -98,32 +111,50 @@ void GraphicsObject::print()
 
 void GraphicsObject::paintBoundingBox(QPainter &painter)
 {
-    painter.setBrush(Qt::NoBrush);
-    QPen pen;
-
-    pen.setColor(toQColor("grey"));
-    pen.setWidthF(1);
-    painter.setPen(pen);
-    painter.setPen(pen);
     painter.save();
+    setTransform();
     painter.setTransform(transform);
-    drawBoundingBox(painter);
+    boundingBox->draw(painter);
     painter.restore();
 }
 
 void GraphicsObject::drawShape(QPainter &painter) {}
-void GraphicsObject::drawBoundingBox(QPainter &painter) {}
+void GraphicsObject::setBoundingBox() {}
+
+bool GraphicsObject::boundingBoxUnderMouse(int x, int y)
+{
+    getLocalMouse(x, y);
+    return boundingBox->underMouse(x, y, anchorX, anchorY, scaleAnchorX, scaleAnchorY);
+}
 
 void GraphicsObject::moveObject(int x, int y)
 {
-    updateTranslate(x, y);
+    parsedTransform.moveTranslate(x, y);
+}
+
+void GraphicsObject::scaleObject(int x, int y)
+{
+    x *= scaleAnchorX;
+    y *= scaleAnchorY;
+    ld currW = parsedTransform.scale.x * (boundingBox->getX2() - boundingBox->getX1());
+    ld currH = parsedTransform.scale.y * (boundingBox->getY2() - boundingBox->getY1());
+    ld newWidth = currW + x;
+    ld newHeight = currH + y;
+    if (newWidth <= 0 || newHeight <= 0)
+        return;
+    ld scaleX = newWidth / currW;
+    ld scaleY = newHeight / currH;
+
+    parsedTransform.translate.x += anchorX * (1 - scaleX) * parsedTransform.scale.x;
+    parsedTransform.translate.y += anchorY * (1 - scaleY) * parsedTransform.scale.y;
+
+    parsedTransform.moveScale(scaleX, scaleY);
 }
 
 void GraphicsObject::getLocalMouse(int &x, int &y)
 {
-    QPointF point = transform.inverted().map(QPointF(x, y));
-    x = point.x();
-    y = point.y();
+    x = (x - parsedTransform.translate.x) / parsedTransform.scale.x;
+    y = (y - parsedTransform.translate.y) / parsedTransform.scale.y;
 }
 
 bool GraphicsObject::underMouse(int x, int y) { return false; }
@@ -131,9 +162,15 @@ bool GraphicsObject::underMouse(int x, int y) { return false; }
 void GraphicsObject::setId(std::string id) { this->id = id; }
 void GraphicsObject::setX(ld x) { this->x = x; }
 void GraphicsObject::setY(ld y) { this->y = y; }
-void GraphicsObject::updateTranslate(ld x, ld y) { transform.translate(x, y); }
 
-void GraphicsObject::setTransform(std::string propValue)
+void GraphicsObject::setTransform()
+{
+    transform = QTransform();
+    transform.translate(parsedTransform.translate.x, parsedTransform.translate.y);
+    transform.scale(parsedTransform.scale.x, parsedTransform.scale.y);
+}
+
+void GraphicsObject::setHeheTransform(std::string propValue)
 {
     int i = 0;
     int start = 0;
@@ -157,9 +194,9 @@ void GraphicsObject::setTransform(std::string propValue)
             if (translateProp)
             {
                 if (cnt == 0)
-                    transform.translate(std::stold(attribute), 0);
+                    parsedTransform.moveTranslate(std::stold(attribute), 0);
                 if (cnt == 1)
-                    transform.translate(0, std::stold(attribute));
+                    parsedTransform.moveTranslate(0, std::stold(attribute));
                 cnt++;
                 if (cnt == 2)
                 {

@@ -1,5 +1,6 @@
 #include "path.h"
 #include "parser.h"
+#include "boundingBox.h"
 
 #include <iostream>
 #include <QDebug>
@@ -103,18 +104,34 @@ void Path::drawShape(QPainter &painter)
             path.closeSubpath();
     }
     painter.drawPath(path);
-    boundingBox = path.boundingRect();
+    pathBoundingBox = path.boundingRect();
     double pad = strokeWidth / 2.0;
-    boundingBox.adjust(-pad, -pad, pad, pad);
+    pathBoundingBox.adjust(-pad, -pad, pad, pad);
 }
 
-void Path::drawBoundingBox(QPainter &painter)
+void Path::setBoundingBox()
 {
-    painter.drawRect(boundingBox);
+    QPainterPath path;
+    for (auto &i : moves)
+    {
+        i->print();
+        if (i->type == 'M')
+            path.moveTo(i->coords[0], i->coords[1]);
+        else if (i->type == 'L')
+            path.lineTo(i->coords[0], i->coords[1]);
+        else if (i->type == 'Q')
+            path.quadTo(i->coords[0], i->coords[1], i->coords[2], i->coords[3]);
+        else if (i->type == 'Z')
+            path.closeSubpath();
+    }
+    pathBoundingBox = path.boundingRect();
+    double pad = strokeWidth / 2.0;
+    pathBoundingBox.adjust(-pad, -pad, pad, pad);
+    boundingBox = new BoundingBox(std::pair<ld, ld>(pathBoundingBox.x(), pathBoundingBox.y()), std::pair<ld, ld>(pathBoundingBox.x() + pathBoundingBox.width(), pathBoundingBox.y() + pathBoundingBox.height()));
 }
 
 bool Path::underMouse(int x, int y)
 {
     getLocalMouse(x, y);
-    return boundingBox.contains(x, y);
+    return pathBoundingBox.contains(x, y);
 }

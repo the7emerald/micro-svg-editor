@@ -1,5 +1,6 @@
 #include "circle.h"
 #include "parser.h"
+#include "boundingBox.h"
 
 #include <iostream>
 #include <QDebug>
@@ -34,9 +35,9 @@ void Circle::drawShape(QPainter &painter)
     painter.drawEllipse(x - r, y - r, 2 * r, 2 * r);
 }
 
-void Circle::drawBoundingBox(QPainter &painter)
+void Circle::setBoundingBox()
 {
-    painter.drawRect(x - r, y - r, 2 * r, 2 * r);
+    boundingBox=new BoundingBox(std::pair<ld, ld>(x - r - 0.5 * strokeWidth, y - r - 0.5 * strokeWidth), std::pair<ld, ld>(x + r + 0.5 * strokeWidth, y + r + 0.5 * strokeWidth));
 }
 
 bool Circle::underMouse(int x, int y)
@@ -49,7 +50,6 @@ bool Circle::underMouse(int x, int y)
         return ((((r - selectTolerance) * (r - selectTolerance)) <= dist) && (dist <= (r + strokeWidth + selectTolerance) * (r + strokeWidth + selectTolerance)));
     return ((dx * dx + dy * dy) <= (r + strokeWidth) * (r + strokeWidth));
 }
-
 
 void Circle::setRadius(ld r) { this->r = r; }
 ld Circle::getRadius() { return r; }

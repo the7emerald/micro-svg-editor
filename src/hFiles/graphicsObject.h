@@ -8,8 +8,11 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QTransform>
+#include "heheTransform.h"
 
 typedef long double ld;
+
+class BoundingBox;
 
 class GraphicsObject
 {
@@ -21,9 +24,14 @@ protected:
     ld strokeWidth = 1;
     int layer = -1;
     ld selectTolerance = 10;
-    QTransform transform;
+    QTransform transform = QTransform();
+    HeheTransform parsedTransform;
+    BoundingBox *boundingBox = nullptr;
+    ld anchorX, anchorY;
+    int scaleAnchorX = 1, scaleAnchorY = 1;
 
 public:
+    ~GraphicsObject();
     void init(std::string xml, int layer);
 
     virtual bool setPropValuePair(std::string propName, std::string propValue);
@@ -35,19 +43,21 @@ public:
     virtual void print();
 
     virtual bool underMouse(int x, int y);
+    virtual bool boundingBoxUnderMouse(int x, int y);
 
     void getLocalMouse(int &x, int &y);
 
     void paintBoundingBox(QPainter &painter);
-    virtual void drawBoundingBox(QPainter &painter);
+    virtual void setBoundingBox();
 
-    virtual void moveObject(int x, int y);
+    void moveObject(int x, int y);
+    void scaleObject(int x, int y);
 
     void setId(std::string id);
     void setX(ld x);
     void setY(ld y);
-    void setTransform(std::string propValue);
-    void updateTranslate(ld x=0,ld y=0);
+    void setHeheTransform(std::string propValue);
+    void setTransform();
     void setStyle(std::string style);
     void setFill(std::string fill);
     void setStroke(std::string stroke);

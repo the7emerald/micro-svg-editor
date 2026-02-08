@@ -45,6 +45,8 @@
 - inkscape has mm for dimensions and some ratio mess -- see that
 - path me no fill wala case handle
 - rect me no fill wala case handle
+- bounding box ke circles and stroke getting scaled up -- dont want it
+- polygon and polyline me need to add bounding box, and all stuff
 
 
 ## My knowedge

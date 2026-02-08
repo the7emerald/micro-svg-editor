@@ -6,6 +6,7 @@
 #include <QMouseEvent>
 
 #include "graphicsObject.h"
+#include "boundingBox.h"
 
 typedef long double ld;
 
@@ -16,6 +17,7 @@ private:
     void selectWidget(int x, int y);
     int selectedIndex = -1;
     bool isMouseDown=false;
+    bool isScaling=false;
     std::pair<int,int> mouseStartCoord; 
 
     bool isValidSelection();
@@ -31,7 +33,6 @@ protected:
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
-
 };
 
 #endif

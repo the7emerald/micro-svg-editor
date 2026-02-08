@@ -1,13 +1,14 @@
 #include "text.h"
 #include "parser.h"
+#include "boundingBox.h"
 
 #include <iostream>
 #include <QDebug>
 
 Text::Text(std::string xml, std::string textData, int layer)
 {
-    init(xml, layer);
     setText(textData);
+    init(xml, layer);
 }
 
 bool Text::setPropValuePair(std::string propName, std::string propValue)
@@ -36,20 +37,25 @@ void Text::drawShape(QPainter &painter)
     path.addText(x, y, painter.font(), getQString()); // to correctly use the fill prop-- else it just goes solid
     qDebug() << "Drawing text at (" << (double)x << ", " << (double)y << ") with size " << (double)fontSize;
     painter.drawPath(path);
-    boundingBox = path.boundingRect();
+    textBoundingBox = path.boundingRect();
     double pad = strokeWidth / 2.0;
-    boundingBox.adjust(-pad, -pad, pad, pad);
+    textBoundingBox.adjust(-pad, -pad, pad, pad);
 }
 
-void Text::drawBoundingBox(QPainter &painter)
+void Text::setBoundingBox()
 {
-    painter.drawRect(boundingBox);
+    QPainterPath path;
+    path.addText(x, y, QFont("Arial", fontSize), getQString());
+    textBoundingBox = path.boundingRect();
+    double pad = strokeWidth / 2.0;
+    textBoundingBox.adjust(-pad, -pad, pad, pad);
+    boundingBox = new BoundingBox(std::pair<ld, ld>(textBoundingBox.x(), textBoundingBox.y()), std::pair<ld, ld>(textBoundingBox.x() + textBoundingBox.width(), textBoundingBox.y() + textBoundingBox.height()));
 }
 
 bool Text::underMouse(int x, int y)
 {
     getLocalMouse(x, y);
-    return boundingBox.contains(x, y);
+    return textBoundingBox.contains(x, y);
 }
 
 QString Text::getQString()
@@ -60,7 +66,7 @@ QString Text::getQString()
     return qs;
 }
 
-void Text::setFontSize(ld size) { fontSize = size; }
+void Text::setFontSize(long double size) { fontSize = size; }
 void Text::setText(std::string text)
 {
     removeEndline(text);

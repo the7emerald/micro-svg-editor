@@ -11,15 +11,18 @@ private:
 public:
     Circle(std::string xml, int layer);
 
+    Circle(ld x, ld y, ld r, std::string fill = "black", std::string stroke = "black", ld strokeWidth = 1);
+
     bool setPropValuePair(std::string propName, std::string propValue) override;
 
     void print() override;
 
     void drawShape(QPainter &painter) override;
 
-    void drawBoundingBox(QPainter &painter) override;
+    void setBoundingBox() override;
 
     bool underMouse(int x, int y) override;
+
 
     void setRadius(ld r);
     ld getRadius();

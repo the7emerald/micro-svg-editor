@@ -1,5 +1,6 @@
 #include "line.h"
 #include "parser.h"
+#include "boundingBox.h"
 
 #include <iostream>
 #include <QLineF>
@@ -38,9 +39,9 @@ void Line::drawShape(QPainter &painter)
     painter.drawLine(x1, y1, x2, y2);
 }
 
-void Line::drawBoundingBox(QPainter &painter)
+void Line::setBoundingBox()
 {
-    painter.drawRect(std::min(x1, x2) - 0.5 * strokeWidth, std::min(y1, y2) - 0.5 * strokeWidth, abs(x2 - x1) + strokeWidth, abs(y2 - y1) + strokeWidth);
+    boundingBox=new BoundingBox(std::pair<ld, ld>(std::min(x1, x2) - 0.5 * strokeWidth, std::min(y1, y2) - 0.5 * strokeWidth), std::pair<ld, ld>(std::max(x1, x2) + 0.5 * strokeWidth, std::max(y1, y2) + 0.5 * strokeWidth));
 }
 
 bool Line::underMouse(int x, int y)
