@@ -17,6 +17,10 @@ public:
 
     void draw(QPainter &painter) override;
 
+    void showBoundingBox(QPainter &painter) override;
+
+    bool underMouse(int x, int y) override;
+
     void setRadius(ld r);
     ld getRadius();
 };

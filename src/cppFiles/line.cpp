@@ -1,6 +1,9 @@
 #include "line.h"
+#include "parser.h"
 
 #include <iostream>
+#include <QLineF>
+#include <cmath>
 #include <QDebug>
 
 Line::Line(std::string xml, int layer)
@@ -34,6 +37,38 @@ void Line::draw(QPainter &painter)
     GraphicsObject::draw(painter);
     qDebug() << "Drawing line from (" << (double)x1 << ", " << (double)y1 << ") to (" << (double)x2 << ", " << (double)y2 << ")";
     painter.drawLine(x1, y1, x2, y2);
+}
+
+void Line::showBoundingBox(QPainter &painter)
+{
+    painter.setBrush(Qt::NoBrush);
+    QPen pen;
+
+    pen.setColor(toQColor("grey"));
+    pen.setWidthF(1);
+    painter.setPen(pen);
+
+    painter.drawRect(std::min(x1, x2) - 0.5 * strokeWidth, std::min(y1, y2) - 0.5 * strokeWidth, abs(x2 - x1) + strokeWidth, abs(y2 - y1) + strokeWidth);
+}
+
+bool Line::underMouse(int x, int y)
+{
+    ld num = abs((x2 - x1) * (y1 - y) - (x1 - x) * (y2 - y1));
+    ld den = std::sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+    ld distFromLine = num / den;
+
+    ld xp = x1 + ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / (pow(x2 - x1, 2) + pow(y2 - y1, 2)) * (x2 - x1);
+    ld yp = y1 + ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / (pow(x2 - x1, 2) + pow(y2 - y1, 2)) * (y2 - y1);
+
+    ld distFrom1 = std::sqrt(pow(xp - x1, 2) + pow(yp - y1, 2));
+    ld distFrom2 = std::sqrt(pow(xp - x2, 2) + pow(yp - y2, 2));
+
+    std::cout<<"Line length: "<<den<<", distFromLine: "<<distFromLine<<", distFrom1: "<<distFrom1<<", distFrom2: "<<distFrom2<<std::endl;
+
+    if (distFrom1 + distFrom2 > den + selectTolerance)
+        return false;
+
+    return (distFromLine <= selectTolerance + strokeWidth / 2);
 }
 
 void Line::setX1(ld x1) { this->x1 = x1; }

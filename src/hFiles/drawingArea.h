@@ -3,6 +3,7 @@
 
 #include <QPainter>
 #include <QWidget>
+#include <QMouseEvent>
 
 #include "graphicsObject.h"
 
@@ -12,6 +13,8 @@ class DrawingArea : public QWidget
 {
 private:
     std::pair<ld, ld> size;
+    void selectWidget(int x, int y);
+    int selectedIndex = -1;
 
 public:
     std::vector<std::unique_ptr<GraphicsObject>> objects;
@@ -21,6 +24,7 @@ public:
 
 protected:
     void paintEvent(QPaintEvent *) override;
+    void mousePressEvent(QMouseEvent *event) override;
 };
 
 #endif

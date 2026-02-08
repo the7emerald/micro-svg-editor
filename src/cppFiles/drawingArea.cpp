@@ -23,6 +23,7 @@ DrawingArea::DrawingArea(std::string file)
 void DrawingArea::updateFilePath(std::string file)
 {
     objects.clear();
+    selectedIndex = -1;
     if (file.empty())
     {
         this->hide();
@@ -31,6 +32,7 @@ void DrawingArea::updateFilePath(std::string file)
     objects = readSvgXml(file, size);            // get the circle objects
     this->setFixedSize(size.first, size.second); // give the drawing area some size
     this->show();
+    repaint();
 }
 
 void DrawingArea::paintEvent(QPaintEvent *)
@@ -42,4 +44,34 @@ void DrawingArea::paintEvent(QPaintEvent *)
     {
         obj->draw(painter);
     }
+    if (selectedIndex != -1 && selectedIndex < objects.size())
+        objects[selectedIndex]->showBoundingBox(painter);
+}
+
+void DrawingArea::mousePressEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton) // if left mouse click
+    {
+        int x = event->pos().x();
+        int y = event->pos().y();
+        qDebug() << "Canvas clicked at:" << x << "," << y;
+
+        selectWidget(x, y);
+    }
+}
+
+void DrawingArea::selectWidget(int x, int y)
+{
+    for (int i = objects.size() - 1; i >= 0; i--)
+    {
+        if (objects[i]->underMouse(x, y))
+        {
+            std::cout << "selected object has id: " << objects[i]->getId() << std::endl;
+            selectedIndex = i;
+            repaint();
+            return;
+        }
+    }
+    selectedIndex = -1;
+    repaint();
 }

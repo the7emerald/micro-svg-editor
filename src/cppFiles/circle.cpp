@@ -1,4 +1,5 @@
 #include "circle.h"
+#include "parser.h"
 
 #include <iostream>
 #include <QDebug>
@@ -32,6 +33,28 @@ void Circle::draw(QPainter &painter)
     GraphicsObject::draw(painter);
     qDebug() << "Drawing circle at (" << (double)x << ", " << (double)y << ") with radius " << (double)r;
     painter.drawEllipse(x - r, y - r, 2 * r, 2 * r);
+}
+
+void Circle::showBoundingBox(QPainter &painter)
+{
+    painter.setBrush(Qt::NoBrush);
+    QPen pen;
+
+    pen.setColor(toQColor("grey"));
+    pen.setWidthF(1);
+    painter.setPen(pen);
+
+    painter.drawRect(x - r, y - r, 2 * r, 2 * r);
+}
+
+bool Circle::underMouse(int x, int y)
+{
+    ld dx = x - this->x;
+    ld dy = y - this->y;
+    ld dist = dx * dx + dy * dy;
+    if (fill == "none")
+        return ((((r - selectTolerance) * (r - selectTolerance)) <= dist) && (dist <= (r + strokeWidth + selectTolerance) * (r + strokeWidth + selectTolerance)));
+    return ((dx * dx + dy * dy) <= (r + strokeWidth) * (r + strokeWidth));
 }
 
 void Circle::setRadius(ld r) { this->r = r; }

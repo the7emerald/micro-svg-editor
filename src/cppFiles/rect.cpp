@@ -1,4 +1,5 @@
 #include "rect.h"
+#include "parser.h"
 
 #include <iostream>
 #include <QDebug>
@@ -38,6 +39,31 @@ void Rect::draw(QPainter &painter)
     GraphicsObject::draw(painter);
     qDebug() << "Drawing rect at (" << (double)x << ", " << (double)y << ") with width " << (double)w << ") with height " << (double)h;
     painter.drawRoundedRect(x, y, w, h, rx, ry);
+}
+
+void Rect::showBoundingBox(QPainter &painter)
+{
+    painter.setBrush(Qt::NoBrush);
+    QPen pen;
+
+    pen.setColor(toQColor("grey"));
+    pen.setWidthF(1);
+    painter.setPen(pen);
+
+    painter.drawRect(x - strokeWidth * 0.5, y - strokeWidth * 0.5, w + strokeWidth, h + strokeWidth);
+}
+
+bool Rect::underMouse(int x, int y)
+{
+    // if (fill == "none")
+    // {
+    //     bool xDir = ((x <= this->x + w + strokeWidth + 10) && (x >= this->x + w - strokeWidth - 10)) || ((x >= this->x - strokeWidth - 10) && (x <= this->x + strokeWidth * 0.5 + 10));
+    //     bool yDir = ((y <= this->y + h + strokeWidth + 10) && (y >= this->y + h - strokeWidth - 10)) || ((y >= this->y - strokeWidth - 10) && (y <= this->y + strokeWidth * 0.5 + 10));
+    //     return xDir && yDir;
+    // }
+    bool xDir = (x <= this->x + w + strokeWidth) && (x >= this->x - strokeWidth);
+    bool yDir = (y <= this->y + h + strokeWidth) && (y >= this->y - strokeWidth);
+    return xDir && yDir;
 }
 
 void Rect::setHeight(ld h) { this->h = h; }

@@ -12,7 +12,7 @@ class MainWindow : public QMainWindow
 {
 protected:
     std::string file;
-    DrawingArea *canvas;
+    DrawingArea *drawingArea;
     MenuBar *menuBar;
     ToolBar *toolBar;
 

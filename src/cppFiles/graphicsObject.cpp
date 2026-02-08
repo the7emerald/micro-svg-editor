@@ -74,6 +74,7 @@ void GraphicsObject::draw(QPainter &painter)
         painter.setBrush(Qt::NoBrush);
 
     QPen pen;
+    pen.setJoinStyle(Qt::MiterJoin);
     if (stroke != "none")
     {
         pen.setColor(toQColor(stroke));
@@ -88,6 +89,10 @@ void GraphicsObject::print()
 {
     std::cout << "Element ID: " << id << ", X: " << x << ", Y: " << y << ", Fill: " << fill << ", Stroke: " << stroke << ", Stroke Width: " << strokeWidth << std::endl;
 }
+
+void GraphicsObject::showBoundingBox(QPainter &painter) {}
+
+bool GraphicsObject::underMouse(int x, int y) { return false; }
 
 void GraphicsObject::setId(std::string id) { this->id = id; }
 void GraphicsObject::setX(ld x) { this->x = x; }

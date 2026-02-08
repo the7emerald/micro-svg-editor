@@ -19,6 +19,7 @@ protected:
     std::string stroke = "none";
     ld strokeWidth = 1;
     int layer = -1;
+    ld selectTolerance = 10;
 
 public:
     void init(std::string xml, int layer);
@@ -28,6 +29,10 @@ public:
     virtual void draw(QPainter &painter);
 
     virtual void print();
+
+    virtual bool underMouse(int x, int y);
+
+    virtual void showBoundingBox(QPainter &painter);
 
     void setId(std::string id);
     void setX(ld x);

@@ -1,4 +1,8 @@
-<svg width="210" height="210" xmlns="http://www.w3.org/2000/svg">
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="800" height="800" fill="white"/>
   <circle id="d" cx="105" cy="105" r="100" fill="yellow" stroke="black" stroke-width="4" />
-  <circle cx="205" cy="105" r="100" fill="yellow" stroke="black" stroke-width="4" />
-</svg>
+  <circle cx="205" cy="105" r="100" fill="none" stroke="black" stroke-width="4" />
+<rect x="10" y="10" width="50" height="50" fill="blue"/>
+<rect id="blah" x="400" y="400" width="500" height="100" fill="none" stroke="black" stroke-width="20"/>
+<line x1="200" y1="200" x2="500" y2="500" stroke="black" stroke-width="10"/>
+</svg>  

@@ -19,7 +19,7 @@
        d ="M 126.51864,70.474576 94.228771,39.819212 104.63216,-3.4723137 147.32542,-16.108476 179.61528,14.546888 169.21189,57.838414 Z"/>
 <polygon points="150,15 258,77 258,202 150,265"
   style="fill:lime;stroke:purple;stroke-width:3" /> 
-  <text x="100" y="105" fill="white" font-size="50" stroke="blue" stroke-width="1"> I &lt;/text&gt; love svg</text>
+  <text x="100" y="105" fill="white" font-size="50" stroke="blue" stroke-width="1"> I &lt;3 sbvg</text>
    <line x1="10" y1="10" x2="150" y2="150" stroke="white" stroke-width="2" />
    <path d="M 200,200 L 350,450" stroke="red" fill="blue" />
   </svg> 

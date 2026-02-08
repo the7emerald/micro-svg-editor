@@ -24,11 +24,11 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 
     auto *mainLayout = new QGridLayout(central);
     toolBar = new ToolBar();
-    canvas = new DrawingArea(file);
+    drawingArea = new DrawingArea(file);
     menuBar = new MenuBar(nullptr);
 
     mainLayout->addWidget(menuBar, 0, 1);
-    mainLayout->addWidget(canvas, 1, 1, Qt::AlignCenter);
+    mainLayout->addWidget(drawingArea, 1, 1, Qt::AlignCenter);
     mainLayout->addWidget(toolBar, 1, 0);
 
     connect(menuBar->getOpenButton(), &QPushButton::clicked, this, &MainWindow::openFile);
@@ -43,12 +43,12 @@ void MainWindow::openFile()
         return;
     std::cout << "opening: " << filePath.toStdString() << std::endl;
     this->file = filePath.toStdString();
-    canvas->updateFilePath(file);
+    drawingArea->updateFilePath(file);
 }
 
 void MainWindow::closeFile()
 {
     std::cout << "hehe closing" << std::endl;
     this->file = "";
-    canvas->updateFilePath(file);
+    drawingArea->updateFilePath(file);
 }
