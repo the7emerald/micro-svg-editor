@@ -28,27 +28,20 @@ void Circle::print()
     std::cout << "Radius: " << this->r << std::endl;
 }
 
-void Circle::draw(QPainter &painter)
+void Circle::drawShape(QPainter &painter)
 {
-    GraphicsObject::draw(painter);
     qDebug() << "Drawing circle at (" << (double)x << ", " << (double)y << ") with radius " << (double)r;
     painter.drawEllipse(x - r, y - r, 2 * r, 2 * r);
 }
 
-void Circle::showBoundingBox(QPainter &painter)
+void Circle::drawBoundingBox(QPainter &painter)
 {
-    painter.setBrush(Qt::NoBrush);
-    QPen pen;
-
-    pen.setColor(toQColor("grey"));
-    pen.setWidthF(1);
-    painter.setPen(pen);
-
     painter.drawRect(x - r, y - r, 2 * r, 2 * r);
 }
 
 bool Circle::underMouse(int x, int y)
 {
+    getLocalMouse(x, y);
     ld dx = x - this->x;
     ld dy = y - this->y;
     ld dist = dx * dx + dy * dy;

@@ -45,7 +45,7 @@ void DrawingArea::paintEvent(QPaintEvent *)
         obj->draw(painter);
     }
     if (isValidSelection())
-        objects[selectedIndex]->showBoundingBox(painter);
+        objects[selectedIndex]->paintBoundingBox(painter);
 }
 
 void DrawingArea::mousePressEvent(QMouseEvent *event)

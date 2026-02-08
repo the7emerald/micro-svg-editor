@@ -15,7 +15,7 @@ public:
 
     void print() override;
 
-    void draw(QPainter &painter) override;
+    void drawShape(QPainter &painter) override;
 };
 
 #endif

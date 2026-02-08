@@ -15,9 +15,9 @@ public:
 
     void print() override;
 
-    void draw(QPainter &painter) override;
+    void drawShape(QPainter &painter) override;
 
-    void showBoundingBox(QPainter &painter) override;
+    void drawBoundingBox(QPainter &painter) override;
 
     bool underMouse(int x, int y) override;
     void moveObject(int x, int y) override;

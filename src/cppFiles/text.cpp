@@ -29,9 +29,8 @@ void Text::print()
     std::cout << "Font size: " << fontSize << std::endl;
 }
 
-void Text::draw(QPainter &painter)
+void Text::drawShape(QPainter &painter)
 {
-    GraphicsObject::draw(painter);
     painter.setFont(QFont("Arial", fontSize));
     QPainterPath path;
     path.addText(x, y, painter.font(), getQString()); // to correctly use the fill prop-- else it just goes solid
@@ -42,20 +41,14 @@ void Text::draw(QPainter &painter)
     boundingBox.adjust(-pad, -pad, pad, pad);
 }
 
-void Text::showBoundingBox(QPainter &painter)
+void Text::drawBoundingBox(QPainter &painter)
 {
-    painter.setBrush(Qt::NoBrush);
-    QPen pen;
-
-    pen.setColor(toQColor("grey"));
-    pen.setWidthF(1);
-    painter.setPen(pen);
-
     painter.drawRect(boundingBox);
 }
 
 bool Text::underMouse(int x, int y)
 {
+    getLocalMouse(x, y);
     return boundingBox.contains(x, y);
 }
 

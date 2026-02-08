@@ -86,9 +86,8 @@ void Path::print()
     std::cout << "I am a path" << std::endl;
 }
 
-void Path::draw(QPainter &painter)
+void Path::drawShape(QPainter &painter)
 {
-    GraphicsObject::draw(painter);
     qDebug() << "Drawing path at";
     QPainterPath path;
     for (auto &i : moves)
@@ -103,28 +102,19 @@ void Path::draw(QPainter &painter)
         else if (i->type == 'Z')
             path.closeSubpath();
     }
-    // painter.save();
-    // painter.translate(transformX,transformY);
     painter.drawPath(path);
     boundingBox = path.boundingRect();
     double pad = strokeWidth / 2.0;
     boundingBox.adjust(-pad, -pad, pad, pad);
-    // painter.restore();
 }
 
-void Path::showBoundingBox(QPainter &painter)
+void Path::drawBoundingBox(QPainter &painter)
 {
-    painter.setBrush(Qt::NoBrush);
-    QPen pen;
-
-    pen.setColor(toQColor("grey"));
-    pen.setWidthF(1);
-    painter.setPen(pen);
-
     painter.drawRect(boundingBox);
 }
 
 bool Path::underMouse(int x, int y)
 {
+    getLocalMouse(x, y);
     return boundingBox.contains(x, y);
 }

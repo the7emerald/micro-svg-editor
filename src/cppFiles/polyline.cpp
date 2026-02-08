@@ -49,9 +49,9 @@ void Polyline::print()
     std::cout << "I am a polyline" << std::endl;
 }
 
-void Polyline::draw(QPainter &painter)
+void Polyline::drawShape(QPainter &painter)
 {
-    GraphicsObject::draw(painter);
+    // GraphicsObject::draw(painter);
     qDebug() << "Drawing polyline at";
     QPolygon polyline;
     for (auto &i : points)

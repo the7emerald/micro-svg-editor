@@ -49,9 +49,9 @@ void Polygon::print()
     std::cout << "I am a polygon" << std::endl;
 }
 
-void Polygon::draw(QPainter &painter)
+void Polygon::drawShape(QPainter &painter)
 {
-    GraphicsObject::draw(painter);
+    // GraphicsObject::draw(painter);
     qDebug() << "Drawing polygon at";
     QPolygon polygon;
     for (auto &i : points)

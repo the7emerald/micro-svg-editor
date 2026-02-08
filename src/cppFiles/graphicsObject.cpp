@@ -61,7 +61,7 @@ bool GraphicsObject::setPropValuePair(std::string propName, std::string propValu
         setStroke(propValue);
     else if (propName == "stroke-width")
         setStrokeWidth(std::stold(propValue));
-        else if (propName == "transform")
+    else if (propName == "transform")
         setTransform(propValue);
     else
         return false;
@@ -85,6 +85,10 @@ void GraphicsObject::draw(QPainter &painter)
     else
         pen = Qt::NoPen;
     painter.setPen(pen);
+    painter.save();
+    painter.translate(transformX, transformY);
+    drawShape(painter);
+    painter.restore();
 }
 
 void GraphicsObject::print()
@@ -92,9 +96,34 @@ void GraphicsObject::print()
     std::cout << "Element ID: " << id << ", X: " << x << ", Y: " << y << ", Fill: " << fill << ", Stroke: " << stroke << ", Stroke Width: " << strokeWidth << std::endl;
 }
 
-void GraphicsObject::showBoundingBox(QPainter &painter) {}
+void GraphicsObject::paintBoundingBox(QPainter &painter)
+{
+    painter.setBrush(Qt::NoBrush);
+    QPen pen;
+
+    pen.setColor(toQColor("grey"));
+    pen.setWidthF(1);
+    painter.setPen(pen);
+    painter.setPen(pen);
+    painter.save();
+    painter.translate(transformX, transformY);
+    drawBoundingBox(painter);
+    painter.restore();
+}
+
+void GraphicsObject::drawShape(QPainter &painter) {}
+void GraphicsObject::drawBoundingBox(QPainter &painter) {}
 
 void GraphicsObject::moveObject(int x, int y) {}
+
+void GraphicsObject::getLocalMouse(int &x, int &y)
+{
+    QTransform transform;
+    transform.translate(transformX, transformY);
+    QPointF point = transform.inverted().map(QPointF(x, y));
+    x = point.x();
+    y = point.y();
+}
 
 bool GraphicsObject::underMouse(int x, int y) { return false; }
 
@@ -104,12 +133,13 @@ void GraphicsObject::setY(ld y) { this->y = y; }
 void GraphicsObject::setTransformX(ld x) { transformX = x; }
 void GraphicsObject::setTransformY(ld y) { transformY = y; }
 
-void GraphicsObject::setTransform(std::string propValue){
+void GraphicsObject::setTransform(std::string propValue)
+{
     int i = 0;
     int start = 0;
     int cnt = 0;
     // std::cout<<"transofmring"<<std::endl;
-            bool translateProp=false;
+    bool translateProp = false;
     while (i < propValue.size())
     {
         while (i < propValue.size() && (propValue[i] == ' ' || propValue[i] == '(' || propValue[i] == ',' || propValue[i] == ')'))
@@ -121,20 +151,27 @@ void GraphicsObject::setTransform(std::string propValue){
         std::cout << attribute << std::endl;
         if (attribute == "translate")
         {
-            translateProp=true;
+            translateProp = true;
         }
         else if (isNumber(attribute))
         {
-            if(translateProp){
-            if (cnt==0)transformX=std::stold(attribute);
-            if (cnt==1)transformY=std::stold(attribute);
-            cnt++;
-            if (cnt == 2)
+            if (translateProp)
             {
+                if (cnt == 0)
+                    transformX = std::stold(attribute);
+                if (cnt == 1)
+                    transformY = std::stold(attribute);
+                cnt++;
+                if (cnt == 2)
+                {
+                    return;
+                }
+            }
+            else
+            {
+                transformY = 0;
                 return;
             }
-        }
-        else {transformY=0;return;}
         }
         i++;
         start = i;

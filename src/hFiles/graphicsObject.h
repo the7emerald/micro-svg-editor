@@ -27,13 +27,18 @@ public:
 
     virtual bool setPropValuePair(std::string propName, std::string propValue);
 
-    virtual void draw(QPainter &painter);
+    void draw(QPainter &painter);
+
+    virtual void drawShape(QPainter &painter);
 
     virtual void print();
 
     virtual bool underMouse(int x, int y);
 
-    virtual void showBoundingBox(QPainter &painter);
+    void getLocalMouse(int &x, int &y);
+
+    void paintBoundingBox(QPainter &painter);
+    virtual void drawBoundingBox(QPainter &painter);
 
     virtual void moveObject(int x, int y);
 

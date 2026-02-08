@@ -32,27 +32,20 @@ void Line::print()
     std::cout << "x1: " << x1 << ", y1: " << y1 << ", x2: " << x2 << ", y2: " << y2 << std::endl;
 }
 
-void Line::draw(QPainter &painter)
+void Line::drawShape(QPainter &painter)
 {
-    GraphicsObject::draw(painter);
     qDebug() << "Drawing line from (" << (double)x1 << ", " << (double)y1 << ") to (" << (double)x2 << ", " << (double)y2 << ")";
     painter.drawLine(x1, y1, x2, y2);
 }
 
-void Line::showBoundingBox(QPainter &painter)
+void Line::drawBoundingBox(QPainter &painter)
 {
-    painter.setBrush(Qt::NoBrush);
-    QPen pen;
-
-    pen.setColor(toQColor("grey"));
-    pen.setWidthF(1);
-    painter.setPen(pen);
-
     painter.drawRect(std::min(x1, x2) - 0.5 * strokeWidth, std::min(y1, y2) - 0.5 * strokeWidth, abs(x2 - x1) + strokeWidth, abs(y2 - y1) + strokeWidth);
 }
 
 bool Line::underMouse(int x, int y)
 {
+    getLocalMouse(x, y);
     ld num = abs((x2 - x1) * (y1 - y) - (x1 - x) * (y2 - y1));
     ld den = std::sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
     ld distFromLine = num / den;
