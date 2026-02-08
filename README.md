@@ -34,6 +34,8 @@
 
 - text parsing: doesnt end with /> tags instead has <> and </> tags and this switch to getline with delimiter
 
+- polyline doesnt support fill: if u pass in fill - ignored
+
 
 
 ## TODO

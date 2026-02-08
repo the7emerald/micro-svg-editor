@@ -20,7 +20,7 @@
 #include "polygon.h"
 #include "text.h"
 #include "line.h"
-
+#include "polyline.h"
 typedef long double ld;
 
 bool isEndline(char c) { return c == '\n'; }
@@ -84,7 +84,7 @@ std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path,
         while (i < line.size() && line[i] != ' ' && line[i] != '\n')
             i++;
         shape = line.substr(0, i);
-        if (shape != "circle" && shape != "rect" && shape != "svg" && shape != "path" && shape != "polygon" && shape != "text" && shape != "line")
+        if (shape != "circle" && shape != "rect" && shape != "svg" && shape != "path" && shape != "polygon" && shape != "text" && shape != "line" && shape!="polyline")
             continue;
         line.erase(0, i);
 
@@ -112,6 +112,8 @@ std::vector<std::unique_ptr<GraphicsObject>> readSvgXml(const std::string &path,
             objects.push_back(std::make_unique<Path>(line, objects.size() + 1));
         if (shape == "polygon")
             objects.push_back(std::make_unique<Polygon>(line, objects.size() + 1));
+        if (shape == "polyline")
+            objects.push_back(std::make_unique<Polyline>(line, objects.size() + 1));
         if (shape == "line")
             objects.push_back(std::make_unique<Line>(line, objects.size() + 1));
     }
