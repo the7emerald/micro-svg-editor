@@ -66,14 +66,6 @@ bool Line::underMouse(int x, int y)
     return (distFromLine <= selectTolerance + strokeWidth / 2);
 }
 
-void Line::moveObject(int x, int y)
-{
-    setX1(x1 + x);
-    setY1(y1 + y);
-    setX2(x2 + x);
-    setY2(y2 + y);
-}
-
 void Line::setX1(ld x1) { this->x1 = x1; }
 void Line::setY1(ld y1) { this->y1 = y1; }
 void Line::setX2(ld x2) { this->x2 = x2; }

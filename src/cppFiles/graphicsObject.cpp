@@ -86,7 +86,7 @@ void GraphicsObject::draw(QPainter &painter)
         pen = Qt::NoPen;
     painter.setPen(pen);
     painter.save();
-    painter.translate(transformX, transformY);
+    painter.setTransform(transform);
     drawShape(painter);
     painter.restore();
 }
@@ -106,7 +106,7 @@ void GraphicsObject::paintBoundingBox(QPainter &painter)
     painter.setPen(pen);
     painter.setPen(pen);
     painter.save();
-    painter.translate(transformX, transformY);
+    painter.setTransform(transform);
     drawBoundingBox(painter);
     painter.restore();
 }
@@ -114,12 +114,13 @@ void GraphicsObject::paintBoundingBox(QPainter &painter)
 void GraphicsObject::drawShape(QPainter &painter) {}
 void GraphicsObject::drawBoundingBox(QPainter &painter) {}
 
-void GraphicsObject::moveObject(int x, int y) {}
+void GraphicsObject::moveObject(int x, int y)
+{
+    updateTranslate(x, y);
+}
 
 void GraphicsObject::getLocalMouse(int &x, int &y)
 {
-    QTransform transform;
-    transform.translate(transformX, transformY);
     QPointF point = transform.inverted().map(QPointF(x, y));
     x = point.x();
     y = point.y();
@@ -130,15 +131,13 @@ bool GraphicsObject::underMouse(int x, int y) { return false; }
 void GraphicsObject::setId(std::string id) { this->id = id; }
 void GraphicsObject::setX(ld x) { this->x = x; }
 void GraphicsObject::setY(ld y) { this->y = y; }
-void GraphicsObject::setTransformX(ld x) { transformX = x; }
-void GraphicsObject::setTransformY(ld y) { transformY = y; }
+void GraphicsObject::updateTranslate(ld x, ld y) { transform.translate(x, y); }
 
 void GraphicsObject::setTransform(std::string propValue)
 {
     int i = 0;
     int start = 0;
     int cnt = 0;
-    // std::cout<<"transofmring"<<std::endl;
     bool translateProp = false;
     while (i < propValue.size())
     {
@@ -158,9 +157,9 @@ void GraphicsObject::setTransform(std::string propValue)
             if (translateProp)
             {
                 if (cnt == 0)
-                    transformX = std::stold(attribute);
+                    transform.translate(std::stold(attribute), 0);
                 if (cnt == 1)
-                    transformY = std::stold(attribute);
+                    transform.translate(0, std::stold(attribute));
                 cnt++;
                 if (cnt == 2)
                 {
@@ -168,10 +167,7 @@ void GraphicsObject::setTransform(std::string propValue)
                 }
             }
             else
-            {
-                transformY = 0;
                 return;
-            }
         }
         i++;
         start = i;

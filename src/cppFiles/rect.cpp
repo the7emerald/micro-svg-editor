@@ -53,12 +53,6 @@ bool Rect::underMouse(int x, int y)
     return xDir && yDir;
 }
 
-void Rect::moveObject(int x, int y)
-{
-    setX(this->x + x);
-    setY(this->y + y);
-}
-
 void Rect::setHeight(ld h) { this->h = h; }
 void Rect::setWidth(ld w) { this->w = w; }
 void Rect::setRx(ld rx)

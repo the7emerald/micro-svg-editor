@@ -7,6 +7,7 @@
 #include <QColor>
 #include <QPainter>
 #include <QPainterPath>
+#include <QTransform>
 
 typedef long double ld;
 
@@ -20,7 +21,7 @@ protected:
     ld strokeWidth = 1;
     int layer = -1;
     ld selectTolerance = 10;
-    ld transformX=0, transformY=0;
+    QTransform transform;
 
 public:
     void init(std::string xml, int layer);
@@ -46,8 +47,7 @@ public:
     void setX(ld x);
     void setY(ld y);
     void setTransform(std::string propValue);
-        void setTransformX(ld x);
-    void setTransformY(ld y);
+    void updateTranslate(ld x=0,ld y=0);
     void setStyle(std::string style);
     void setFill(std::string fill);
     void setStroke(std::string stroke);

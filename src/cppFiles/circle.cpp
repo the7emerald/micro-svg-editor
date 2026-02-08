@@ -50,11 +50,6 @@ bool Circle::underMouse(int x, int y)
     return ((dx * dx + dy * dy) <= (r + strokeWidth) * (r + strokeWidth));
 }
 
-void Circle::moveObject(int x, int y)
-{
-    setX(this->x + x);
-    setY(this->y + y);
-}
 
 void Circle::setRadius(ld r) { this->r = r; }
 ld Circle::getRadius() { return r; }

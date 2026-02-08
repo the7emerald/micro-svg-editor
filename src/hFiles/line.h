@@ -20,7 +20,6 @@ public:
     void drawBoundingBox(QPainter &painter) override;
 
     bool underMouse(int x, int y) override;
-    void moveObject(int x, int y) override;
 
     void setX1(ld x1);
     void setY1(ld y1);
