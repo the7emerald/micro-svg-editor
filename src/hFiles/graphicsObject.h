@@ -34,6 +34,8 @@ public:
 
     virtual void showBoundingBox(QPainter &painter);
 
+    virtual void moveObject(int x, int y);
+
     void setId(std::string id);
     void setX(ld x);
     void setY(ld y);

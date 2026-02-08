@@ -92,6 +92,8 @@ void GraphicsObject::print()
 
 void GraphicsObject::showBoundingBox(QPainter &painter) {}
 
+void GraphicsObject::moveObject(int x, int y) {}
+
 bool GraphicsObject::underMouse(int x, int y) { return false; }
 
 void GraphicsObject::setId(std::string id) { this->id = id; }

@@ -21,6 +21,8 @@ public:
 
     bool underMouse(int x, int y) override;
 
+    void moveObject(int x, int y) override;
+
     void setHeight(ld h);
     void setWidth(ld w);
     void setRx(ld rx);

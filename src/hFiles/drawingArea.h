@@ -15,6 +15,10 @@ private:
     std::pair<ld, ld> size;
     void selectWidget(int x, int y);
     int selectedIndex = -1;
+    bool isMouseDown=false;
+    std::pair<int,int> mouseStartCoord; 
+
+    bool isValidSelection();
 
 public:
     std::vector<std::unique_ptr<GraphicsObject>> objects;
@@ -25,6 +29,9 @@ public:
 protected:
     void paintEvent(QPaintEvent *) override;
     void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+
 };
 
 #endif

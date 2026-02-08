@@ -57,18 +57,28 @@ bool Line::underMouse(int x, int y)
     ld den = std::sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
     ld distFromLine = num / den;
 
+    // find coords of perepneciular to the line
     ld xp = x1 + ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / (pow(x2 - x1, 2) + pow(y2 - y1, 2)) * (x2 - x1);
     ld yp = y1 + ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / (pow(x2 - x1, 2) + pow(y2 - y1, 2)) * (y2 - y1);
 
     ld distFrom1 = std::sqrt(pow(xp - x1, 2) + pow(yp - y1, 2));
     ld distFrom2 = std::sqrt(pow(xp - x2, 2) + pow(yp - y2, 2));
+    // abv two ka sum shd be equal to line lengthelse perpenciudlar shd lie on the line segment
 
-    std::cout<<"Line length: "<<den<<", distFromLine: "<<distFromLine<<", distFrom1: "<<distFrom1<<", distFrom2: "<<distFrom2<<std::endl;
+    std::cout << "Line length: " << den << ", distFromLine: " << distFromLine << ", distFrom1: " << distFrom1 << ", distFrom2: " << distFrom2 << std::endl;
 
     if (distFrom1 + distFrom2 > den + selectTolerance)
         return false;
 
     return (distFromLine <= selectTolerance + strokeWidth / 2);
+}
+
+void Line::moveObject(int x, int y)
+{
+    setX1(x1 + x);
+    setY1(y1 + y);
+    setX2(x2 + x);
+    setY2(y2 + y);
 }
 
 void Line::setX1(ld x1) { this->x1 = x1; }

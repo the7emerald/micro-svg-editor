@@ -44,7 +44,7 @@ void DrawingArea::paintEvent(QPaintEvent *)
     {
         obj->draw(painter);
     }
-    if (selectedIndex != -1 && selectedIndex < objects.size())
+    if (isValidSelection())
         objects[selectedIndex]->showBoundingBox(painter);
 }
 
@@ -55,9 +55,39 @@ void DrawingArea::mousePressEvent(QMouseEvent *event)
         int x = event->pos().x();
         int y = event->pos().y();
         qDebug() << "Canvas clicked at:" << x << "," << y;
-
         selectWidget(x, y);
+        isMouseDown = true;
+        mouseStartCoord = {x, y};
     }
+}
+
+void DrawingArea::mouseMoveEvent(QMouseEvent *event)
+{
+    if (isMouseDown)
+    {
+        int x = event->pos().x();
+        int y = event->pos().y();
+        if (isValidSelection())
+        {
+            objects[selectedIndex]->moveObject(-mouseStartCoord.first + x, -mouseStartCoord.second + y);
+            mouseStartCoord = {x, y};
+            repaint();
+        }
+        qDebug() << "Mouse moved at:" << x << "," << y;
+    }
+}
+
+void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton && isMouseDown)
+    {
+        isMouseDown = false;
+    }
+}
+
+bool DrawingArea::isValidSelection()
+{
+    return (selectedIndex != -1 && selectedIndex < objects.size());
 }
 
 void DrawingArea::selectWidget(int x, int y)
