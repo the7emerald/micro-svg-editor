@@ -41,6 +41,8 @@
 - path currently supports only M, L, Q and Z commands but there are more commands like C, S, H, V etc. that can be added to make it more robust
 - add more attributes to the objects like fill, stroke, stroke-width etc. and parse them
 - inkscape has mm for dimensions and some ratio mess -- see that
+- path me no fill wala case handle
+- rect me no fill wala case handle
 
 
 ## My knowedge

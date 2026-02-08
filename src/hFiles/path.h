@@ -16,6 +16,7 @@ class Path : public GraphicsObject
 private:
     std::vector<std::unique_ptr<PathMove>> moves;
     const std::unordered_map<char, int> numAtt = {{'M', 2}, {'Q', 4}, {'L', 2}, {'Z', 0}};
+    QRectF boundingBox;
 
 public:
     Path(std::string xml, int layer);
@@ -25,6 +26,12 @@ public:
     void print() override;
 
     void draw(QPainter &painter) override;
+
+    void showBoundingBox(QPainter &painter) override;
+
+    // void moveObject(int x, int y) override;
+
+    bool underMouse(int x, int y) override;
 };
 
 #endif

@@ -37,6 +37,26 @@ void Text::draw(QPainter &painter)
     path.addText(x, y, painter.font(), getQString()); // to correctly use the fill prop-- else it just goes solid
     qDebug() << "Drawing text at (" << (double)x << ", " << (double)y << ") with size " << (double)fontSize;
     painter.drawPath(path);
+    boundingBox = path.boundingRect();
+    double pad = strokeWidth / 2.0;
+    boundingBox.adjust(-pad, -pad, pad, pad);
+}
+
+void Text::showBoundingBox(QPainter &painter)
+{
+    painter.setBrush(Qt::NoBrush);
+    QPen pen;
+
+    pen.setColor(toQColor("grey"));
+    pen.setWidthF(1);
+    painter.setPen(pen);
+
+    painter.drawRect(boundingBox);
+}
+
+bool Text::underMouse(int x, int y)
+{
+    return boundingBox.contains(x, y);
 }
 
 QString Text::getQString()

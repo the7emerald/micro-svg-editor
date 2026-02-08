@@ -8,6 +8,7 @@ class Text : public GraphicsObject
 private:
     long double fontSize;
     std::string text;
+    QRectF boundingBox;
 
 public:
     Text(std::string xml, std::string textData, int layer);
@@ -17,6 +18,9 @@ public:
     void print() override;
 
     void draw(QPainter &painter) override;
+    void showBoundingBox(QPainter &painter) override;
+    bool underMouse(int x, int y) override;
+    // void moveObject(int x, int y) override;
 
     QString getQString();
 

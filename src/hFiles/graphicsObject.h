@@ -15,11 +15,12 @@ class GraphicsObject
 protected:
     std::string id = "Default";
     ld x = 0, y = 0;
-    std::string fill = "none";
-    std::string stroke = "none";
+    std::string fill = "black";
+    std::string stroke = "black";
     ld strokeWidth = 1;
     int layer = -1;
     ld selectTolerance = 10;
+    ld transformX=0, transformY=0;
 
 public:
     void init(std::string xml, int layer);
@@ -39,6 +40,9 @@ public:
     void setId(std::string id);
     void setX(ld x);
     void setY(ld y);
+    void setTransform(std::string propValue);
+        void setTransformX(ld x);
+    void setTransformY(ld y);
     void setStyle(std::string style);
     void setFill(std::string fill);
     void setStroke(std::string stroke);
