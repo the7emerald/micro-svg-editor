@@ -10,10 +10,4 @@ void HeheTransform::moveScale(ld x, ld y)
     scale.x *= x;
     scale.y *= y;
 }
-HeheTransform::HeheTransform()
-{
-    translate.x = 0;
-    translate.y = 0;
-    scale.x = 1;
-    scale.y = 1;
-}
+HeheTransform::HeheTransform(){}

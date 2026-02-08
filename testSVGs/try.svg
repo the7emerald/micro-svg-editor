@@ -1,5 +1,5 @@
 <svg width="800" height="1000" xmlns="http://www.w3.org/2000/svg">
-  <rect id="d" x="000" y="000" width="800" height="1000" fill=" white" stroke="black" stroke-width="4" />
+  <rect id="d" x="-100" y="000" width="800" height="1000" fill=" white" stroke="black" stroke-width="4" />
   <rect id="d" x="000" y="000" width="200" height="200" fill=" yellow" stroke="black" stroke-width="4" />
   <circle cx="100" cy="100" r="100" fill="blue " stroke="red" stroke-width="10" transform="translate(32,50) scale(2,2)" />
   <path d="M 100,350 Q 200,100 350,350" transform="translate(500,20)"/>

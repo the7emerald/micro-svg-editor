@@ -107,6 +107,7 @@ void GraphicsObject::draw(QPainter &painter)
 void GraphicsObject::print()
 {
     std::cout << "Element ID: " << id << ", X: " << x << ", Y: " << y << ", Fill: " << fill << ", Stroke: " << stroke << ", Stroke Width: " << strokeWidth << std::endl;
+    std::cout << "Parsed Transform: Translate(" << parsedTransform.translate.x << "," << parsedTransform.translate.y << ") Scale(" << parsedTransform.scale.x << "," << parsedTransform.scale.y << ")" << std::endl;
 }
 
 void GraphicsObject::paintBoundingBox(QPainter &painter)
@@ -171,7 +172,7 @@ void GraphicsObject::setHeheTransform(std::string propValue)
     int i = 0;
     int start = 0;
     int cnt = 0;
-    bool translateProp = false;
+    std::string prop = "";
     while (i < propValue.size())
     {
         while (i < propValue.size() && (propValue[i] == ' ' || propValue[i] == '(' || propValue[i] == ',' || propValue[i] == ')'))
@@ -181,13 +182,13 @@ void GraphicsObject::setHeheTransform(std::string propValue)
             i++;
         std::string attribute = propValue.substr(start, i - start);
         std::cout << attribute << std::endl;
-        if (attribute == "translate")
+        if (attribute == "translate" || attribute == "scale")
         {
-            translateProp = true;
+            prop = attribute;
         }
         else if (isNumber(attribute))
         {
-            if (translateProp)
+            if (prop == "translate")
             {
                 if (cnt == 0)
                     parsedTransform.moveTranslate(std::stold(attribute), 0);
@@ -195,13 +196,21 @@ void GraphicsObject::setHeheTransform(std::string propValue)
                     parsedTransform.moveTranslate(0, std::stold(attribute));
                 cnt++;
                 if (cnt == 2)
-                {
-                    return;
-                }
+                    cnt = 0;
             }
-            else
-                return;
+            else if (prop == "scale")
+            {
+                if (cnt == 0)
+                    parsedTransform.moveScale(std::stold(attribute), 1);
+                if (cnt == 1)
+                    parsedTransform.moveScale(1, std::stold(attribute));
+                cnt++;
+                if (cnt == 2)
+                    cnt = 0;
+            }
         }
+        else
+            prop = "";
         i++;
         start = i;
         continue;
