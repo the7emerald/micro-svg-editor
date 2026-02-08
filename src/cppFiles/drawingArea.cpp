@@ -1,4 +1,5 @@
 #include <iostream>
+#include <sstream>
 #include <QColor>
 #include <QPainter>
 #include <QWidget>
@@ -120,4 +121,17 @@ void DrawingArea::selectWidget(int x, int y)
     }
     selectedIndex = -1;
     repaint();
+}
+
+std::string DrawingArea::getXML()
+{
+    std::ostringstream buff;
+    buff << "<svg width=\"" << size.first << "\" height=\"" << size.second << "\" xmlns=\"http://www.w3.org/2000/svg\">\n";
+    for (auto &obj : objects)
+    {
+        buff << obj->getXML();
+        buff << "\n";
+    }
+    buff << "</svg>\n";
+    return buff.str();
 }

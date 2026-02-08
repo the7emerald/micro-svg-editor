@@ -45,6 +45,11 @@ public:
     virtual bool underMouse(int x, int y);
     virtual bool boundingBoxUnderMouse(int x, int y);
 
+    std::string getStyleXML();
+    std::string getTransformXML();
+    virtual std::string getXML();
+    virtual std::string getPersonalXML();
+
     void getLocalMouse(int &x, int &y);
 
     void paintBoundingBox(QPainter &painter);

@@ -115,6 +115,38 @@ void GraphicsObject::paintBoundingBox(QPainter &painter)
     boundingBox->draw(painter, parsedTransform.scale.x, parsedTransform.scale.y, parsedTransform.translate.x, parsedTransform.translate.y);
 }
 
+std::string GraphicsObject::getStyleXML()
+{
+    std::ostringstream styleBuff;
+    styleBuff << "fill=\"" << fill << "\" ";
+    styleBuff << "stroke=\"" << stroke << "\" ";
+    styleBuff << "stroke-width=\"" << strokeWidth << "\" ";
+    styleBuff << "vector-effect=\"non-scaling-stroke\" ";
+    return styleBuff.str();
+}
+
+std::string GraphicsObject::getTransformXML()
+{
+    std::ostringstream transBuff;
+    transBuff << "transform=\"translate(" << parsedTransform.translate.x << "," << parsedTransform.translate.y << ")";
+    transBuff << " scale(" << parsedTransform.scale.x << "," << parsedTransform.scale.y << ")\" ";
+    return transBuff.str();
+}
+
+std::string GraphicsObject::getXML()
+{
+    std::ostringstream xmlBuff;
+    xmlBuff << "<";
+    xmlBuff << getPersonalXML() << " ";
+    xmlBuff << "id=\"" << id << "\" ";
+    xmlBuff << getStyleXML() << " ";
+    xmlBuff << getTransformXML() << " ";
+    xmlBuff << "/>";
+    return xmlBuff.str();
+}
+
+std::string GraphicsObject::getPersonalXML() { return ""; }
+
 void GraphicsObject::drawShape(QPainter &painter) {}
 void GraphicsObject::setBoundingBox() {}
 

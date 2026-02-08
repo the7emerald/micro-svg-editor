@@ -16,9 +16,9 @@ private:
     std::pair<ld, ld> size;
     void selectWidget(int x, int y);
     int selectedIndex = -1;
-    bool isMouseDown=false;
-    bool isScaling=false;
-    std::pair<int,int> mouseStartCoord; 
+    bool isMouseDown = false;
+    bool isScaling = false;
+    std::pair<int, int> mouseStartCoord;
 
     bool isValidSelection();
 
@@ -27,6 +27,7 @@ public:
     DrawingArea(std::string file);
 
     void updateFilePath(std::string file);
+    std::string getXML();
 
 protected:
     void paintEvent(QPaintEvent *) override;

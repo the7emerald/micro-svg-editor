@@ -22,6 +22,7 @@ public:
 private slots:
     void openFile();
     void closeFile();
+    void saveFile();
 };
 
 #endif

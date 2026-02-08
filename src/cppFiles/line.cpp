@@ -3,6 +3,7 @@
 #include "boundingBox.h"
 
 #include <iostream>
+#include <sstream>
 #include <QLineF>
 #include <cmath>
 #include <QDebug>
@@ -31,6 +32,13 @@ void Line::print()
 {
     GraphicsObject::print();
     std::cout << "x1: " << x1 << ", y1: " << y1 << ", x2: " << x2 << ", y2: " << y2 << std::endl;
+}
+
+std::string Line::getPersonalXML()
+{
+    std::ostringstream buff;
+    buff << "line x1=\"" << x1 << "\" y1=\"" << y1 << "\" x2=\"" << x2 << "\" y2=\"" << y2 << "\"";
+    return buff.str();
 }
 
 void Line::drawShape(QPainter &painter)

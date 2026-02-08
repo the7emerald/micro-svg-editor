@@ -25,6 +25,8 @@ public:
 
     void print() override;
 
+    std::string getPersonalXML() override;
+
     void drawShape(QPainter &painter) override;
 
     void setBoundingBox() override;

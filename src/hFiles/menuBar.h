@@ -21,6 +21,7 @@ protected:
 public:
     QPushButton *getOpenButton() const;
     QPushButton *getCloseButton() const;
+    QPushButton *getSaveButton() const;
 
 public:
     MenuBar(QWidget *parent = nullptr);

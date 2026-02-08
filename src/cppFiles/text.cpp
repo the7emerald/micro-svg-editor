@@ -3,6 +3,7 @@
 #include "boundingBox.h"
 
 #include <iostream>
+#include <sstream>
 #include <QDebug>
 
 Text::Text(std::string xml, std::string textData, int layer)
@@ -64,6 +65,15 @@ QString Text::getQString()
     qs.replace("&lt;", "<");
     qs.replace("&gt;", ">");
     return qs;
+}
+
+std::string Text::getXML()
+{
+    std::ostringstream xmlBuff;
+    xmlBuff << "<text id=\"" << id << "\" x=\"" << x << "\" y=\"" << y << "\" font-size=\"" << fontSize << "\" ";
+    xmlBuff << getStyleXML() << " ";
+    xmlBuff << getTransformXML() << " >" << text << "</text>";
+    return xmlBuff.str();
 }
 
 void Text::setFontSize(long double size) { fontSize = size; }

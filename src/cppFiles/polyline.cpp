@@ -1,6 +1,7 @@
 #include "polyline.h"
 
 #include <iostream>
+#include <sstream>
 #include <QDebug>
 
 Polyline::Polyline(std::string xml, int layer)
@@ -47,6 +48,18 @@ void Polyline::print()
 {
     GraphicsObject::print();
     std::cout << "I am a polyline" << std::endl;
+}
+
+std::string Polyline::getPersonalXML()
+{
+    std::ostringstream buff;
+    buff << "polyline points=\"";
+    for (auto &i : points)
+    {
+        buff << i.first << "," << i.second << " ";
+    }
+    buff << "\"";
+    return buff.str();
 }
 
 void Polyline::drawShape(QPainter &painter)

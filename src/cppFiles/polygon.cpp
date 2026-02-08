@@ -1,6 +1,7 @@
 #include "polygon.h"
 
 #include <iostream>
+#include <sstream>
 #include <QDebug>
 
 Polygon::Polygon(std::string xml, int layer)
@@ -47,6 +48,18 @@ void Polygon::print()
 {
     GraphicsObject::print();
     std::cout << "I am a polygon" << std::endl;
+}
+
+std::string Polygon::getPersonalXML()
+{
+    std::ostringstream buff;
+    buff << "polygon points=\"";
+    for (auto &i : points)
+    {
+        buff << i.first << "," << i.second << " ";
+    }
+    buff << "\"";
+    return buff.str();
 }
 
 void Polygon::drawShape(QPainter &painter)

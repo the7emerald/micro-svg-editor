@@ -3,6 +3,7 @@
 #include "boundingBox.h"
 
 #include <iostream>
+#include <sstream>
 #include <QDebug>
 
 Circle::Circle(std::string xml, int layer)
@@ -29,6 +30,13 @@ void Circle::print()
     std::cout << "Radius: " << this->r << std::endl;
 }
 
+std::string Circle::getPersonalXML()
+{
+    std::ostringstream buff;
+    buff << "circle cx=\"" << x << "\" cy=\"" << y << "\" r=\"" << r << "\"";
+    return buff.str();
+}
+
 void Circle::drawShape(QPainter &painter)
 {
     qDebug() << "Drawing circle at (" << (double)x << ", " << (double)y << ") with radius " << (double)r;
@@ -37,7 +45,7 @@ void Circle::drawShape(QPainter &painter)
 
 void Circle::setBoundingBox()
 {
-    boundingBox=new BoundingBox(std::pair<ld, ld>(x - r - 0.5 * strokeWidth, y - r - 0.5 * strokeWidth), std::pair<ld, ld>(x + r + 0.5 * strokeWidth, y + r + 0.5 * strokeWidth));
+    boundingBox = new BoundingBox(std::pair<ld, ld>(x - r - 0.5 * strokeWidth, y - r - 0.5 * strokeWidth), std::pair<ld, ld>(x + r + 0.5 * strokeWidth, y + r + 0.5 * strokeWidth));
 }
 
 bool Circle::underMouse(int x, int y)

@@ -17,6 +17,8 @@ public:
 
     void drawShape(QPainter &painter) override;
 
+    std::string getPersonalXML() override;
+
     void setBoundingBox() override;
 
     bool underMouse(int x, int y) override;

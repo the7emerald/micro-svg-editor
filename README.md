@@ -49,7 +49,7 @@
 - bounding box ke circles and stroke getting scaled up -- dont want it
 - polygon and polyline me need to add bounding box, and all stuff
 - trying to reduce dimesnions to zero causes some issues -- handle that
-
+- clicking in empty space on drawing canvas(widthxheight) deseclts but clicking somewhere else doesnt
 
 ## My knowedge
 

@@ -33,6 +33,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 
     connect(menuBar->getOpenButton(), &QPushButton::clicked, this, &MainWindow::openFile);
     connect(menuBar->getCloseButton(), &QPushButton::clicked, this, &MainWindow::closeFile);
+    connect(menuBar->getSaveButton(), &QPushButton::clicked, this, &MainWindow::saveFile);
 }
 
 void MainWindow::openFile()
@@ -51,4 +52,10 @@ void MainWindow::closeFile()
     std::cout << "hehe closing" << std::endl;
     this->file = "";
     drawingArea->updateFilePath(file);
+}
+
+void MainWindow::saveFile()
+{
+    std::cout << "hehe saving" << std::endl;
+    std::cout<<drawingArea->getXML();
 }

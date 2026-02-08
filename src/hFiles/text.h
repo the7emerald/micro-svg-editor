@@ -21,6 +21,8 @@ public:
     void setBoundingBox() override;
     bool underMouse(int x, int y) override;
 
+    std::string getXML() override;
+
     QString getQString();
 
     void setFontSize(long double size);

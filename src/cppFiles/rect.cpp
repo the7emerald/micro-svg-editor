@@ -3,6 +3,7 @@
 #include "boundingBox.h"
 
 #include <iostream>
+#include <sstream>
 #include <QDebug>
 
 Rect::Rect(std::string xml, int layer)
@@ -33,6 +34,13 @@ void Rect::print()
 {
     GraphicsObject::print();
     std::cout << "Width: " << w << ", Height: " << h << ", Rx: " << rx << ", Ry: " << ry << std::endl;
+}
+
+std::string Rect::getPersonalXML()
+{
+    std::ostringstream buff;
+    buff << "rect x=\"" << x << "\" y=\"" << y << "\" width=\"" << w << "\" height=\"" << h << "\" rx=\"" << rx << "\" ry=\"" << ry << "\"";
+    return buff.str();
 }
 
 void Rect::drawShape(QPainter &painter)

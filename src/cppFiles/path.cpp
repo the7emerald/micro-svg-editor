@@ -3,6 +3,7 @@
 #include "boundingBox.h"
 
 #include <iostream>
+#include <sstream>
 #include <QDebug>
 
 PathMove::PathMove(char type)
@@ -85,6 +86,25 @@ void Path::print()
 {
     GraphicsObject::print();
     std::cout << "I am a path" << std::endl;
+}
+
+std::string Path::getPersonalXML()
+{
+    std::ostringstream buff;
+    buff << "path d=\"";
+    for (auto &i : moves)
+    {
+        if (i->type == 'M')
+            buff << "M " << i->coords[0] << " " << i->coords[1] << " ";
+        else if (i->type == 'L')
+            buff << "L " << i->coords[0] << " " << i->coords[1] << " ";
+        else if (i->type == 'Q')
+            buff << "Q " << i->coords[0] << " " << i->coords[1] << " " << i->coords[2] << " " << i->coords[3] << " ";
+        else if (i->type == 'Z')
+            buff << "Z ";
+    }
+    buff << "\"";
+    return buff.str();
 }
 
 void Path::drawShape(QPainter &painter)
