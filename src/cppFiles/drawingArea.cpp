@@ -16,6 +16,7 @@
 #include "boundingBox.h"
 #include "drawingArea.h"
 #include "parser.h"
+#include "circle.h"
 
 DrawingArea::DrawingArea()
 {
@@ -27,7 +28,8 @@ void DrawingArea::newCanvas()
 {
     objects.clear();
     selectedIndex = -1;
-    this->setFixedSize(NEW_SIZE.first, NEW_SIZE.second);
+    size = NEW_SIZE;
+    this->setFixedSize(size.first, size.second);
     this->show();
     repaint();
 }
@@ -67,7 +69,15 @@ void DrawingArea::mousePressEvent(QMouseEvent *event)
         int x = event->pos().x();
         int y = event->pos().y();
         qDebug() << "Canvas clicked at:" << x << "," << y;
-        selectWidget(x, y);
+        if (creatingShape == "circle")
+        {
+            objects.push_back(std::make_unique<Circle>(x, y));
+            selectedIndex = objects.size() - 1;
+            isCreating = true;
+            repaint();
+        }
+        else
+            selectWidget(x, y);
         isMouseDown = true;
         mouseStartCoord = {x, y};
     }
@@ -79,7 +89,12 @@ void DrawingArea::mouseMoveEvent(QMouseEvent *event)
     {
         int x = event->pos().x();
         int y = event->pos().y();
-        if (isValidSelection() && !isScaling)
+        if (isCreating)
+        {
+            objects[selectedIndex]->creatingObject(x, y);
+            repaint();
+        }
+        else if (isValidSelection() && !isScaling)
         {
             objects[selectedIndex]->moveObject(-mouseStartCoord.first + x, -mouseStartCoord.second + y);
             mouseStartCoord = {x, y};
@@ -101,6 +116,8 @@ void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
     {
         isMouseDown = false;
         isScaling = false;
+        isCreating = false;
+        creatingShape = "";
     }
 }
 
@@ -180,4 +197,9 @@ std::string DrawingArea::getSelectedStroke()
         return objects[selectedIndex]->getStroke();
     }
     return "";
+}
+
+void DrawingArea::createCircle()
+{
+    creatingShape = "circle";
 }

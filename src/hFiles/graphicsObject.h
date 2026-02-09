@@ -57,6 +57,7 @@ public:
 
     void moveObject(int x, int y);
     void scaleObject(int x, int y);
+    virtual void creatingObject(int x,int y);
 
     void setId(std::string id);
     void setX(ld x);

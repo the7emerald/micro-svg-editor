@@ -21,11 +21,13 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     auto *layout = new QVBoxLayout(this);
     layout->addWidget(fillButton);
     layout->addWidget(strokeButton);
+    layout->addWidget(circleButton);
     layout->addStretch();
     this->setStyleSheet("background-color: #898989; border-right: 1px solid black;");
 
     connect(fillButton, &QPushButton::clicked, this, &ToolBar::fillBtnClicked);
     connect(strokeButton, &QPushButton::clicked, this, &ToolBar::strokeBtnClicked);
+    connect(circleButton, &QPushButton::clicked, this, &ToolBar::circleBtnClicked);
 }
 
 void ToolBar::fillBtnClicked()
@@ -44,4 +46,11 @@ void ToolBar::strokeBtnClicked()
     QColor color = QColorDialog::getColor(QColor(drawingArea->getSelectedStroke().c_str()), this, "Select Stroke Color");
     if (color.isValid())
         drawingArea->updateStroke(color.name().toStdString());
+}
+
+void ToolBar::circleBtnClicked()
+{
+    if (drawingArea == nullptr)
+        return;
+    drawingArea->createCircle();
 }

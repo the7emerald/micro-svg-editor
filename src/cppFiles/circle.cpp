@@ -11,6 +11,20 @@ Circle::Circle(std::string xml, int layer)
     init(xml, layer);
 }
 
+Circle::Circle(ld x, ld y, ld r, std::string fill, std::string stroke, ld strokeWidth)
+{
+    this->x = x + r;
+    this->y = y + r;
+    this->r = r;
+    this->fill = fill;
+    this->stroke = stroke;
+    this->strokeWidth = strokeWidth;
+    this->initalCoords = {x, y};
+    setId(generateRandomId());
+    print();
+    setBoundingBox();
+}
+
 bool Circle::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName == "cx")
@@ -57,6 +71,17 @@ bool Circle::underMouse(int x, int y)
     if (fill == "none")
         return ((((r - selectTolerance) * (r - selectTolerance)) <= dist) && (dist <= (r + strokeWidth + selectTolerance) * (r + strokeWidth + selectTolerance)));
     return ((dx * dx + dy * dy) <= (r + strokeWidth) * (r + strokeWidth));
+}
+
+void Circle::creatingObject(int x, int y)
+{
+    int dx = x - initalCoords.first;
+    int dy = y - initalCoords.second;
+    ld maxDist = std::max(abs(dx), abs(dy));
+    this->x = initalCoords.first + maxDist / 2 * (abs(dx) / dx);
+    this->y = initalCoords.second + maxDist / 2 * (abs(dy) / dy);
+    this->r = maxDist / 2;
+    setBoundingBox();
 }
 
 void Circle::setRadius(ld r) { this->r = r; }

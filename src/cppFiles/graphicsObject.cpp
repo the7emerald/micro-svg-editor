@@ -150,6 +150,8 @@ std::string GraphicsObject::getPersonalXML() { return ""; }
 void GraphicsObject::drawShape(QPainter &painter) {}
 void GraphicsObject::setBoundingBox() {}
 
+void GraphicsObject::creatingObject(int x,int y){}
+
 bool GraphicsObject::boundingBoxUnderMouse(int x, int y)
 {
     getLocalMouse(x, y);
