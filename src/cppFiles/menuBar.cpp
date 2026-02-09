@@ -34,3 +34,4 @@ MenuBar::MenuBar(QWidget *parent) : QWidget(parent)
 QPushButton *MenuBar::getCloseButton() const { return closeButton; }
 QPushButton *MenuBar::getOpenButton() const { return openButton; }
 QPushButton *MenuBar::getSaveButton() const { return saveButton; }
+QPushButton *MenuBar::getSaveAsButton() const { return saveAsButton; }

@@ -19,10 +19,14 @@ protected:
 public:
     MainWindow(QWidget *parent);
 
+private:
+    void updateFileXML(std::string xml, std::string filePath);
+
 private slots:
     void openFile();
     void closeFile();
     void saveFile();
+    void saveFileAs();
 };
 
 #endif

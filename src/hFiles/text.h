@@ -6,9 +6,11 @@
 class Text : public GraphicsObject
 {
 private:
-    long double fontSize;
+    long double fontSize = 16;
     std::string text;
     QRectF textBoundingBox;
+    const long double CORRECTION_FACTOR=0.82; //for serif
+    const std::string DEFAULT_FONT = "Serif";
 
 public:
     Text(std::string xml, std::string textData, int layer);

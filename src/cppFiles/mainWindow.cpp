@@ -35,13 +35,34 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(menuBar->getOpenButton(), &QPushButton::clicked, this, &MainWindow::openFile);
     connect(menuBar->getCloseButton(), &QPushButton::clicked, this, &MainWindow::closeFile);
     connect(menuBar->getSaveButton(), &QPushButton::clicked, this, &MainWindow::saveFile);
+    connect(menuBar->getSaveAsButton(), &QPushButton::clicked, this, &MainWindow::saveFileAs);
+}
+
+void MainWindow::updateFileXML(std::string xml, std::string filePath)
+{
+    if (filePath.find(".svg") == std::string::npos || filePath.substr(filePath.size() - 4) != ".svg")
+    {
+        std::cerr << "Error: Invalid file type. Please select an SVG file." << std::endl;
+        return;
+    }
+    std::ofstream file(filePath);
+    if (file.is_open())
+    {
+        file << xml;
+        file.close();
+        std::cout << "File saved successfully to " << filePath << std::endl;
+    }
+    else
+    {
+        std::cerr << "Error: Unable to open file for writing." << std::endl;
+    }
 }
 
 void MainWindow::openFile()
 {
     std::cout << "hehe opening" << std::endl;
     QString filePath = QFileDialog::getOpenFileName(this, tr("Open File"), "./", tr("SVG (*.svg)"));
-    if (filePath.isEmpty())
+    if (filePath.isEmpty() || !filePath.endsWith(".svg", Qt::CaseInsensitive))
         return;
     std::cout << "opening: " << filePath.toStdString() << std::endl;
     this->file = filePath.toStdString();
@@ -55,26 +76,6 @@ void MainWindow::closeFile()
     drawingArea->updateFilePath(file);
 }
 
-void updateFileXML(std::string xml, std::string filePath)
-{
-    if (filePath.find(".svg") == std::string::npos)
-    {
-        std::cerr << "Error: Invalid file type. Please select an SVG file." << std::endl;
-        return;
-    }
-    std::ofstream file(filePath);
-    if (file.is_open())
-    {
-        file << xml;
-        file.close();
-        std::cout << "File saved successfully." << std::endl;
-    }
-    else
-    {
-        std::cerr << "Error: Unable to open file for writing." << std::endl;
-    }
-}
-
 void MainWindow::saveFile()
 {
     if (file == "")
@@ -82,5 +83,18 @@ void MainWindow::saveFile()
     std::cout << "hehe saving" << std::endl;
     std::cout << drawingArea->getXML();
     updateFileXML(drawingArea->getXML(), file);
+    drawingArea->updateFilePath(file);
+}
+
+void MainWindow::saveFileAs()
+{
+    std::cout << "hehe saving as" << std::endl;
+    QString filePath = QFileDialog::getSaveFileName(this, tr("Save SVG"), "./hehe.svg", tr("SVG (*.svg)"));
+    if (filePath.isEmpty())
+        return;
+    if (!filePath.endsWith(".svg", Qt::CaseInsensitive))
+        filePath += ".svg";
+    updateFileXML(drawingArea->getXML(), filePath.toStdString());
+    this->file = filePath.toStdString();
     drawingArea->updateFilePath(file);
 }

@@ -33,7 +33,9 @@ void Text::print()
 
 void Text::drawShape(QPainter &painter)
 {
-    painter.setFont(QFont("Arial", fontSize));
+    QFont font = QFont(DEFAULT_FONT.c_str());
+    font.setPixelSize(fontSize * CORRECTION_FACTOR);
+    painter.setFont(font);
     QPainterPath path;
     path.addText(x, y, painter.font(), getQString()); // to correctly use the fill prop-- else it just goes solid
     qDebug() << "Drawing text at (" << (double)x << ", " << (double)y << ") with size " << (double)fontSize;
@@ -46,7 +48,9 @@ void Text::drawShape(QPainter &painter)
 void Text::setBoundingBox()
 {
     QPainterPath path;
-    path.addText(x, y, QFont("Arial", fontSize), getQString());
+    QFont font = QFont(DEFAULT_FONT.c_str());
+    font.setPixelSize(fontSize * CORRECTION_FACTOR);
+    path.addText(x, y, font, getQString());
     textBoundingBox = path.boundingRect();
     double pad = strokeWidth / 2.0;
     textBoundingBox.adjust(-pad, -pad, pad, pad);
