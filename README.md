@@ -22,6 +22,7 @@
 - rect (rounded also)
 - polygon 
 - text
+- polyline
 
 ## My area
 - main.cpp - takes in path of svg file, reads its xml and calls the parser file
@@ -39,6 +40,8 @@
 - the stroke width also scales up with the scal transform --put setCosmetic to true
 - stroke width now doesnt scale in Qt but it does in svg -- so added a attribute during deparsing "vector-effect="non-scaling-stroke" to prevent this
 
+- added shortcut keys (ctrl+o for open, ctrl+s for save, ctrl+shift+s for save as)
+
 ## TODO
 - add lower upper case checks
 - path currently supports only M, L, Q and Z commands but there are more commands like C, S, H, V etc. that can be added to make it more robust
@@ -51,6 +54,10 @@
 - trying to reduce dimesnions to zero causes some issues -- handle that
 - clicking in empty space on drawing canvas(widthxheight) deseclts but clicking somewhere else doesnt
 - text me font-size parsing does some errors -- QT me font size is in points but in svg it is in pixels -- even when i tried setPixelSize -- still some extra size in Qt -- fix that
+
+- see QmenuBar and QToolbar vs QWidget
+
+
 
 ## My knowedge
 

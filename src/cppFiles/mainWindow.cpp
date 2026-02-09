@@ -36,6 +36,10 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(menuBar->getCloseButton(), &QPushButton::clicked, this, &MainWindow::closeFile);
     connect(menuBar->getSaveButton(), &QPushButton::clicked, this, &MainWindow::saveFile);
     connect(menuBar->getSaveAsButton(), &QPushButton::clicked, this, &MainWindow::saveFileAs);
+
+    connect(saveShortcut, &QShortcut::activated, this, &MainWindow::saveFile);
+    connect(saveAsShortcut, &QShortcut::activated, this, &MainWindow::saveFileAs);
+    connect(openShortcut, &QShortcut::activated, this, &MainWindow::openFile);
 }
 
 void MainWindow::updateFileXML(std::string xml, std::string filePath)

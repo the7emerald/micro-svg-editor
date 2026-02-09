@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QWidget>
+#include <QShortcut>
 #include <QMainWindow>
 
 class DrawingArea;
@@ -15,6 +16,9 @@ protected:
     DrawingArea *drawingArea;
     MenuBar *menuBar;
     ToolBar *toolBar;
+    QShortcut *saveShortcut = new QShortcut(QKeySequence("Ctrl+S"), this);
+    QShortcut *saveAsShortcut = new QShortcut(QKeySequence("Ctrl+Shift+S"), this);
+    QShortcut *openShortcut = new QShortcut(QKeySequence("Ctrl+O"), this);
 
 public:
     MainWindow(QWidget *parent);
