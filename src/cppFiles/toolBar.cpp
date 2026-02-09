@@ -10,14 +10,38 @@
 #include <QMainWindow>
 #include <QGridLayout>
 #include <QFileDialog>
+#include <QColorDialog>
 
 #include "toolBar.h"
+#include "drawingArea.h"
 
-ToolBar::ToolBar(QWidget *parent) : QWidget(parent)
+ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
 {
+    this->drawingArea = drawingArea;
     auto *layout = new QVBoxLayout(this);
-    layout->addWidget(new QPushButton("Rectangle"));
-    layout->addWidget(new QPushButton("Circle"));
+    layout->addWidget(fillButton);
+    layout->addWidget(strokeButton);
     layout->addStretch();
     this->setStyleSheet("background-color: #898989; border-right: 1px solid black;");
+
+    connect(fillButton, &QPushButton::clicked, this, &ToolBar::fillBtnClicked);
+    connect(strokeButton, &QPushButton::clicked, this, &ToolBar::strokeBtnClicked);
+}
+
+void ToolBar::fillBtnClicked()
+{
+    if (drawingArea == nullptr || !drawingArea->isValidSelection())
+        return;
+    QColor color = QColorDialog::getColor(QColor(drawingArea->getSelectedFill().c_str()), this, "Select Fill Color");
+    if (color.isValid())
+        drawingArea->updateFill(color.name().toStdString());
+}
+
+void ToolBar::strokeBtnClicked()
+{
+    if (drawingArea == nullptr || !drawingArea->isValidSelection())
+        return;
+    QColor color = QColorDialog::getColor(QColor(drawingArea->getSelectedStroke().c_str()), this, "Select Stroke Color");
+    if (color.isValid())
+        drawingArea->updateStroke(color.name().toStdString());
 }

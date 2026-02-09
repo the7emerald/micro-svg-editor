@@ -145,3 +145,39 @@ std::string DrawingArea::getXML()
     buff << "</svg>\n";
     return buff.str();
 }
+
+void DrawingArea::updateFill(std::string fill)
+{
+    if (isValidSelection())
+    {
+        objects[selectedIndex]->setFill(fill);
+        repaint();
+    }
+}
+
+std::string DrawingArea::getSelectedFill()
+{
+    if (isValidSelection())
+    {
+        return objects[selectedIndex]->getFill();
+    }
+    return "";
+}
+
+void DrawingArea::updateStroke(std::string stroke)
+{
+    if (isValidSelection())
+    {
+        objects[selectedIndex]->setStroke(stroke);
+        repaint();
+    }
+}
+
+std::string DrawingArea::getSelectedStroke()
+{
+    if (isValidSelection())
+    {
+        return objects[selectedIndex]->getStroke();
+    }
+    return "";
+}

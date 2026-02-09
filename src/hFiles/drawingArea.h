@@ -21,14 +21,17 @@ private:
     bool isScaling = false;
     std::pair<int, int> mouseStartCoord;
 
-    bool isValidSelection();
-
 public:
     std::vector<std::unique_ptr<GraphicsObject>> objects;
+    bool isValidSelection();
     DrawingArea();
     void newCanvas();
     void updateFilePath(std::string file);
     std::string getXML();
+    void updateFill(std::string fill);
+    std::string getSelectedFill();
+    void updateStroke(std::string stroke);
+    std::string getSelectedStroke();
 
 protected:
     void paintEvent(QPaintEvent *) override;

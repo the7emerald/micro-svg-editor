@@ -24,8 +24,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     central->setStyleSheet("background-color: #2d2d2d;"); // bg color
 
     auto *mainLayout = new QGridLayout(central);
-    toolBar = new ToolBar();
     drawingArea = new DrawingArea();
+    toolBar = new ToolBar(nullptr, drawingArea);
     menuBar = new MenuBar(nullptr);
 
     mainLayout->addWidget(menuBar, 0, 1);
