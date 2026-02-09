@@ -14,6 +14,7 @@ class DrawingArea : public QWidget
 {
 private:
     std::pair<ld, ld> size;
+    const std::pair<ld, ld> NEW_SIZE = {1500, 1000};
     void selectWidget(int x, int y);
     int selectedIndex = -1;
     bool isMouseDown = false;
@@ -24,8 +25,8 @@ private:
 
 public:
     std::vector<std::unique_ptr<GraphicsObject>> objects;
-    DrawingArea(std::string file);
-
+    DrawingArea();
+    void newCanvas();
     void updateFilePath(std::string file);
     std::string getXML();
 

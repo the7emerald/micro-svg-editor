@@ -40,7 +40,16 @@
 - the stroke width also scales up with the scal transform --put setCosmetic to true
 - stroke width now doesnt scale in Qt but it does in svg -- so added a attribute during deparsing "vector-effect="non-scaling-stroke" to prevent this
 
-- added shortcut keys (ctrl+o for open, ctrl+s for save, ctrl+shift+s for save as)
+- added shortcut keys 
+   - ctrl+o for open
+   - ctrl+n for new
+   - ctrl+w for close
+   - ctrl+s for save
+   - ctrl+shift+s for save as
+
+- if new file is open : file="!new!"
+- if no file is open : file=""
+- else file has its path 
 
 ## TODO
 - add lower upper case checks

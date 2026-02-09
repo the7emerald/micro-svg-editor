@@ -17,9 +17,19 @@
 #include "drawingArea.h"
 #include "parser.h"
 
-DrawingArea::DrawingArea(std::string file)
+DrawingArea::DrawingArea()
 {
-    updateFilePath(file);
+    this->hide();
+    repaint();
+}
+
+void DrawingArea::newCanvas()
+{
+    objects.clear();
+    selectedIndex = -1;
+    this->setFixedSize(NEW_SIZE.first, NEW_SIZE.second);
+    this->show();
+    repaint();
 }
 
 void DrawingArea::updateFilePath(std::string file)

@@ -25,7 +25,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 
     auto *mainLayout = new QGridLayout(central);
     toolBar = new ToolBar();
-    drawingArea = new DrawingArea(file);
+    drawingArea = new DrawingArea();
     menuBar = new MenuBar(nullptr);
 
     mainLayout->addWidget(menuBar, 0, 1);
@@ -33,13 +33,16 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     mainLayout->addWidget(toolBar, 1, 0);
 
     connect(menuBar->getOpenButton(), &QPushButton::clicked, this, &MainWindow::openFile);
+    connect(menuBar->getNewButton(), &QPushButton::clicked, this, &MainWindow::newFile);
     connect(menuBar->getCloseButton(), &QPushButton::clicked, this, &MainWindow::closeFile);
     connect(menuBar->getSaveButton(), &QPushButton::clicked, this, &MainWindow::saveFile);
     connect(menuBar->getSaveAsButton(), &QPushButton::clicked, this, &MainWindow::saveFileAs);
 
     connect(saveShortcut, &QShortcut::activated, this, &MainWindow::saveFile);
+    connect(closeShortcut, &QShortcut::activated, this, &MainWindow::closeFile);
     connect(saveAsShortcut, &QShortcut::activated, this, &MainWindow::saveFileAs);
     connect(openShortcut, &QShortcut::activated, this, &MainWindow::openFile);
+    connect(newShortcut, &QShortcut::activated, this, &MainWindow::newFile);
 }
 
 void MainWindow::updateFileXML(std::string xml, std::string filePath)
@@ -84,6 +87,8 @@ void MainWindow::saveFile()
 {
     if (file == "")
         return;
+    if (file == "!new!")
+        return saveFileAs();
     std::cout << "hehe saving" << std::endl;
     std::cout << drawingArea->getXML();
     updateFileXML(drawingArea->getXML(), file);
@@ -101,4 +106,11 @@ void MainWindow::saveFileAs()
     updateFileXML(drawingArea->getXML(), filePath.toStdString());
     this->file = filePath.toStdString();
     drawingArea->updateFilePath(file);
+}
+
+void MainWindow::newFile()
+{
+    std::cout << "hehe new file" << std::endl;
+    this->file = "!new!";
+    drawingArea->newCanvas();
 }

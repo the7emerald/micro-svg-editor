@@ -23,6 +23,7 @@ public:
     QPushButton *getCloseButton() const;
     QPushButton *getSaveButton() const;
     QPushButton *getSaveAsButton() const;
+    QPushButton *getNewButton() const;
 
 public:
     MenuBar(QWidget *parent = nullptr);

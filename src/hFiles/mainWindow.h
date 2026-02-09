@@ -12,11 +12,13 @@ class ToolBar;
 class MainWindow : public QMainWindow
 {
 protected:
-    std::string file;
+    std::string file = "";
     DrawingArea *drawingArea;
     MenuBar *menuBar;
     ToolBar *toolBar;
     QShortcut *saveShortcut = new QShortcut(QKeySequence("Ctrl+S"), this);
+    QShortcut *closeShortcut = new QShortcut(QKeySequence("Ctrl+W"), this);
+    QShortcut *newShortcut = new QShortcut(QKeySequence("Ctrl+N"), this);
     QShortcut *saveAsShortcut = new QShortcut(QKeySequence("Ctrl+Shift+S"), this);
     QShortcut *openShortcut = new QShortcut(QKeySequence("Ctrl+O"), this);
 
@@ -31,6 +33,7 @@ private slots:
     void closeFile();
     void saveFile();
     void saveFileAs();
+    void newFile();
 };
 
 #endif
