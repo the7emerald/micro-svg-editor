@@ -56,6 +56,38 @@ bool BoundingBox::underMouse(int x, int y, ld &anchorX, ld &anchorY, int &scaleA
         scaleAnchorY = 1;
         return true;
     }
+    if (checkCircle(x, y, (x1 + x2) / 2, y2))
+    {
+        anchorX = x1;
+        anchorY = y1;
+        scaleAnchorX = 0;
+        scaleAnchorY = 1;
+        return true;
+    }
+    if (checkCircle(x, y, (x1 + x2) / 2, y1))
+    {
+        anchorX = x2;
+        anchorY = y2;
+        scaleAnchorX = 0;
+        scaleAnchorY = -1;
+        return true;
+    }
+    if (checkCircle(x, y, x1, (y1 + y2) / 2))
+    {
+        anchorX = x2;
+        anchorY = y2;
+        scaleAnchorX = -1;
+        scaleAnchorY = 0;
+        return true;
+    }
+    if (checkCircle(x, y, x2, (y1 + y2) / 2))
+    {
+        anchorX = x1;
+        anchorY = y1;
+        scaleAnchorX = 1;
+        scaleAnchorY = 0;
+        return true;
+    }
     return false;
 }
 
@@ -79,6 +111,11 @@ void BoundingBox::draw(QPainter &painter, ld scaleX, ld scaleY, ld translateX, l
     painter.drawEllipse(_x2 - cornerRadius, _y1 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
     painter.drawEllipse(_x1 - cornerRadius, _y2 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
     painter.drawEllipse(_x2 - cornerRadius, _y2 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
+
+    painter.drawEllipse((_x1 + _x2) / 2 - cornerRadius, _y1 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
+    painter.drawEllipse((_x1 + _x2) / 2 - cornerRadius, _y2 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
+    painter.drawEllipse(_x1 - cornerRadius, (_y1 + _y2) / 2 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
+    painter.drawEllipse(_x2 - cornerRadius, (_y1 + _y2) / 2 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
 }
 
 bool BoundingBox::checkCircle(int x, int y, int xm, int ym)
