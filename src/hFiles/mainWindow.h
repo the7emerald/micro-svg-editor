@@ -21,6 +21,7 @@ protected:
     QShortcut *newShortcut = new QShortcut(QKeySequence("Ctrl+N"), this);
     QShortcut *saveAsShortcut = new QShortcut(QKeySequence("Ctrl+Shift+S"), this);
     QShortcut *openShortcut = new QShortcut(QKeySequence("Ctrl+O"), this);
+    QShortcut *deselectShortcut = new QShortcut(QKeySequence("Esc"), this);
 
 public:
     MainWindow(QWidget *parent);

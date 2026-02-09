@@ -67,6 +67,8 @@
 - text me font-size parsing does some errors -- QT me font size is in points but in svg it is in pixels -- even when i tried setPixelSize -- still some extra size in Qt -- fix that
 
 - see QmenuBar and QToolbar vs QWidget
+- use QTransform only for text
+- for rest all just chnage the geomatry values using the conversion formula and eevything wud work gud
 
 
 

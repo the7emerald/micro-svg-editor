@@ -43,6 +43,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(saveAsShortcut, &QShortcut::activated, this, &MainWindow::saveFileAs);
     connect(openShortcut, &QShortcut::activated, this, &MainWindow::openFile);
     connect(newShortcut, &QShortcut::activated, this, &MainWindow::newFile);
+    connect(deselectShortcut, &QShortcut::activated, drawingArea, &DrawingArea::deselect);
 }
 
 void MainWindow::updateFileXML(std::string xml, std::string filePath)

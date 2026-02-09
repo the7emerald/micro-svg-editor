@@ -27,6 +27,7 @@ public:
     std::vector<std::unique_ptr<GraphicsObject>> objects;
     bool isValidSelection();
     DrawingArea();
+    void deselect();
     void newCanvas();
     void updateFilePath(std::string file);
     std::string getXML();

@@ -34,6 +34,16 @@ void DrawingArea::newCanvas()
     repaint();
 }
 
+void DrawingArea::deselect()
+{
+    selectedIndex = -1;
+    isCreating=false;
+    isMouseDown=false;
+    isScaling=false;
+    creatingShape="";
+    repaint();
+}
+
 void DrawingArea::updateFilePath(std::string file)
 {
     objects.clear();
