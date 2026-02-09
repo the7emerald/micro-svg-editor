@@ -1,4 +1,5 @@
 #include "polygon.h"
+#include "boundingBox.h"
 
 #include <iostream>
 #include <sstream>
@@ -30,11 +31,15 @@ bool Polygon::setPropValuePair(std::string propName, std::string propValue)
         {
             points.emplace_back();
             points.back().first = std::stold(attribute);
+            minX = std::min(minX, points.back().first);
+            maxX = std::max(maxX, points.back().first);
             cnt++;
         }
         else
         {
             points.back().second = std::stold(attribute);
+            minY = std::min(minY, points.back().second);
+            maxY = std::max(maxY, points.back().second);
             cnt = 0;
         }
         i++;
@@ -72,4 +77,26 @@ void Polygon::drawShape(QPainter &painter)
         polygon << QPoint(i.first, i.second);
     }
     painter.drawPolygon(polygon);
+}
+
+void Polygon::setBoundingBox(){
+    boundingBox=new BoundingBox(std::pair<ld, ld>(minX, minY), std::pair<ld, ld>(maxX, maxY));
+}
+
+bool Polygon::underMouse(int x, int y){
+    getLocalMouse(x, y);
+    if(x<minX || x>maxX || y<minY || y>maxY)
+        return false;
+    bool inside = false;
+    // use raycast algo
+    int j=points.size()-1;
+    for (int i = 0; i < points.size(); i++)
+    {
+        if ((points[i].second > y) != (points[j].second > y)){
+            if (x < (points[j].first - points[i].first) * (y - points[i].second) / (points[j].second - points[i].second) + points[i].first)
+            inside = !inside;
+        }
+        j = i;
+    }
+    return inside;
 }

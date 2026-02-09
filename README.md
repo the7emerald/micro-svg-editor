@@ -51,6 +51,8 @@
 - if no file is open : file=""
 - else file has its path 
 
+- using raycast algo to find bbox for poylgon : url [https://www.geeksforgeeks.org/cpp/point-in-polygon-in-cpp/#method-1-using-raycasting-algorithm]
+
 ## TODO
 - add lower upper case checks
 - path currently supports only M, L, Q and Z commands but there are more commands like C, S, H, V etc. that can be added to make it more robust

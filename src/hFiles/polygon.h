@@ -7,6 +7,7 @@ class Polygon : public GraphicsObject
 {
 private:
     std::vector<std::pair<ld, ld>> points;
+    ld minX=1e9, maxX=-1e9, minY=1e9, maxY=-1e9;
 
 public:
     Polygon(std::string xml, int layer);
@@ -18,6 +19,10 @@ public:
     std::string getPersonalXML() override;
 
     void drawShape(QPainter &painter) override;
+
+    void setBoundingBox() override;
+
+    bool underMouse(int x, int y) override;
 };
 
 #endif
