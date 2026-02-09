@@ -17,6 +17,7 @@
 #include "drawingArea.h"
 #include "parser.h"
 #include "circle.h"
+#include "rect.h"
 
 DrawingArea::DrawingArea()
 {
@@ -82,6 +83,13 @@ void DrawingArea::mousePressEvent(QMouseEvent *event)
         if (creatingShape == "circle")
         {
             objects.push_back(std::make_unique<Circle>(x, y));
+            selectedIndex = objects.size() - 1;
+            isCreating = true;
+            repaint();
+        }
+        else if (creatingShape == "rect")
+        {
+            objects.push_back(std::make_unique<Rect>(x, y));
             selectedIndex = objects.size() - 1;
             isCreating = true;
             repaint();
@@ -212,4 +220,9 @@ std::string DrawingArea::getSelectedStroke()
 void DrawingArea::createCircle()
 {
     creatingShape = "circle";
+}
+
+void DrawingArea::createRect()
+{
+    creatingShape = "rect";
 }

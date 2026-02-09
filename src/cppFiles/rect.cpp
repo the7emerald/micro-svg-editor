@@ -11,6 +11,21 @@ Rect::Rect(std::string xml, int layer)
     init(xml, layer);
 }
 
+Rect::Rect(ld x, ld y, ld w, ld h, std::string fill, std::string stroke, ld strokeWidth)
+{
+    this->x = x;
+    this->y = y;
+    this->w = w;
+    this->h = h;
+    this->fill = fill;
+    this->stroke = stroke;
+    this->strokeWidth = strokeWidth;
+    this->initalCoords = {x, y};
+    setId(generateRandomId());
+    print();
+    setBoundingBox();
+}
+
 bool Rect::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName == "x")
@@ -51,7 +66,7 @@ void Rect::drawShape(QPainter &painter)
 
 void Rect::setBoundingBox()
 {
-    boundingBox=new BoundingBox(std::pair<ld, ld>(x - 0.5 * strokeWidth, y - 0.5 * strokeWidth), std::pair<ld, ld>(x + w + 0.5 * strokeWidth, y + h + 0.5 * strokeWidth));
+    boundingBox = new BoundingBox(std::pair<ld, ld>(x - 0.5 * strokeWidth, y - 0.5 * strokeWidth), std::pair<ld, ld>(x + w + 0.5 * strokeWidth, y + h + 0.5 * strokeWidth));
 }
 
 bool Rect::underMouse(int x, int y)
@@ -60,6 +75,15 @@ bool Rect::underMouse(int x, int y)
     bool xDir = (x <= this->x + w + strokeWidth) && (x >= this->x - strokeWidth);
     bool yDir = (y <= this->y + h + strokeWidth) && (y >= this->y - strokeWidth);
     return xDir && yDir;
+}
+
+void Rect::creatingObject(int x, int y)
+{
+    int dx = x - initalCoords.first;
+    int dy = y - initalCoords.second;
+    this->w = dx;
+    this->h = dy;
+    setBoundingBox();
 }
 
 void Rect::setHeight(ld h) { this->h = h; }

@@ -36,6 +36,7 @@ public:
     void updateStroke(std::string stroke);
     std::string getSelectedStroke();
     void createCircle();
+    void createRect();
 
 protected:
     void paintEvent(QPaintEvent *) override;

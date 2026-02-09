@@ -7,9 +7,11 @@ class Rect : public GraphicsObject
 {
 private:
     ld w, h, rx = 0, ry = 0;
+    std::pair<int, int> initalCoords;
 
 public:
     Rect(std::string xml, int layer);
+    Rect(ld x, ld y, ld w = 0, ld h = 0, std::string fill = "white", std::string stroke = "black", ld strokeWidth = 1);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
 
@@ -22,6 +24,8 @@ public:
     void setBoundingBox() override;
 
     bool underMouse(int x, int y) override;
+
+    void creatingObject(int x, int y) override;
 
     void setHeight(ld h);
     void setWidth(ld w);

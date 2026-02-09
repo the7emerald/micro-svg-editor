@@ -22,12 +22,14 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     layout->addWidget(fillButton);
     layout->addWidget(strokeButton);
     layout->addWidget(circleButton);
+    layout->addWidget(rectButton);
     layout->addStretch();
     this->setStyleSheet("background-color: #898989; border-right: 1px solid black;");
 
     connect(fillButton, &QPushButton::clicked, this, &ToolBar::fillBtnClicked);
     connect(strokeButton, &QPushButton::clicked, this, &ToolBar::strokeBtnClicked);
     connect(circleButton, &QPushButton::clicked, this, &ToolBar::circleBtnClicked);
+    connect(rectButton, &QPushButton::clicked, this, &ToolBar::rectBtnClicked);
 }
 
 void ToolBar::fillBtnClicked()
@@ -53,4 +55,11 @@ void ToolBar::circleBtnClicked()
     if (drawingArea == nullptr)
         return;
     drawingArea->createCircle();
+}
+
+void ToolBar::rectBtnClicked()
+{
+    if (drawingArea == nullptr)
+        return;
+    drawingArea->createRect();
 }
