@@ -26,7 +26,6 @@ MenuBar::MenuBar(QWidget *parent) : QWidget(parent)
     layout->addWidget(pasteButton);
     layout->addWidget(undoButton);
     layout->addWidget(redoButton);
-
     layout->addStretch();
     this->setStyleSheet("background-color: #898989; border-bottom: 1px solid black;");
 }
@@ -36,3 +35,7 @@ QPushButton *MenuBar::getOpenButton() const { return openButton; }
 QPushButton *MenuBar::getSaveButton() const { return saveButton; }
 QPushButton *MenuBar::getSaveAsButton() const { return saveAsButton; }
 QPushButton *MenuBar::getNewButton() const { return newButton; }
+QPushButton *MenuBar::getUndoButton() const { return undoButton; }
+QPushButton *MenuBar::getRedoButton() const { return redoButton; }
+
+

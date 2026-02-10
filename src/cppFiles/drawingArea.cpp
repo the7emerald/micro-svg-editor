@@ -18,10 +18,12 @@
 #include "parser.h"
 #include "circle.h"
 #include "rect.h"
+#include "changeStack.h"
 
 DrawingArea::DrawingArea()
 {
     this->hide();
+    changesStack.clearStacks();
     repaint();
 }
 
@@ -32,16 +34,17 @@ void DrawingArea::newCanvas()
     size = NEW_SIZE;
     this->setFixedSize(size.first, size.second);
     this->show();
+    changesStack.clearStacks();
     repaint();
 }
 
 void DrawingArea::deselect()
 {
     selectedIndex = -1;
-    isCreating=false;
-    isMouseDown=false;
-    isScaling=false;
-    creatingShape="";
+    isCreating = false;
+    isMouseDown = false;
+    isScaling = false;
+    creatingShape = "";
     repaint();
 }
 
@@ -57,6 +60,7 @@ void DrawingArea::updateFilePath(std::string file)
     objects = readSvgXml(file, size);            // get the circle objects
     this->setFixedSize(size.first, size.second); // give the drawing area some size
     this->show();
+    changesStack.clearStacks();
     repaint();
 }
 
@@ -98,6 +102,10 @@ void DrawingArea::mousePressEvent(QMouseEvent *event)
             selectWidget(x, y);
         isMouseDown = true;
         mouseStartCoord = {x, y};
+        if (isValidSelection())
+        {
+            before = (objects[selectedIndex])->getXML();
+        }
     }
 }
 
@@ -136,7 +144,44 @@ void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
         isScaling = false;
         isCreating = false;
         creatingShape = "";
+        if (isValidSelection())
+        {
+            std::string after = (objects[selectedIndex])->getXML();
+            std::cout<<after<<std::endl;
+            if (after != before)
+            {
+                changesStack.addChange(before, after, &objects[selectedIndex]);
+            }
+            before = "";
+        }
     }
+}
+
+void DrawingArea::undo()
+{
+    auto change = changesStack.undo();
+    if (change.first == nullptr)
+        return;
+    std::cout << (*change.first)->getId() << std::endl;
+    std::string toStrip = change.second;
+    std::cout<<toStrip<<std::endl;
+    auto pos = toStrip.find(' ');
+    toStrip.erase(0, pos + 1);
+    std::cout<<toStrip<<std::endl;
+    (*change.first)->init(toStrip, (*change.first)->getLayer());
+    repaint();
+}
+
+void DrawingArea::redo()
+{
+    auto change = changesStack.redo();
+    if (change.first == nullptr)
+        return;
+    std::string toStrip = change.second;
+    auto pos = toStrip.find(' ');
+    toStrip.erase(0, pos + 1);
+    (*change.first)->init(toStrip, (*change.first)->getLayer());
+    repaint();
 }
 
 bool DrawingArea::isValidSelection()

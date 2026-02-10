@@ -24,6 +24,11 @@ GraphicsObject::~GraphicsObject()
 
 void GraphicsObject::init(std::string xml, int layer)
 {
+    parsedTransform.translate.x=0;
+    parsedTransform.translate.y=0;
+    parsedTransform.scale.x=1;
+    parsedTransform.scale.y=1;
+
     this->layer = layer;
     removeEndline(xml);
     int i = 0;
@@ -282,3 +287,5 @@ ld GraphicsObject::getY() { return y; }
 std::string GraphicsObject::getFill() { return fill; }
 std::string GraphicsObject::getStroke() { return stroke; }
 ld GraphicsObject::getStrokeWidth() { return strokeWidth; }
+int GraphicsObject::getLayer() { return layer; }
+

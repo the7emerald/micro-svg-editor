@@ -7,6 +7,7 @@
 
 #include "graphicsObject.h"
 #include "boundingBox.h"
+#include "changeStack.h"
 
 typedef long double ld;
 
@@ -22,6 +23,8 @@ private:
     bool isCreating = false;
     std::pair<int, int> mouseStartCoord;
     std::string creatingShape = "";
+    std::string before="";
+    ChangesStack changesStack;
 
 public:
     std::vector<std::unique_ptr<GraphicsObject>> objects;
@@ -37,6 +40,8 @@ public:
     std::string getSelectedStroke();
     void createCircle();
     void createRect();
+    void undo();
+    void redo();
 
 protected:
     void paintEvent(QPaintEvent *) override;

@@ -16,6 +16,8 @@ private:
 
 public:
     ToolBar(QWidget *parent = nullptr, DrawingArea *drawingArea = nullptr);
+    void closeCanvas();
+    void openCanvas();
 private slots:
     void fillBtnClicked();
     void strokeBtnClicked();

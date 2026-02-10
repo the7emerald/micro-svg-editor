@@ -24,6 +24,9 @@ public:
     QPushButton *getSaveButton() const;
     QPushButton *getSaveAsButton() const;
     QPushButton *getNewButton() const;
+    QPushButton *getUndoButton() const;
+    QPushButton *getRedoButton() const;
+
 
 public:
     MenuBar(QWidget *parent = nullptr);

@@ -76,6 +76,7 @@ public:
     std::string getFill();
     std::string getStroke();
     ld getStrokeWidth();
+    int getLayer();
 };
 
 #endif

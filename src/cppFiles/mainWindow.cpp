@@ -37,6 +37,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(menuBar->getCloseButton(), &QPushButton::clicked, this, &MainWindow::closeFile);
     connect(menuBar->getSaveButton(), &QPushButton::clicked, this, &MainWindow::saveFile);
     connect(menuBar->getSaveAsButton(), &QPushButton::clicked, this, &MainWindow::saveFileAs);
+    connect(menuBar->getUndoButton(), &QPushButton::clicked, drawingArea, &DrawingArea::undo);
+    connect(menuBar->getRedoButton(), &QPushButton::clicked, drawingArea, &DrawingArea::redo);
 
     connect(saveShortcut, &QShortcut::activated, this, &MainWindow::saveFile);
     connect(closeShortcut, &QShortcut::activated, this, &MainWindow::closeFile);
@@ -44,6 +46,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(openShortcut, &QShortcut::activated, this, &MainWindow::openFile);
     connect(newShortcut, &QShortcut::activated, this, &MainWindow::newFile);
     connect(deselectShortcut, &QShortcut::activated, drawingArea, &DrawingArea::deselect);
+    connect(undoShortcut, &QShortcut::activated, drawingArea, &DrawingArea::undo);
+    connect(redoShortcut, &QShortcut::activated, drawingArea, &DrawingArea::redo);
 }
 
 void MainWindow::updateFileXML(std::string xml, std::string filePath)
@@ -75,6 +79,7 @@ void MainWindow::openFile()
     std::cout << "opening: " << filePath.toStdString() << std::endl;
     this->file = filePath.toStdString();
     drawingArea->updateFilePath(file);
+    toolBar->openCanvas();
 }
 
 void MainWindow::closeFile()
@@ -82,6 +87,7 @@ void MainWindow::closeFile()
     std::cout << "hehe closing" << std::endl;
     this->file = "";
     drawingArea->updateFilePath(file);
+    toolBar->closeCanvas();
 }
 
 void MainWindow::saveFile()
@@ -93,7 +99,7 @@ void MainWindow::saveFile()
     std::cout << "hehe saving" << std::endl;
     std::cout << drawingArea->getXML();
     updateFileXML(drawingArea->getXML(), file);
-    drawingArea->updateFilePath(file);
+    // drawingArea->updateFilePath(file);
 }
 
 void MainWindow::saveFileAs()
@@ -114,4 +120,5 @@ void MainWindow::newFile()
     std::cout << "hehe new file" << std::endl;
     this->file = "!new!";
     drawingArea->newCanvas();
+    toolBar->openCanvas();
 }
