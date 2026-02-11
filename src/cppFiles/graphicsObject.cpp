@@ -278,7 +278,7 @@ void GraphicsObject::setStyle(std::string style)
 }
 void GraphicsObject::setFill(std::string fill) { this->fill = fill; }
 void GraphicsObject::setStroke(std::string stroke) { this->stroke = stroke; }
-void GraphicsObject::setStrokeWidth(ld strokeWidth) { this->strokeWidth = strokeWidth; }
+void GraphicsObject::setStrokeWidth(ld strokeWidth) { this->strokeWidth = strokeWidth;setBoundingBox(); }
 void GraphicsObject::setLayer(int layer) { this->layer = layer; }
 
 std::string GraphicsObject::getId() { return id; }

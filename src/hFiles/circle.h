@@ -12,7 +12,7 @@ private:
 public:
     Circle(std::string xml, int layer);
 
-    Circle(ld x, ld y, ld r=0, std::string fill = "white", std::string stroke = "black", ld strokeWidth = 1);
+    Circle(ld x, ld y, int layer,ld r=0, std::string fill = "white", std::string stroke = "black", ld strokeWidth = 1);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
 

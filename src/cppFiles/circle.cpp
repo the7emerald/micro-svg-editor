@@ -11,10 +11,11 @@ Circle::Circle(std::string xml, int layer)
     init(xml, layer);
 }
 
-Circle::Circle(ld x, ld y, ld r, std::string fill, std::string stroke, ld strokeWidth)
+Circle::Circle(ld x, ld y, int layer, ld r, std::string fill, std::string stroke, ld strokeWidth)
 {
     this->x = x + r;
     this->y = y + r;
+    this->layer = layer;
     this->r = r;
     this->fill = fill;
     this->stroke = stroke;

@@ -11,7 +11,7 @@ private:
 
 public:
     Rect(std::string xml, int layer);
-    Rect(ld x, ld y, ld w = 0, ld h = 0, std::string fill = "white", std::string stroke = "black", ld strokeWidth = 1);
+    Rect(ld x, ld y,int layer, ld w = 0, ld h = 0, std::string fill = "white", std::string stroke = "black", ld strokeWidth = 1);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
 

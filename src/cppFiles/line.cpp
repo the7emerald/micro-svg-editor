@@ -13,6 +13,22 @@ Line::Line(std::string xml, int layer)
     init(xml, layer);
 }
 
+Line::Line(ld x, ld y,int layer, std::string fill, std::string stroke, ld strokeWidth)
+{
+    this->x1 = x;
+    this->y1 = y;
+    this->x2 = x;
+    this->y2 = y;
+    this->layer = layer;
+    this->fill = fill;
+    this->stroke = stroke;
+    this->strokeWidth = strokeWidth;
+    this->initalCoords = {x, y};
+    setId(generateRandomId());
+    print();
+    setBoundingBox();
+}
+
 bool Line::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName == "x1")
@@ -49,7 +65,7 @@ void Line::drawShape(QPainter &painter)
 
 void Line::setBoundingBox()
 {
-    boundingBox=new BoundingBox(std::pair<ld, ld>(std::min(x1, x2) - 0.5 * strokeWidth, std::min(y1, y2) - 0.5 * strokeWidth), std::pair<ld, ld>(std::max(x1, x2) + 0.5 * strokeWidth, std::max(y1, y2) + 0.5 * strokeWidth));
+    boundingBox = new BoundingBox(std::pair<ld, ld>(std::min(x1, x2) - 0.5 * strokeWidth, std::min(y1, y2) - 0.5 * strokeWidth), std::pair<ld, ld>(std::max(x1, x2) + 0.5 * strokeWidth, std::max(y1, y2) + 0.5 * strokeWidth));
 }
 
 bool Line::underMouse(int x, int y)
@@ -73,6 +89,15 @@ bool Line::underMouse(int x, int y)
         return false;
 
     return (distFromLine <= selectTolerance + strokeWidth / 2);
+}
+
+void Line::creatingObject(int x, int y)
+{
+    this->x1 = initalCoords.first;
+    this->y1 = initalCoords.second;
+    this->x2 = x;
+    this->y2 = y;
+    setBoundingBox();
 }
 
 void Line::setX1(ld x1) { this->x1 = x1; }

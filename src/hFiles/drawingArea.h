@@ -10,7 +10,7 @@
 #include "changeStack.h"
 
 typedef long double ld;
-
+class MainWindow;
 class DrawingArea : public QWidget
 {
 private:
@@ -25,11 +25,12 @@ private:
     std::string creatingShape = "";
     std::string before="";
     ChangesStack changesStack;
+    MainWindow* mainWindow;
 
 public:
     std::vector<std::unique_ptr<GraphicsObject>> objects;
     bool isValidSelection();
-    DrawingArea();
+    DrawingArea(MainWindow* mainWindow);
     void deselect();
     void newCanvas();
     void updateFilePath(std::string file);
@@ -37,9 +38,12 @@ public:
     void updateFill(std::string fill);
     std::string getSelectedFill();
     void updateStroke(std::string stroke);
+    void updateStrokeWidth(double strokeWidth);
     std::string getSelectedStroke();
+    double getSelectedStrokeWidth();
     void createCircle();
     void createRect();
+    void createLine();
     void undo();
     void redo();
 
@@ -48,6 +52,7 @@ protected:
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
+    void createShape(int x,int y);
 };
 
 #endif

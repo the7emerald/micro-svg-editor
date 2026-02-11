@@ -18,8 +18,8 @@ public:
     ChangesStack();
     void clearStacks();
     void addChange(std::string before, std::string after,  std::unique_ptr<GraphicsObject> * obj);
-    std::pair<std::unique_ptr<GraphicsObject>*, std::string> undo();
-    std::pair<std::unique_ptr<GraphicsObject>*, std::string> redo();
+    std::tuple<std::unique_ptr<GraphicsObject>*, std::string, std::string> undo();
+    std::tuple<std::unique_ptr<GraphicsObject>*, std::string, std::string> redo();
 
 private:
     std::stack<Change> undoStack, redoStack;

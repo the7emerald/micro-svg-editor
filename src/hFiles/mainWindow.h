@@ -27,6 +27,8 @@ protected:
 
 public:
     MainWindow(QWidget *parent);
+    void showShapeEditTools(double currStrokeWidth);
+    void hideShapeEditTools();
 
 private:
     void updateFileXML(std::string xml, std::string filePath);

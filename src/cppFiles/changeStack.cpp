@@ -9,6 +9,8 @@ Change::Change(std::string before, std::string after, std::unique_ptr<GraphicsOb
 ChangesStack::ChangesStack() {}
 void ChangesStack::addChange(std::string before, std::string after,  std::unique_ptr<GraphicsObject> * obj)
 {
+    if(before == after)
+        return;
     std::cout<<"aded change"<<std::endl;
     undoStack.push(Change(before,after,obj));
     while (!redoStack.empty())
@@ -29,24 +31,24 @@ void ChangesStack::clearStacks()
     }
 }
 
-std::pair<std::unique_ptr<GraphicsObject> *, std::string> ChangesStack::undo()
+std::tuple<std::unique_ptr<GraphicsObject> *, std::string, std::string> ChangesStack::undo()
 {
     if (undoStack.empty())
-        return {nullptr,""};
+        return {nullptr,"",""};
     std::cout<<"undo change"<<std::endl;
     Change change = undoStack.top();
     undoStack.pop();
     redoStack.push(change);
-    return {change.obj, change.before};
+    return {change.obj, change.before,change.after};
 }
 
-std::pair<std::unique_ptr<GraphicsObject> *, std::string> ChangesStack::redo()
+std::tuple<std::unique_ptr<GraphicsObject> *, std::string, std::string> ChangesStack::redo()
 {
     if (redoStack.empty())
-        return {nullptr,""};
+        return {nullptr,"",""};
     std::cout<<"redo change"<<std::endl;
     Change change = redoStack.top();
     redoStack.pop();
     undoStack.push(change);
-    return {change.obj, change.after};
+    return {change.obj, change.after,change.before};
 }

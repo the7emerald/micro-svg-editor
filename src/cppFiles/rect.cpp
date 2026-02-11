@@ -11,12 +11,13 @@ Rect::Rect(std::string xml, int layer)
     init(xml, layer);
 }
 
-Rect::Rect(ld x, ld y, ld w, ld h, std::string fill, std::string stroke, ld strokeWidth)
+Rect::Rect(ld x, ld y,int layer, ld w, ld h, std::string fill, std::string stroke, ld strokeWidth)
 {
     this->x = x;
     this->y = y;
     this->w = w;
     this->h = h;
+    this->layer=layer;
     this->fill = fill;
     this->stroke = stroke;
     this->strokeWidth = strokeWidth;

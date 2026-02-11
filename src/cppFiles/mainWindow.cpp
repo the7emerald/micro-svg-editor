@@ -24,7 +24,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     central->setStyleSheet("background-color: #2d2d2d;"); // bg color
 
     auto *mainLayout = new QGridLayout(central);
-    drawingArea = new DrawingArea();
+    drawingArea = new DrawingArea(this);
     toolBar = new ToolBar(nullptr, drawingArea);
     menuBar = new MenuBar(nullptr);
 
@@ -121,4 +121,11 @@ void MainWindow::newFile()
     this->file = "!new!";
     drawingArea->newCanvas();
     toolBar->openCanvas();
+}
+
+void MainWindow::showShapeEditTools(double currStrokeWidth) {
+    toolBar->showShapeEditTools(currStrokeWidth);
+}
+void MainWindow::hideShapeEditTools() {
+    toolBar->hideShapeEditTools();
 }

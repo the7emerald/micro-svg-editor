@@ -1,5 +1,6 @@
 #include <iostream>
 #include <sstream>
+#include <algorithm>
 #include <QColor>
 #include <QPainter>
 #include <QWidget>
@@ -18,10 +19,13 @@
 #include "parser.h"
 #include "circle.h"
 #include "rect.h"
+#include "line.h"
 #include "changeStack.h"
+#include "mainWindow.h"
 
-DrawingArea::DrawingArea()
+DrawingArea::DrawingArea(MainWindow *mw)
 {
+    mainWindow = mw;
     this->hide();
     changesStack.clearStacks();
     repaint();
@@ -45,6 +49,7 @@ void DrawingArea::deselect()
     isMouseDown = false;
     isScaling = false;
     creatingShape = "";
+    mainWindow->hideShapeEditTools();
     repaint();
 }
 
@@ -84,27 +89,19 @@ void DrawingArea::mousePressEvent(QMouseEvent *event)
         int x = event->pos().x();
         int y = event->pos().y();
         qDebug() << "Canvas clicked at:" << x << "," << y;
-        if (creatingShape == "circle")
-        {
-            objects.push_back(std::make_unique<Circle>(x, y));
-            selectedIndex = objects.size() - 1;
-            isCreating = true;
-            repaint();
-        }
-        else if (creatingShape == "rect")
-        {
-            objects.push_back(std::make_unique<Rect>(x, y));
-            selectedIndex = objects.size() - 1;
-            isCreating = true;
-            repaint();
-        }
+        if (creatingShape != "")
+            createShape(x, y);
         else
             selectWidget(x, y);
         isMouseDown = true;
         mouseStartCoord = {x, y};
         if (isValidSelection())
         {
-            before = (objects[selectedIndex])->getXML();
+            if (!isCreating)
+                before = (objects[selectedIndex])->getXML();
+            else
+                before = "!" + creatingShape + "!";
+            mainWindow->showShapeEditTools(getSelectedStrokeWidth());
         }
     }
 }
@@ -148,41 +145,95 @@ void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
         {
             std::string after = (objects[selectedIndex])->getXML();
             std::cout << after << std::endl;
-            if (after != before)
-            {
-                changesStack.addChange(before, after, &objects[selectedIndex]);
-            }
+            changesStack.addChange(before, after, &objects[selectedIndex]);
             before = "";
         }
     }
 }
 
+void DrawingArea::createShape(int x, int y)
+{
+    if (creatingShape == "circle")
+    {
+        objects.push_back(std::make_unique<Circle>(x, y, objects.size()));
+        selectedIndex = objects.size() - 1;
+        isCreating = true;
+        repaint();
+    }
+    else if (creatingShape == "rect")
+    {
+        objects.push_back(std::make_unique<Rect>(x, y, objects.size()));
+        selectedIndex = objects.size() - 1;
+        isCreating = true;
+        repaint();
+    }
+    else if (creatingShape == "line")
+    {
+        objects.push_back(std::make_unique<Line>(x, y, objects.size()));
+        selectedIndex = objects.size() - 1;
+        isCreating = true;
+        repaint();
+    }
+}
+
 void DrawingArea::undo()
 {
+    std::cout<<"Current length of objects vector: "<<objects.size()<<std::endl;
     auto change = changesStack.undo();
-    if (change.first == nullptr)
+    if (std::get<0>(change) == nullptr)
         return;
     deselect();
-    std::cout << (*change.first)->getId() << std::endl;
-    std::string toStrip = change.second;
+    std::cout << (*std::get<0>(change))->getId() << std::endl;
+
+    if (std::get<1>(change)[0] == '!')
+    {
+        objects.erase(std::find(objects.begin(), objects.end(), *std::get<0>(change)));
+        repaint();
+    std::cout<<"Current length of objects vector: "<<objects.size()<<std::endl;
+        return;
+    }
+
+    std::string toStrip = std::get<1>(change);
     std::cout << toStrip << std::endl;
     auto pos = toStrip.find(' ');
     toStrip.erase(0, pos + 1);
     std::cout << toStrip << std::endl;
-    (*change.first)->init(toStrip, (*change.first)->getLayer());
+
+    (*std::get<0>(change))->init(toStrip, (*std::get<0>(change))->getLayer());
     repaint();
 }
 
 void DrawingArea::redo()
 {
+    std::cout<<"Current length of objects vector: "<<objects.size()<<std::endl;
     auto change = changesStack.redo();
-    if (change.first == nullptr)
+    if (std::get<0>(change) == nullptr)
         return;
     deselect();
-    std::string toStrip = change.second;
+    std::string toStrip = std::get<1>(change);
     auto pos = toStrip.find(' ');
     toStrip.erase(0, pos + 1);
-    (*change.first)->init(toStrip, (*change.first)->getLayer());
+    if (std::get<2>(change)[0] == '!')
+    {
+        std::string shape = std::get<2>(change);
+        shape = shape.substr(1, shape.size() - 2);
+        if (shape == "circle")
+        {
+            objects.push_back(std::make_unique<Circle>(toStrip, objects.size()));
+        }
+        else if (shape == "rect")
+        {
+            objects.push_back(std::make_unique<Rect>(toStrip, objects.size()));
+        }
+        else if (shape == "line")
+        {
+            objects.push_back(std::make_unique<Line>(toStrip, objects.size()));
+        }
+        repaint();
+    std::cout<<"Current length of objects vector: "<<objects.size()<<std::endl;
+        return;
+    }
+    (*std::get<0>(change))->init(toStrip, (*std::get<0>(change))->getLayer());
     repaint();
 }
 
@@ -259,6 +310,17 @@ void DrawingArea::updateStroke(std::string stroke)
     }
 }
 
+void DrawingArea::updateStrokeWidth(double strokeWidth)
+{
+    if (isValidSelection())
+    {
+        before = (objects[selectedIndex])->getXML();
+        objects[selectedIndex]->setStrokeWidth(strokeWidth);
+        changesStack.addChange(before, (objects[selectedIndex])->getXML(), &objects[selectedIndex]);
+        repaint();
+    }
+}
+
 std::string DrawingArea::getSelectedStroke()
 {
     if (isValidSelection())
@@ -266,6 +328,15 @@ std::string DrawingArea::getSelectedStroke()
         return objects[selectedIndex]->getStroke();
     }
     return "";
+}
+
+double DrawingArea::getSelectedStrokeWidth()
+{
+    if (isValidSelection())
+    {
+        return objects[selectedIndex]->getStrokeWidth();
+    }
+    return 1.0;
 }
 
 void DrawingArea::createCircle()
@@ -276,4 +347,9 @@ void DrawingArea::createCircle()
 void DrawingArea::createRect()
 {
     creatingShape = "rect";
+}
+
+void DrawingArea::createLine()
+{
+    creatingShape = "line";
 }
