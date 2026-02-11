@@ -13,7 +13,7 @@ private:
 public:
     Polyline(std::string xml, int layer);
 
-    Polyline(ld x, ld y, int layer, std::string fill = "white", std::string stroke = "black", ld strokeWidth = 1);
+    Polyline(ld x, ld y, int layer, std::string fill = "none", std::string stroke = "black", ld strokeWidth = 1);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
 

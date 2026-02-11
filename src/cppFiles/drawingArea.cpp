@@ -172,7 +172,7 @@ void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
             std::string after = (objects[selectedIndex])->getXML();
             std::cout << after << std::endl;
             std::cout << "adding change with :" << before << " and " << after << std::endl;
-            changesStack.addChange(before, after,selectedIndex);
+            changesStack.addChange(before, after, selectedIndex);
             before = "";
         }
     }
@@ -201,7 +201,7 @@ void DrawingArea::createShape(int x, int y)
         isCreating = true;
         repaint();
     }
-     else if (creatingShape == "freeHand")
+    else if (creatingShape == "polyline")
     {
         objects.push_back(std::make_unique<Polyline>(x, y, objects.size()));
         selectedIndex = objects.size() - 1;
@@ -260,6 +260,10 @@ void DrawingArea::redo()
         else if (shape == "line")
         {
             objects.push_back(std::make_unique<Line>(toStrip, objects.size()));
+        }
+        else if (shape == "polyline")
+        {
+            objects.push_back(std::make_unique<Polyline>(toStrip, objects.size()));
         }
         else if (shape == "text")
         {
@@ -447,6 +451,7 @@ void DrawingArea::createText()
     creatingShape = "text";
 }
 
-void DrawingArea::createFreeHand(){
-    creatingShape = "freeHand";
+void DrawingArea::createPolyline()
+{
+    creatingShape = "polyline";
 }

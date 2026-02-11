@@ -49,7 +49,7 @@ public:
     void createRect();
     void createLine();
     void createText();
-    void createFreeHand();
+    void createPolyline();
     void undo();
     void redo();
 
