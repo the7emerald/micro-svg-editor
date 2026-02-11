@@ -27,6 +27,7 @@ bool Path::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName != "d")
         return false;
+    moves.clear();
     int i = 0;
     int start = 0;
     int cnt = 0;

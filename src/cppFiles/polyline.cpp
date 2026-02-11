@@ -14,6 +14,7 @@ bool Polyline::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName != "points")
         return false;
+    points.clear();
     int i = 0;
     int start = 0;
     int cnt = 0;

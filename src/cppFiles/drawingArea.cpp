@@ -147,7 +147,7 @@ void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
         if (isValidSelection())
         {
             std::string after = (objects[selectedIndex])->getXML();
-            std::cout<<after<<std::endl;
+            std::cout << after << std::endl;
             if (after != before)
             {
                 changesStack.addChange(before, after, &objects[selectedIndex]);
@@ -162,12 +162,13 @@ void DrawingArea::undo()
     auto change = changesStack.undo();
     if (change.first == nullptr)
         return;
+    deselect();
     std::cout << (*change.first)->getId() << std::endl;
     std::string toStrip = change.second;
-    std::cout<<toStrip<<std::endl;
+    std::cout << toStrip << std::endl;
     auto pos = toStrip.find(' ');
     toStrip.erase(0, pos + 1);
-    std::cout<<toStrip<<std::endl;
+    std::cout << toStrip << std::endl;
     (*change.first)->init(toStrip, (*change.first)->getLayer());
     repaint();
 }
@@ -177,6 +178,7 @@ void DrawingArea::redo()
     auto change = changesStack.redo();
     if (change.first == nullptr)
         return;
+    deselect();
     std::string toStrip = change.second;
     auto pos = toStrip.find(' ');
     toStrip.erase(0, pos + 1);
@@ -209,7 +211,7 @@ void DrawingArea::selectWidget(int x, int y)
             return;
         }
     }
-    selectedIndex = -1;
+    deselect();
     repaint();
 }
 
@@ -230,7 +232,9 @@ void DrawingArea::updateFill(std::string fill)
 {
     if (isValidSelection())
     {
+        before = (objects[selectedIndex])->getXML();
         objects[selectedIndex]->setFill(fill);
+        changesStack.addChange(before, (objects[selectedIndex])->getXML(), &objects[selectedIndex]);
         repaint();
     }
 }
@@ -248,7 +252,9 @@ void DrawingArea::updateStroke(std::string stroke)
 {
     if (isValidSelection())
     {
+        before = (objects[selectedIndex])->getXML();
         objects[selectedIndex]->setStroke(stroke);
+        changesStack.addChange(before, (objects[selectedIndex])->getXML(), &objects[selectedIndex]);
         repaint();
     }
 }
