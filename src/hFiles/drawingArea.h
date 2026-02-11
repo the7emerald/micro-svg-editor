@@ -40,9 +40,11 @@ public:
     void updateStroke(std::string stroke);
     void updateStrokeWidth(double strokeWidth);
     void updateFontSize(double fontSize);
+    void updateText(std::string text);
     std::string getSelectedStroke();
     double getSelectedStrokeWidth();
     double getSelectedFontSize();
+    std::string getSelectedText();
     void createCircle();
     void createRect();
     void createLine();

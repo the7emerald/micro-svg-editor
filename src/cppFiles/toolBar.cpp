@@ -28,6 +28,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     layout->addWidget(strokeButton);
     layout->addWidget(strokeWidthButton);
     layout->addWidget(fontSizeButton);
+    layout->addWidget(editTextButton);
 
     layout->addStretch();
     closeCanvas();
@@ -41,6 +42,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     connect(textButton, &QPushButton::clicked, this, &ToolBar::textBtnClicked);
     connect(strokeWidthButton, &QPushButton::clicked, this, &ToolBar::strokeWidthBtnClicked);
     connect(fontSizeButton, &QPushButton::clicked, this, &ToolBar::fontSizeBtnClicked);
+    connect(editTextButton, &QPushButton::clicked, this, &ToolBar::editTextBtnClicked);
 }
 
 void ToolBar::closeCanvas()
@@ -67,6 +69,7 @@ void ToolBar::showShapeEditTools()
     strokeButton->setEnabled(true);
     strokeWidthButton->setEnabled(true);
     fontSizeButton->setEnabled(true);
+    editTextButton->setEnabled(true);
 }
 
 void ToolBar::hideShapeEditTools()
@@ -75,6 +78,7 @@ void ToolBar::hideShapeEditTools()
     strokeButton->setEnabled(false);
     strokeWidthButton->setEnabled(false);
     fontSizeButton->setEnabled(false);
+    editTextButton->setEnabled(false);
 }
 
 void ToolBar::fillBtnClicked()
@@ -105,6 +109,16 @@ ld ToolBar::openNumInputDialog(std::string title, std::string labelText, ld defa
         return defaultValue;
 }
 
+std::string ToolBar::openStrInputDialog(std::string title, std::string labelText, std::string defaultValue)
+{
+    bool ok;
+    QString str = QInputDialog::getText(this, title.c_str(), labelText.c_str(),QLineEdit::Normal, defaultValue.c_str(), &ok);
+    if (ok)
+        return str.toStdString();
+    else
+        return defaultValue;
+}
+
 void ToolBar::strokeWidthBtnClicked()
 {
     if (drawingArea == nullptr || !drawingArea->isValidSelection())
@@ -121,6 +135,15 @@ void ToolBar::fontSizeBtnClicked()
     ld currWidth = drawingArea->getSelectedFontSize();
     ld newWidth = openNumInputDialog("Font Size", "Enter new font size:", currWidth, 0.1, 100.0);
     drawingArea->updateFontSize(newWidth);
+}
+
+void ToolBar::editTextBtnClicked()
+{
+    if (drawingArea == nullptr || !drawingArea->isValidSelection())
+        return;
+    std::string currText = drawingArea->getSelectedText();
+    std::string newText = openStrInputDialog("Edit Text", "Enter new text:", currText);
+    drawingArea->updateText(newText);
 }
 
 void ToolBar::circleBtnClicked()

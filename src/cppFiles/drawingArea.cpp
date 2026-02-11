@@ -376,6 +376,20 @@ void DrawingArea::updateFontSize(double fontSize)
     }
 }
 
+void DrawingArea::updateText(std::string text)
+{
+    if (isValidSelection())
+    {
+        if (Text *myText = dynamic_cast<Text *>(objects[selectedIndex].get()))
+        {
+            before = (objects[selectedIndex])->getXML();
+            myText->setText(text);
+            changesStack.addChange(before, (objects[selectedIndex])->getXML(), &objects[selectedIndex]);
+            repaint();
+        }
+    }
+}
+
 std::string DrawingArea::getSelectedStroke()
 {
     if (isValidSelection())
@@ -402,6 +416,16 @@ double DrawingArea::getSelectedFontSize()
             return myText->getFontSize();
     }
     return 1.0;
+}
+
+std::string DrawingArea::getSelectedText()
+{
+    if (isValidSelection())
+    {
+        if (Text *myText = dynamic_cast<Text *>(objects[selectedIndex].get()))
+            return myText->getText();
+    }
+    return "";
 }
 
 void DrawingArea::createCircle()

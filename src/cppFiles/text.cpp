@@ -104,6 +104,8 @@ void Text::setText(std::string text)
 {
     removeEndline(text);
     this->text = text;
+    setBoundingBox();
 }
 
 ld Text::getFontSize() { return fontSize; }
+std::string Text::getText() { return text; }

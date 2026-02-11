@@ -31,6 +31,7 @@ public:
     void setText(std::string text);
 
     ld getFontSize();
+    std::string getText();
 };
 
 #endif

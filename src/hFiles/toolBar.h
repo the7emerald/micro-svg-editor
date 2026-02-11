@@ -19,7 +19,7 @@ private:
     QPushButton *textButton = new QPushButton("Text");
     QPushButton *strokeWidthButton = new QPushButton("Stroke Width");
     QPushButton *fontSizeButton = new QPushButton("Font Size");
-
+    QPushButton *editTextButton = new QPushButton("Edit Text");
 
 public:
     ToolBar(QWidget *parent = nullptr, DrawingArea *drawingArea = nullptr);
@@ -28,11 +28,14 @@ public:
     void showShapeEditTools();
     void hideShapeEditTools();
     ld openNumInputDialog(std::string title, std::string labelText, ld defaultValue, ld minVal, ld maxVal);
+    std::string openStrInputDialog(std::string title, std::string labelText, std::string defaultValue);
+
 private slots:
     void fillBtnClicked();
     void strokeBtnClicked();
     void strokeWidthBtnClicked();
     void fontSizeBtnClicked();
+    void editTextBtnClicked();
     void circleBtnClicked();
     void rectBtnClicked();
     void lineBtnClicked();
