@@ -39,6 +39,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(menuBar->getSaveAsButton(), &QPushButton::clicked, this, &MainWindow::saveFileAs);
     connect(menuBar->getUndoButton(), &QPushButton::clicked, drawingArea, &DrawingArea::undo);
     connect(menuBar->getRedoButton(), &QPushButton::clicked, drawingArea, &DrawingArea::redo);
+    connect(menuBar->getCutButton(), &QPushButton::clicked, drawingArea, &DrawingArea::cutObject);
+    connect(menuBar->getCopyButton(), &QPushButton::clicked, drawingArea, &DrawingArea::copyObject);
+    connect(menuBar->getPasteButton(), &QPushButton::clicked, drawingArea, &DrawingArea::pasteObject);
 
     connect(saveShortcut, &QShortcut::activated, this, &MainWindow::saveFile);
     connect(closeShortcut, &QShortcut::activated, this, &MainWindow::closeFile);
@@ -48,6 +51,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(deselectShortcut, &QShortcut::activated, drawingArea, &DrawingArea::deselect);
     connect(undoShortcut, &QShortcut::activated, drawingArea, &DrawingArea::undo);
     connect(redoShortcut, &QShortcut::activated, drawingArea, &DrawingArea::redo);
+    connect(cutShortcut, &QShortcut::activated, drawingArea, &DrawingArea::cutObject);
+    connect(copyShortcut, &QShortcut::activated, drawingArea, &DrawingArea::copyObject);
+    connect(pasteShortcut, &QShortcut::activated, drawingArea, &DrawingArea::pasteObject);
 }
 
 void MainWindow::updateFileXML(std::string xml, std::string filePath)

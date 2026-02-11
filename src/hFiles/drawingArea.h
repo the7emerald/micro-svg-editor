@@ -11,6 +11,7 @@
 
 typedef long double ld;
 class MainWindow;
+class ClipBoard;
 class DrawingArea : public QWidget
 {
 private:
@@ -26,6 +27,7 @@ private:
     std::string before="";
     ChangesStack changesStack;
     MainWindow* mainWindow;
+    ClipBoard* clipBoard;
 
 public:
     std::vector<std::unique_ptr<GraphicsObject>> objects;
@@ -52,6 +54,9 @@ public:
     void createPolyline();
     void undo();
     void redo();
+    void cutObject();
+    void copyObject();
+    void pasteObject();
 
 protected:
     void paintEvent(QPaintEvent *) override;

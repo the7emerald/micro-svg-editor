@@ -14,6 +14,7 @@
 #include <QFileDialog>
 
 #include "graphicsObject.h"
+#include "clipboard.h"
 #include "boundingBox.h"
 #include "drawingArea.h"
 #include "parser.h"
@@ -28,6 +29,7 @@
 DrawingArea::DrawingArea(MainWindow *mw)
 {
     mainWindow = mw;
+    clipBoard = new ClipBoard();
     this->hide();
     changesStack.clearStacks();
     repaint();
@@ -454,4 +456,50 @@ void DrawingArea::createText()
 void DrawingArea::createPolyline()
 {
     creatingShape = "polyline";
+}
+
+void DrawingArea::copyObject()
+{
+    if (isValidSelection())
+    {
+        clipBoard->copyClip(objects[selectedIndex]->getXML());
+        std::cout << "hehe" << std::endl;
+    }
+}
+
+void DrawingArea::cutObject() {}
+void DrawingArea::pasteObject()
+{
+    std::string xml = clipBoard->pasteClip();
+    if (xml.empty())
+        return;
+    auto pos = xml.find(' ');
+    std::string shape = xml.substr(1, pos - 1);
+    xml.erase(0, pos + 1);
+    std::cout << shape << " " << xml << std::endl;
+    if (shape == "circle")
+    {
+        objects.push_back(std::make_unique<Circle>(xml, objects.size()));
+    }
+    else if (shape == "rect")
+    {
+        objects.push_back(std::make_unique<Rect>(xml, objects.size()));
+    }
+    else if (shape == "line")
+    {
+        objects.push_back(std::make_unique<Line>(xml, objects.size()));
+    }
+    else if (shape == "polyline")
+    {
+        objects.push_back(std::make_unique<Polyline>(xml, objects.size()));
+    }
+    else if (shape == "text")
+    {
+        std::stringstream buff(xml);
+        std::string tag, textData;
+        std::getline(buff, tag, '>');
+        std::getline(buff, textData, '<');
+        objects.push_back(std::make_unique<Text>(tag, textData, objects.size()));
+    }
+    repaint();
 }

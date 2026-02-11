@@ -37,5 +37,7 @@ QPushButton *MenuBar::getSaveAsButton() const { return saveAsButton; }
 QPushButton *MenuBar::getNewButton() const { return newButton; }
 QPushButton *MenuBar::getUndoButton() const { return undoButton; }
 QPushButton *MenuBar::getRedoButton() const { return redoButton; }
-
+QPushButton *MenuBar::getCutButton() const { return cutButton; }
+QPushButton *MenuBar::getCopyButton() const { return copyButton; }
+QPushButton *MenuBar::getPasteButton() const { return pasteButton; }
 

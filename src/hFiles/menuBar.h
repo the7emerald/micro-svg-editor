@@ -26,6 +26,9 @@ public:
     QPushButton *getNewButton() const;
     QPushButton *getUndoButton() const;
     QPushButton *getRedoButton() const;
+    QPushButton *getCutButton() const;
+    QPushButton *getCopyButton() const;
+    QPushButton *getPasteButton() const;
 
 
 public:

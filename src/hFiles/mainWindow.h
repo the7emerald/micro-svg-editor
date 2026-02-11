@@ -24,6 +24,9 @@ protected:
     QShortcut *deselectShortcut = new QShortcut(QKeySequence("Esc"), this);
     QShortcut *undoShortcut = new QShortcut(QKeySequence("Ctrl+Z"), this);
     QShortcut *redoShortcut = new QShortcut(QKeySequence("Ctrl+Y"), this);
+    QShortcut *cutShortcut = new QShortcut(QKeySequence("Ctrl+X"), this);
+    QShortcut *copyShortcut = new QShortcut(QKeySequence("Ctrl+C"), this);
+    QShortcut *pasteShortcut = new QShortcut(QKeySequence("Ctrl+V"), this);
 
 public:
     MainWindow(QWidget *parent);
