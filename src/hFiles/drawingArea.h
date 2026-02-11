@@ -44,6 +44,7 @@ public:
     void createCircle();
     void createRect();
     void createLine();
+    void createText();
     void undo();
     void redo();
 

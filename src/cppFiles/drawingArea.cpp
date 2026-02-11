@@ -20,6 +20,7 @@
 #include "circle.h"
 #include "rect.h"
 #include "line.h"
+#include "text.h"
 #include "changeStack.h"
 #include "mainWindow.h"
 
@@ -89,6 +90,15 @@ void DrawingArea::mousePressEvent(QMouseEvent *event)
         int x = event->pos().x();
         int y = event->pos().y();
         qDebug() << "Canvas clicked at:" << x << "," << y;
+        if (creatingShape == "text")
+        {
+            objects.push_back(std::make_unique<Text>(x, y, objects.size()));
+            selectedIndex = objects.size() - 1;
+            repaint();
+            before = "!text!";
+            mainWindow->showShapeEditTools();
+            return;
+        }
         if (creatingShape != "")
             createShape(x, y);
         else
@@ -136,6 +146,21 @@ void DrawingArea::mouseMoveEvent(QMouseEvent *event)
 void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
 {
     if (event->button() == Qt::LeftButton && isMouseDown)
+    {
+        isMouseDown = false;
+        isScaling = false;
+        isCreating = false;
+        creatingShape = "";
+        if (isValidSelection())
+        {
+            std::string after = (objects[selectedIndex])->getXML();
+            std::cout << after << std::endl;
+            std::cout << "adding change with :" << before << " and " << after << std::endl;
+            changesStack.addChange(before, after, &objects[selectedIndex]);
+            before = "";
+        }
+    }
+    else if (event->button() == Qt::LeftButton && before == "!text!")
     {
         isMouseDown = false;
         isScaling = false;
@@ -228,6 +253,14 @@ void DrawingArea::redo()
         else if (shape == "line")
         {
             objects.push_back(std::make_unique<Line>(toStrip, objects.size()));
+        }
+        else if (shape == "text")
+        {
+            std::stringstream buff(toStrip);
+            std::string tag, textData;
+            std::getline(buff, tag, '>');
+            std::getline(buff, textData, '<');
+            objects.push_back(std::make_unique<Text>(tag, textData, objects.size()));
         }
         repaint();
         std::cout << "Current length of objects vector: " << objects.size() << std::endl;
@@ -352,4 +385,9 @@ void DrawingArea::createRect()
 void DrawingArea::createLine()
 {
     creatingShape = "line";
+}
+
+void DrawingArea::createText()
+{
+    creatingShape = "text";
 }

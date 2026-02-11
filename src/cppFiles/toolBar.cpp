@@ -23,7 +23,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     layout->addWidget(circleButton);
     layout->addWidget(rectButton);
     layout->addWidget(lineButton);
-
+    layout->addWidget(textButton);
     layout->addWidget(fillButton);
     layout->addWidget(strokeButton);
     layout->addWidget(strokeWidthButton);
@@ -37,6 +37,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     connect(circleButton, &QPushButton::clicked, this, &ToolBar::circleBtnClicked);
     connect(rectButton, &QPushButton::clicked, this, &ToolBar::rectBtnClicked);
     connect(lineButton, &QPushButton::clicked, this, &ToolBar::lineBtnClicked);
+    connect(textButton, &QPushButton::clicked, this, &ToolBar::textBtnClicked);
     connect(strokeWidthButton, &QPushButton::clicked, this, &ToolBar::strokeWidthBtnClicked);
 }
 
@@ -45,6 +46,7 @@ void ToolBar::closeCanvas()
     circleButton->setEnabled(false);
     rectButton->setEnabled(false);
     lineButton->setEnabled(false);
+    textButton->setEnabled(false);
     hideShapeEditTools();
 }
 
@@ -53,6 +55,7 @@ void ToolBar::openCanvas()
     circleButton->setEnabled(true);
     rectButton->setEnabled(true);
     lineButton->setEnabled(true);
+    textButton->setEnabled(true);
     hideShapeEditTools();
 }
 
@@ -126,4 +129,11 @@ void ToolBar::lineBtnClicked()
     if (drawingArea == nullptr)
         return;
     drawingArea->createLine();
+}
+
+void ToolBar::textBtnClicked()
+{
+    if (drawingArea == nullptr)
+        return;
+    drawingArea->createText();
 }
