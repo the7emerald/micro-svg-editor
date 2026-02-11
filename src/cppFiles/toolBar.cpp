@@ -27,6 +27,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     layout->addWidget(fillButton);
     layout->addWidget(strokeButton);
     layout->addWidget(strokeWidthButton);
+    layout->addWidget(fontSizeButton);
 
     layout->addStretch();
     closeCanvas();
@@ -39,6 +40,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     connect(lineButton, &QPushButton::clicked, this, &ToolBar::lineBtnClicked);
     connect(textButton, &QPushButton::clicked, this, &ToolBar::textBtnClicked);
     connect(strokeWidthButton, &QPushButton::clicked, this, &ToolBar::strokeWidthBtnClicked);
+    connect(fontSizeButton, &QPushButton::clicked, this, &ToolBar::fontSizeBtnClicked);
 }
 
 void ToolBar::closeCanvas()
@@ -64,6 +66,7 @@ void ToolBar::showShapeEditTools()
     fillButton->setEnabled(true);
     strokeButton->setEnabled(true);
     strokeWidthButton->setEnabled(true);
+    fontSizeButton->setEnabled(true);
 }
 
 void ToolBar::hideShapeEditTools()
@@ -71,6 +74,7 @@ void ToolBar::hideShapeEditTools()
     fillButton->setEnabled(false);
     strokeButton->setEnabled(false);
     strokeWidthButton->setEnabled(false);
+    fontSizeButton->setEnabled(false);
 }
 
 void ToolBar::fillBtnClicked()
@@ -108,6 +112,15 @@ void ToolBar::strokeWidthBtnClicked()
     ld currWidth = drawingArea->getSelectedStrokeWidth();
     ld newWidth = openNumInputDialog("Stroke Width", "Enter new stroke width:", currWidth, 0.1, 100.0);
     drawingArea->updateStrokeWidth(newWidth);
+}
+
+void ToolBar::fontSizeBtnClicked()
+{
+    if (drawingArea == nullptr || !drawingArea->isValidSelection())
+        return;
+    ld currWidth = drawingArea->getSelectedFontSize();
+    ld newWidth = openNumInputDialog("Font Size", "Enter new font size:", currWidth, 0.1, 100.0);
+    drawingArea->updateFontSize(newWidth);
 }
 
 void ToolBar::circleBtnClicked()

@@ -29,6 +29,8 @@ public:
 
     void setFontSize(long double size);
     void setText(std::string text);
+
+    ld getFontSize();
 };
 
 #endif

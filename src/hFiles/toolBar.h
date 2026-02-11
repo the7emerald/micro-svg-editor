@@ -18,6 +18,8 @@ private:
     QPushButton *lineButton = new QPushButton("Line");
     QPushButton *textButton = new QPushButton("Text");
     QPushButton *strokeWidthButton = new QPushButton("Stroke Width");
+    QPushButton *fontSizeButton = new QPushButton("Font Size");
+
 
 public:
     ToolBar(QWidget *parent = nullptr, DrawingArea *drawingArea = nullptr);
@@ -30,6 +32,7 @@ private slots:
     void fillBtnClicked();
     void strokeBtnClicked();
     void strokeWidthBtnClicked();
+    void fontSizeBtnClicked();
     void circleBtnClicked();
     void rectBtnClicked();
     void lineBtnClicked();

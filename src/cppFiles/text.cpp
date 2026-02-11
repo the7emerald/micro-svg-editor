@@ -12,10 +12,10 @@ Text::Text(std::string xml, std::string textData, int layer)
     init(xml, layer);
 }
 
-Text::Text(ld x, ld y, int layer, std::string textData,ld fontSize ,std::string fill, std::string stroke, ld strokeWidth)
+Text::Text(ld x, ld y, int layer, std::string textData, ld fontSize, std::string fill, std::string stroke, ld strokeWidth)
 {
-    this->x = x ;
-    this->y = y ;
+    this->x = x;
+    this->y = y;
     this->layer = layer;
     setText(textData);
     this->fill = fill;
@@ -95,9 +95,15 @@ std::string Text::getXML()
     return xmlBuff.str();
 }
 
-void Text::setFontSize(long double size) { fontSize = size; }
+void Text::setFontSize(long double size)
+{
+    fontSize = size;
+    setBoundingBox();
+}
 void Text::setText(std::string text)
 {
     removeEndline(text);
     this->text = text;
 }
+
+ld Text::getFontSize() { return fontSize; }

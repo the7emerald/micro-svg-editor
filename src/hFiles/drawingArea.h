@@ -39,8 +39,10 @@ public:
     std::string getSelectedFill();
     void updateStroke(std::string stroke);
     void updateStrokeWidth(double strokeWidth);
+    void updateFontSize(double fontSize);
     std::string getSelectedStroke();
     double getSelectedStrokeWidth();
+    double getSelectedFontSize();
     void createCircle();
     void createRect();
     void createLine();

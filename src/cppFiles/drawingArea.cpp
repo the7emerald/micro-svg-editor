@@ -221,9 +221,17 @@ void DrawingArea::undo()
     std::string toStrip = std::get<1>(change);
     std::cout << toStrip << std::endl;
     auto pos = toStrip.find(' ');
+    // std::string shape = toStrip.substr(0, pos);
     toStrip.erase(0, pos + 1);
     std::cout << toStrip << std::endl;
-
+    // if (shape == "text")
+    // {
+    //     std::stringstream buff(toStrip);
+    //     std::string tag, textData;
+    //     std::getline(buff, tag, '>');
+    //     std::getline(buff, textData, '<');
+    //     (tag, textData,(*std::get<0>(change)));
+    // }
     (*std::get<0>(change))->init(toStrip, (*std::get<0>(change))->getLayer());
     repaint();
 }
@@ -354,6 +362,20 @@ void DrawingArea::updateStrokeWidth(double strokeWidth)
     }
 }
 
+void DrawingArea::updateFontSize(double fontSize)
+{
+    if (isValidSelection())
+    {
+        if (Text *myText = dynamic_cast<Text *>(objects[selectedIndex].get()))
+        {
+            before = (objects[selectedIndex])->getXML();
+            myText->setFontSize(fontSize);
+            changesStack.addChange(before, (objects[selectedIndex])->getXML(), &objects[selectedIndex]);
+            repaint();
+        }
+    }
+}
+
 std::string DrawingArea::getSelectedStroke()
 {
     if (isValidSelection())
@@ -368,6 +390,16 @@ double DrawingArea::getSelectedStrokeWidth()
     if (isValidSelection())
     {
         return objects[selectedIndex]->getStrokeWidth();
+    }
+    return 1.0;
+}
+
+double DrawingArea::getSelectedFontSize()
+{
+    if (isValidSelection())
+    {
+        if (Text *myText = dynamic_cast<Text *>(objects[selectedIndex].get()))
+            return myText->getFontSize();
     }
     return 1.0;
 }
