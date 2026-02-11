@@ -49,6 +49,7 @@ public:
     void createRect();
     void createLine();
     void createText();
+    void createFreeHand();
     void undo();
     void redo();
 

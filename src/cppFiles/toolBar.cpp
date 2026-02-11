@@ -24,6 +24,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     layout->addWidget(rectButton);
     layout->addWidget(lineButton);
     layout->addWidget(textButton);
+    layout->addWidget(freehandButton);
     layout->addWidget(fillButton);
     layout->addWidget(strokeButton);
     layout->addWidget(strokeWidthButton);
@@ -40,6 +41,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     connect(rectButton, &QPushButton::clicked, this, &ToolBar::rectBtnClicked);
     connect(lineButton, &QPushButton::clicked, this, &ToolBar::lineBtnClicked);
     connect(textButton, &QPushButton::clicked, this, &ToolBar::textBtnClicked);
+    connect(freehandButton, &QPushButton::clicked, this, &ToolBar::freehandBtnClicked);
     connect(strokeWidthButton, &QPushButton::clicked, this, &ToolBar::strokeWidthBtnClicked);
     connect(fontSizeButton, &QPushButton::clicked, this, &ToolBar::fontSizeBtnClicked);
     connect(editTextButton, &QPushButton::clicked, this, &ToolBar::editTextBtnClicked);
@@ -51,6 +53,7 @@ void ToolBar::closeCanvas()
     rectButton->setEnabled(false);
     lineButton->setEnabled(false);
     textButton->setEnabled(false);
+    freehandButton->setEnabled(false);
     hideShapeEditTools();
 }
 
@@ -60,6 +63,7 @@ void ToolBar::openCanvas()
     rectButton->setEnabled(true);
     lineButton->setEnabled(true);
     textButton->setEnabled(true);
+    freehandButton->setEnabled(true);
     hideShapeEditTools();
 }
 
@@ -172,4 +176,11 @@ void ToolBar::textBtnClicked()
     if (drawingArea == nullptr)
         return;
     drawingArea->createText();
+}
+
+void ToolBar::freehandBtnClicked()
+{
+    if (drawingArea == nullptr)
+        return;
+    drawingArea->createFreeHand();
 }

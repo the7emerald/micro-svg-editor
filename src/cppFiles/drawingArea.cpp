@@ -21,6 +21,7 @@
 #include "rect.h"
 #include "line.h"
 #include "text.h"
+#include "polyline.h"
 #include "changeStack.h"
 #include "mainWindow.h"
 
@@ -196,6 +197,13 @@ void DrawingArea::createShape(int x, int y)
     else if (creatingShape == "line")
     {
         objects.push_back(std::make_unique<Line>(x, y, objects.size()));
+        selectedIndex = objects.size() - 1;
+        isCreating = true;
+        repaint();
+    }
+     else if (creatingShape == "freeHand")
+    {
+        objects.push_back(std::make_unique<Polyline>(x, y, objects.size()));
         selectedIndex = objects.size() - 1;
         isCreating = true;
         repaint();
@@ -437,4 +445,8 @@ void DrawingArea::createLine()
 void DrawingArea::createText()
 {
     creatingShape = "text";
+}
+
+void DrawingArea::createFreeHand(){
+    creatingShape = "freeHand";
 }

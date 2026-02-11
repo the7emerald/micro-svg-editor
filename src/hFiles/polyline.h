@@ -8,9 +8,12 @@ class Polyline : public GraphicsObject
 private:
     std::vector<std::pair<ld, ld>> points;
     QRectF pathBoundingBox;
+    const ld createTolerance=5;
 
 public:
     Polyline(std::string xml, int layer);
+
+    Polyline(ld x, ld y, int layer, std::string fill = "white", std::string stroke = "black", ld strokeWidth = 1);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
 
@@ -23,6 +26,8 @@ public:
     void setBoundingBox() override;
 
     bool underMouse(int x, int y) override;
+
+    void creatingObject(int x, int y) override;
 };
 
 #endif

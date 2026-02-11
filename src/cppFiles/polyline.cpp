@@ -1,5 +1,6 @@
 #include "polyline.h"
 #include "boundingBox.h"
+#include "parser.h"
 
 #include <iostream>
 #include <sstream>
@@ -8,6 +9,36 @@
 Polyline::Polyline(std::string xml, int layer)
 {
     init(xml, layer);
+}
+
+Polyline::Polyline(ld x, ld y, int layer, std::string fill, std::string stroke, ld strokeWidth)
+{
+    this->x = x;
+    this->y = y;
+    this->layer = layer;
+    this->fill = fill;
+    this->stroke = stroke;
+    this->strokeWidth = strokeWidth;
+    this->points.clear();
+    this->points.emplace_back(x, y);
+    setId(generateRandomId());
+    print();
+    setBoundingBox();
+}
+
+void Polyline::creatingObject(int x, int y)
+{
+    if (points.empty())
+        points.emplace_back(x, y);
+    else
+    {
+        ld dx = (points.back().first - x);
+        ld dy = (points.back().second - y);
+        if (dx * dx + dy * dy < createTolerance * createTolerance)
+            return;
+        points.emplace_back(x, y);
+    }
+    setBoundingBox();
 }
 
 bool Polyline::setPropValuePair(std::string propName, std::string propValue)
