@@ -2,7 +2,8 @@
 #define TOOL_H
 
 #include <QWidget>
-#include <QDoubleSpinBox>
+
+typedef long double ld;
 
 class DrawingArea;
 
@@ -15,18 +16,19 @@ private:
     QPushButton *circleButton = new QPushButton("Circle");
     QPushButton *rectButton = new QPushButton("Rect");
     QPushButton *lineButton = new QPushButton("Line");
-    QDoubleSpinBox *strokeWidthInput = new QDoubleSpinBox(this);
+    QPushButton *strokeWidthButton = new QPushButton("Stroke Width");
 
 public:
     ToolBar(QWidget *parent = nullptr, DrawingArea *drawingArea = nullptr);
     void closeCanvas();
     void openCanvas();
-    void showShapeEditTools(double currStrokeWidth);
+    void showShapeEditTools();
     void hideShapeEditTools();
+    ld openNumInputDialog(std::string title, std::string labelText, ld defaultValue, ld minVal, ld maxVal);
 private slots:
     void fillBtnClicked();
     void strokeBtnClicked();
-    void strokeWidthUpdated(double newWidth);
+    void strokeWidthBtnClicked();
     void circleBtnClicked();
     void rectBtnClicked();
     void lineBtnClicked();

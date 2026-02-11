@@ -27,7 +27,7 @@ protected:
 
 public:
     MainWindow(QWidget *parent);
-    void showShapeEditTools(double currStrokeWidth);
+    void showShapeEditTools();
     void hideShapeEditTools();
 
 private:

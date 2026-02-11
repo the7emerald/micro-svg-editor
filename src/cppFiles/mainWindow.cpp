@@ -123,8 +123,8 @@ void MainWindow::newFile()
     toolBar->openCanvas();
 }
 
-void MainWindow::showShapeEditTools(double currStrokeWidth) {
-    toolBar->showShapeEditTools(currStrokeWidth);
+void MainWindow::showShapeEditTools() {
+    toolBar->showShapeEditTools();
 }
 void MainWindow::hideShapeEditTools() {
     toolBar->hideShapeEditTools();

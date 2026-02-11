@@ -12,6 +12,7 @@ void ChangesStack::addChange(std::string before, std::string after,  std::unique
     if(before == after)
         return;
     std::cout<<"aded change"<<std::endl;
+    std::cout<<"from "<<before<<" to "<<after<<std::endl;
     undoStack.push(Change(before,after,obj));
     while (!redoStack.empty())
     {
@@ -36,6 +37,7 @@ std::tuple<std::unique_ptr<GraphicsObject> *, std::string, std::string> ChangesS
     if (undoStack.empty())
         return {nullptr,"",""};
     std::cout<<"undo change"<<std::endl;
+    std::cout<<"undoing from "<<undoStack.top().before<<" to "<<undoStack.top().after<<std::endl;
     Change change = undoStack.top();
     undoStack.pop();
     redoStack.push(change);
@@ -47,6 +49,7 @@ std::tuple<std::unique_ptr<GraphicsObject> *, std::string, std::string> ChangesS
     if (redoStack.empty())
         return {nullptr,"",""};
     std::cout<<"redo change"<<std::endl;
+    std::cout<<"redoing from "<<redoStack.top().before<<" to "<<redoStack.top().after<<std::endl;
     Change change = redoStack.top();
     redoStack.pop();
     undoStack.push(change);

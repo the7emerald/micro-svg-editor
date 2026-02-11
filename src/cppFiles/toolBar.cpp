@@ -11,7 +11,7 @@
 #include <QGridLayout>
 #include <QFileDialog>
 #include <QColorDialog>
-#include <QDoubleSpinBox>
+#include <QInputDialog>
 
 #include "toolBar.h"
 #include "drawingArea.h"
@@ -23,14 +23,10 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     layout->addWidget(circleButton);
     layout->addWidget(rectButton);
     layout->addWidget(lineButton);
-    
+
     layout->addWidget(fillButton);
     layout->addWidget(strokeButton);
-    strokeWidthInput->setRange(0.0, 1000.0);
-    strokeWidthInput->setValue(1.0);
-    strokeWidthInput->setSingleStep(0.5);
-    strokeWidthInput->setSuffix(" px");
-    layout->addWidget(strokeWidthInput);
+    layout->addWidget(strokeWidthButton);
 
     layout->addStretch();
     closeCanvas();
@@ -41,9 +37,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     connect(circleButton, &QPushButton::clicked, this, &ToolBar::circleBtnClicked);
     connect(rectButton, &QPushButton::clicked, this, &ToolBar::rectBtnClicked);
     connect(lineButton, &QPushButton::clicked, this, &ToolBar::lineBtnClicked);
-
-    connect(strokeWidthInput, QOverload<double>::of(&QDoubleSpinBox::valueChanged),
-            this, &ToolBar::strokeWidthUpdated);
+    connect(strokeWidthButton, &QPushButton::clicked, this, &ToolBar::strokeWidthBtnClicked);
 }
 
 void ToolBar::closeCanvas()
@@ -62,17 +56,18 @@ void ToolBar::openCanvas()
     hideShapeEditTools();
 }
 
-void ToolBar::showShapeEditTools(double currStrokeWidth) {
-fillButton->setEnabled(true);
-strokeButton->setEnabled(true);
-strokeWidthInput->setValue(currStrokeWidth);
-strokeWidthInput->setEnabled(true);
+void ToolBar::showShapeEditTools()
+{
+    fillButton->setEnabled(true);
+    strokeButton->setEnabled(true);
+    strokeWidthButton->setEnabled(true);
 }
 
-void ToolBar::hideShapeEditTools(){
-fillButton->setEnabled(false);
-strokeButton->setEnabled(false);
-strokeWidthInput->setEnabled(false);
+void ToolBar::hideShapeEditTools()
+{
+    fillButton->setEnabled(false);
+    strokeButton->setEnabled(false);
+    strokeWidthButton->setEnabled(false);
 }
 
 void ToolBar::fillBtnClicked()
@@ -93,10 +88,22 @@ void ToolBar::strokeBtnClicked()
         drawingArea->updateStroke(color.name().toStdString());
 }
 
-void ToolBar::strokeWidthUpdated(double newWidth)
+ld ToolBar::openNumInputDialog(std::string title, std::string labelText, ld defaultValue, ld minVal, ld maxVal)
+{
+    bool ok;
+    ld num = QInputDialog::getDouble(this, title.c_str(), labelText.c_str(), defaultValue, minVal, maxVal, 2, &ok);
+    if (ok)
+        return num;
+    else
+        return defaultValue;
+}
+
+void ToolBar::strokeWidthBtnClicked()
 {
     if (drawingArea == nullptr || !drawingArea->isValidSelection())
         return;
+    ld currWidth = drawingArea->getSelectedStrokeWidth();
+    ld newWidth = openNumInputDialog("Stroke Width", "Enter new stroke width:", currWidth, 0.1, 100.0);
     drawingArea->updateStrokeWidth(newWidth);
 }
 

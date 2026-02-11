@@ -101,7 +101,7 @@ void DrawingArea::mousePressEvent(QMouseEvent *event)
                 before = (objects[selectedIndex])->getXML();
             else
                 before = "!" + creatingShape + "!";
-            mainWindow->showShapeEditTools(getSelectedStrokeWidth());
+            mainWindow->showShapeEditTools();
         }
     }
 }
@@ -145,6 +145,7 @@ void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
         {
             std::string after = (objects[selectedIndex])->getXML();
             std::cout << after << std::endl;
+            std::cout << "adding change with :" << before << " and " << after << std::endl;
             changesStack.addChange(before, after, &objects[selectedIndex]);
             before = "";
         }
@@ -178,18 +179,17 @@ void DrawingArea::createShape(int x, int y)
 
 void DrawingArea::undo()
 {
-    std::cout<<"Current length of objects vector: "<<objects.size()<<std::endl;
+    std::cout << "Current length of objects vector: " << objects.size() << std::endl;
     auto change = changesStack.undo();
     if (std::get<0>(change) == nullptr)
         return;
     deselect();
     std::cout << (*std::get<0>(change))->getId() << std::endl;
-
     if (std::get<1>(change)[0] == '!')
     {
         objects.erase(std::find(objects.begin(), objects.end(), *std::get<0>(change)));
         repaint();
-    std::cout<<"Current length of objects vector: "<<objects.size()<<std::endl;
+        std::cout << "Current length of objects vector: " << objects.size() << std::endl;
         return;
     }
 
@@ -205,7 +205,7 @@ void DrawingArea::undo()
 
 void DrawingArea::redo()
 {
-    std::cout<<"Current length of objects vector: "<<objects.size()<<std::endl;
+    std::cout << "Current length of objects vector: " << objects.size() << std::endl;
     auto change = changesStack.redo();
     if (std::get<0>(change) == nullptr)
         return;
@@ -230,7 +230,7 @@ void DrawingArea::redo()
             objects.push_back(std::make_unique<Line>(toStrip, objects.size()));
         }
         repaint();
-    std::cout<<"Current length of objects vector: "<<objects.size()<<std::endl;
+        std::cout << "Current length of objects vector: " << objects.size() << std::endl;
         return;
     }
     (*std::get<0>(change))->init(toStrip, (*std::get<0>(change))->getLayer());
