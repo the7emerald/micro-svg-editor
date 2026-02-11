@@ -196,6 +196,13 @@ void DrawingArea::createShape(int x, int y)
         isCreating = true;
         repaint();
     }
+    else if (creatingShape == "rrect")
+    {
+        objects.push_back(std::make_unique<Rect>(x, y, objects.size(), 0, 0, 50, 50));
+        selectedIndex = objects.size() - 1;
+        isCreating = true;
+        repaint();
+    }
     else if (creatingShape == "line")
     {
         objects.push_back(std::make_unique<Line>(x, y, objects.size()));
@@ -441,6 +448,11 @@ void DrawingArea::createCircle()
 void DrawingArea::createRect()
 {
     creatingShape = "rect";
+}
+
+void DrawingArea::createRoundedRect()
+{
+    creatingShape = "rrect";
 }
 
 void DrawingArea::createLine()

@@ -22,6 +22,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     auto *layout = new QVBoxLayout(this);
     layout->addWidget(circleButton);
     layout->addWidget(rectButton);
+    layout->addWidget(roundedRectButton);
     layout->addWidget(lineButton);
     layout->addWidget(textButton);
     layout->addWidget(polylineButton);
@@ -39,6 +40,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     connect(strokeButton, &QPushButton::clicked, this, &ToolBar::strokeBtnClicked);
     connect(circleButton, &QPushButton::clicked, this, &ToolBar::circleBtnClicked);
     connect(rectButton, &QPushButton::clicked, this, &ToolBar::rectBtnClicked);
+    connect(roundedRectButton, &QPushButton::clicked, this, &ToolBar::roundedRectBtnClicked);
     connect(lineButton, &QPushButton::clicked, this, &ToolBar::lineBtnClicked);
     connect(textButton, &QPushButton::clicked, this, &ToolBar::textBtnClicked);
     connect(polylineButton, &QPushButton::clicked, this, &ToolBar::polylineBtnClicked);
@@ -51,6 +53,7 @@ void ToolBar::closeCanvas()
 {
     circleButton->setEnabled(false);
     rectButton->setEnabled(false);
+    roundedRectButton->setEnabled(false);
     lineButton->setEnabled(false);
     textButton->setEnabled(false);
     polylineButton->setEnabled(false);
@@ -61,6 +64,7 @@ void ToolBar::openCanvas()
 {
     circleButton->setEnabled(true);
     rectButton->setEnabled(true);
+    roundedRectButton->setEnabled(true);
     lineButton->setEnabled(true);
     textButton->setEnabled(true);
     polylineButton->setEnabled(true);
@@ -183,4 +187,11 @@ void ToolBar::polylineBtnClicked()
     if (drawingArea == nullptr)
         return;
     drawingArea->createPolyline();
+}
+
+void ToolBar::roundedRectBtnClicked()
+{
+    if (drawingArea == nullptr)
+        return;
+    drawingArea->createRoundedRect();
 }

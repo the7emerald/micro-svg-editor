@@ -52,6 +52,7 @@ public:
     void createLine();
     void createText();
     void createPolyline();
+    void createRoundedRect();
     void undo();
     void redo();
     void cutObject();

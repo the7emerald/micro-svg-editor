@@ -15,6 +15,7 @@ private:
     QPushButton *strokeButton = new QPushButton("Stroke Color");
     QPushButton *circleButton = new QPushButton("Circle");
     QPushButton *rectButton = new QPushButton("Rect");
+    QPushButton *roundedRectButton = new QPushButton("Rounded Rect");
     QPushButton *lineButton = new QPushButton("Line");
     QPushButton *textButton = new QPushButton("Text");
     QPushButton *polylineButton = new QPushButton("Freehand");
@@ -42,6 +43,7 @@ private slots:
     void lineBtnClicked();
     void textBtnClicked();
     void polylineBtnClicked();
+    void roundedRectBtnClicked();
 };
 
 #endif
