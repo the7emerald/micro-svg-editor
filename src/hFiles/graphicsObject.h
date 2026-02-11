@@ -34,6 +34,8 @@ public:
     ~GraphicsObject();
     void init(std::string xml, int layer);
 
+    virtual void undoRedo(std::string xml);
+
     virtual bool setPropValuePair(std::string propName, std::string propValue);
 
     void draw(QPainter &painter);

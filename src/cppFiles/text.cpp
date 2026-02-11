@@ -27,6 +27,16 @@ Text::Text(ld x, ld y, int layer, std::string textData, ld fontSize, std::string
     setBoundingBox();
 }
 
+void Text::undoRedo(std::string xml)
+{
+    std::stringstream buff(xml);
+    std::string tag, textData;
+    std::getline(buff, tag, '>');
+    std::getline(buff, textData, '<');
+    setText(textData);
+    init(xml, layer);
+}
+
 bool Text::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName == "font-size")

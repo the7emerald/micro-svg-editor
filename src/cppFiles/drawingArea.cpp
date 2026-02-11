@@ -156,7 +156,7 @@ void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
             std::string after = (objects[selectedIndex])->getXML();
             std::cout << after << std::endl;
             std::cout << "adding change with :" << before << " and " << after << std::endl;
-            changesStack.addChange(before, after, &objects[selectedIndex]);
+            changesStack.addChange(before, after, selectedIndex);
             before = "";
         }
     }
@@ -171,7 +171,7 @@ void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
             std::string after = (objects[selectedIndex])->getXML();
             std::cout << after << std::endl;
             std::cout << "adding change with :" << before << " and " << after << std::endl;
-            changesStack.addChange(before, after, &objects[selectedIndex]);
+            changesStack.addChange(before, after,selectedIndex);
             before = "";
         }
     }
@@ -206,13 +206,13 @@ void DrawingArea::undo()
 {
     std::cout << "Current length of objects vector: " << objects.size() << std::endl;
     auto change = changesStack.undo();
-    if (std::get<0>(change) == nullptr)
+    if (std::get<0>(change) == -1)
         return;
     deselect();
-    std::cout << (*std::get<0>(change))->getId() << std::endl;
+    std::cout << objects[std::get<0>(change)]->getId() << std::endl;
     if (std::get<1>(change)[0] == '!')
     {
-        objects.erase(std::find(objects.begin(), objects.end(), *std::get<0>(change)));
+        objects.erase(objects.begin() + std::get<0>(change));
         repaint();
         std::cout << "Current length of objects vector: " << objects.size() << std::endl;
         return;
@@ -221,18 +221,9 @@ void DrawingArea::undo()
     std::string toStrip = std::get<1>(change);
     std::cout << toStrip << std::endl;
     auto pos = toStrip.find(' ');
-    // std::string shape = toStrip.substr(0, pos);
     toStrip.erase(0, pos + 1);
     std::cout << toStrip << std::endl;
-    // if (shape == "text")
-    // {
-    //     std::stringstream buff(toStrip);
-    //     std::string tag, textData;
-    //     std::getline(buff, tag, '>');
-    //     std::getline(buff, textData, '<');
-    //     (tag, textData,(*std::get<0>(change)));
-    // }
-    (*std::get<0>(change))->init(toStrip, (*std::get<0>(change))->getLayer());
+    objects[std::get<0>(change)]->undoRedo(toStrip);
     repaint();
 }
 
@@ -240,7 +231,7 @@ void DrawingArea::redo()
 {
     std::cout << "Current length of objects vector: " << objects.size() << std::endl;
     auto change = changesStack.redo();
-    if (std::get<0>(change) == nullptr)
+    if (std::get<0>(change) == -1)
         return;
     deselect();
     std::string toStrip = std::get<1>(change);
@@ -274,7 +265,7 @@ void DrawingArea::redo()
         std::cout << "Current length of objects vector: " << objects.size() << std::endl;
         return;
     }
-    (*std::get<0>(change))->init(toStrip, (*std::get<0>(change))->getLayer());
+    objects[std::get<0>(change)]->undoRedo(toStrip);
     repaint();
 }
 
@@ -326,7 +317,7 @@ void DrawingArea::updateFill(std::string fill)
     {
         before = (objects[selectedIndex])->getXML();
         objects[selectedIndex]->setFill(fill);
-        changesStack.addChange(before, (objects[selectedIndex])->getXML(), &objects[selectedIndex]);
+        changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
         repaint();
     }
 }
@@ -346,7 +337,7 @@ void DrawingArea::updateStroke(std::string stroke)
     {
         before = (objects[selectedIndex])->getXML();
         objects[selectedIndex]->setStroke(stroke);
-        changesStack.addChange(before, (objects[selectedIndex])->getXML(), &objects[selectedIndex]);
+        changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
         repaint();
     }
 }
@@ -357,7 +348,7 @@ void DrawingArea::updateStrokeWidth(double strokeWidth)
     {
         before = (objects[selectedIndex])->getXML();
         objects[selectedIndex]->setStrokeWidth(strokeWidth);
-        changesStack.addChange(before, (objects[selectedIndex])->getXML(), &objects[selectedIndex]);
+        changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
         repaint();
     }
 }
@@ -370,7 +361,7 @@ void DrawingArea::updateFontSize(double fontSize)
         {
             before = (objects[selectedIndex])->getXML();
             myText->setFontSize(fontSize);
-            changesStack.addChange(before, (objects[selectedIndex])->getXML(), &objects[selectedIndex]);
+            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
             repaint();
         }
     }
@@ -384,7 +375,7 @@ void DrawingArea::updateText(std::string text)
         {
             before = (objects[selectedIndex])->getXML();
             myText->setText(text);
-            changesStack.addChange(before, (objects[selectedIndex])->getXML(), &objects[selectedIndex]);
+            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
             repaint();
         }
     }

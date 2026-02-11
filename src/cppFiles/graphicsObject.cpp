@@ -65,6 +65,11 @@ void GraphicsObject::init(std::string xml, int layer)
     setBoundingBox();
 }
 
+void GraphicsObject::undoRedo(std::string xml)
+{
+    init(xml, layer);
+}
+
 bool GraphicsObject::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName == "id")

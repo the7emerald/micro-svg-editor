@@ -16,7 +16,7 @@ public:
     Text(std::string xml, std::string textData, int layer);
     Text(ld x, ld y, int layer, std::string textData="New Text",ld fontSize=50 ,std::string fill="white", std::string stroke="black", ld strokeWidth=1);
     bool setPropValuePair(std::string propName, std::string propValue) override;
-
+    void undoRedo(std::string xml) override;
     void print() override;
 
     void drawShape(QPainter &painter) override;
