@@ -35,6 +35,8 @@ public:
     void setRy(ld ry);
     ld getHeight();
     ld getWidth();
+    ld getRx();
+    ld getRy();
 };
 
 #endif

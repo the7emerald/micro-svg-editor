@@ -44,10 +44,14 @@ public:
     void updateStrokeWidth(double strokeWidth);
     void updateFontSize(double fontSize);
     void updateText(std::string text);
+    void updateRx(double rx);
+    void updateRy(double ry);
     std::string getSelectedStroke();
     double getSelectedStrokeWidth();
     double getSelectedFontSize();
     std::string getSelectedText();
+    double getSelectedRx();
+    double getSelectedRy();
     void createCircle();
     void createRect();
     void createLine();

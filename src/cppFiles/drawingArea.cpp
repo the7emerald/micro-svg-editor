@@ -257,6 +257,10 @@ void DrawingArea::undoRedoChanges(std::tuple<int, std::string, std::string> chan
         {
             objects.push_back(std::make_unique<Rect>(toStrip, objects.size()));
         }
+        else if (shape == "rrect")
+        {
+            objects.push_back(std::make_unique<Rect>(toStrip, objects.size()));
+        }
         else if (shape == "line")
         {
             objects.push_back(std::make_unique<Line>(toStrip, objects.size()));
@@ -412,6 +416,34 @@ void DrawingArea::updateText(std::string text)
     }
 }
 
+void DrawingArea::updateRx(double rx)
+{
+    if (isValidSelection())
+    {
+        if (Rect *myRect = dynamic_cast<Rect *>(objects[selectedIndex].get()))
+        {
+            before = (objects[selectedIndex])->getXML();
+            myRect->setRx(rx);
+            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
+            repaint();
+        }
+    }
+}
+
+void DrawingArea::updateRy(double ry)
+{
+    if (isValidSelection())
+    {
+        if (Rect *myRect = dynamic_cast<Rect *>(objects[selectedIndex].get()))
+        {
+            before = (objects[selectedIndex])->getXML();
+            myRect->setRy(ry);
+            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
+            repaint();
+        }
+    }
+}
+
 std::string DrawingArea::getSelectedStroke()
 {
     if (isValidSelection())
@@ -448,6 +480,26 @@ std::string DrawingArea::getSelectedText()
             return myText->getText();
     }
     return "";
+}
+
+double DrawingArea::getSelectedRx()
+{
+    if (isValidSelection())
+    {
+        if (Rect *myRect = dynamic_cast<Rect *>(objects[selectedIndex].get()))
+            return myRect->getRx();
+    }
+    return 0.0;
+}
+
+double DrawingArea::getSelectedRy()
+{
+    if (isValidSelection())
+    {
+        if (Rect *myRect = dynamic_cast<Rect *>(objects[selectedIndex].get()))
+            return myRect->getRy();
+    }
+    return 0.0;
 }
 
 void DrawingArea::createCircle()

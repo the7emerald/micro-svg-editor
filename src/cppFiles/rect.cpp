@@ -120,3 +120,5 @@ void Rect::setRy(ld ry)
 }
 ld Rect::getHeight() { return h; }
 ld Rect::getWidth() { return w; }
+ld Rect::getRx() { return rx; }
+ld Rect::getRy() { return ry; }

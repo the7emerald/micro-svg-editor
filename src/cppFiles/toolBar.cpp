@@ -32,6 +32,8 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     layout->addWidget(strokeWidthButton);
     layout->addWidget(fontSizeButton);
     layout->addWidget(editTextButton);
+    layout->addWidget(rxButton);
+    layout->addWidget(ryButton);
 
     layout->addStretch();
     closeCanvas();
@@ -49,6 +51,8 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     connect(strokeWidthButton, &QPushButton::clicked, this, &ToolBar::strokeWidthBtnClicked);
     connect(fontSizeButton, &QPushButton::clicked, this, &ToolBar::fontSizeBtnClicked);
     connect(editTextButton, &QPushButton::clicked, this, &ToolBar::editTextBtnClicked);
+    connect(rxButton, &QPushButton::clicked, this, &ToolBar::rxBtnClicked);
+    connect(ryButton, &QPushButton::clicked, this, &ToolBar::ryBtnClicked);
 }
 
 void ToolBar::closeCanvas()
@@ -82,6 +86,8 @@ void ToolBar::showShapeEditTools()
     strokeWidthButton->setEnabled(true);
     fontSizeButton->setEnabled(true);
     editTextButton->setEnabled(true);
+    rxButton->setEnabled(true);
+    ryButton->setEnabled(true);
 }
 
 void ToolBar::hideShapeEditTools()
@@ -91,6 +97,8 @@ void ToolBar::hideShapeEditTools()
     strokeWidthButton->setEnabled(false);
     fontSizeButton->setEnabled(false);
     editTextButton->setEnabled(false);
+    rxButton->setEnabled(false);
+    ryButton->setEnabled(false);
 }
 
 void ToolBar::fillBtnClicked()
@@ -156,6 +164,24 @@ void ToolBar::editTextBtnClicked()
     std::string currText = drawingArea->getSelectedText();
     std::string newText = openStrInputDialog("Edit Text", "Enter new text:", currText);
     drawingArea->updateText(newText);
+}
+
+void ToolBar::rxBtnClicked()
+{
+    if (drawingArea == nullptr || !drawingArea->isValidSelection())
+        return;
+    ld currWidth = drawingArea->getSelectedRx();
+    ld newWidth = openNumInputDialog("Rx", "Enter new rx:", currWidth, 0.1, 1000.0);
+    drawingArea->updateRx(newWidth);
+}
+
+void ToolBar::ryBtnClicked()
+{
+    if (drawingArea == nullptr || !drawingArea->isValidSelection())
+        return;
+    ld currWidth = drawingArea->getSelectedRy();
+    ld newWidth = openNumInputDialog("Ry", "Enter new ry:", currWidth, 0.1, 1000.0);
+    drawingArea->updateRy(newWidth);
 }
 
 void ToolBar::circleBtnClicked()
