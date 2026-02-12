@@ -23,6 +23,7 @@
 #include "line.h"
 #include "text.h"
 #include "polyline.h"
+#include "polygon.h"
 #include "changeStack.h"
 #include "mainWindow.h"
 
@@ -213,6 +214,13 @@ void DrawingArea::createShape(int x, int y)
     else if (creatingShape == "polyline")
     {
         objects.push_back(std::make_unique<Polyline>(x, y, objects.size()));
+        selectedIndex = objects.size() - 1;
+        isCreating = true;
+        repaint();
+    }
+     else if (creatingShape == "polygon")
+    {
+        objects.push_back(std::make_unique<Polygon>(x, y, objects.size()));
         selectedIndex = objects.size() - 1;
         isCreating = true;
         repaint();
@@ -468,6 +476,11 @@ void DrawingArea::createText()
 void DrawingArea::createPolyline()
 {
     creatingShape = "polyline";
+}
+
+void DrawingArea::createPolygon()
+{
+    creatingShape = "polygon";
 }
 
 void DrawingArea::copyObject()

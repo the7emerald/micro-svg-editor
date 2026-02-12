@@ -26,6 +26,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     layout->addWidget(lineButton);
     layout->addWidget(textButton);
     layout->addWidget(polylineButton);
+    layout->addWidget(polygonButton);
     layout->addWidget(fillButton);
     layout->addWidget(strokeButton);
     layout->addWidget(strokeWidthButton);
@@ -44,6 +45,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     connect(lineButton, &QPushButton::clicked, this, &ToolBar::lineBtnClicked);
     connect(textButton, &QPushButton::clicked, this, &ToolBar::textBtnClicked);
     connect(polylineButton, &QPushButton::clicked, this, &ToolBar::polylineBtnClicked);
+    connect(polygonButton, &QPushButton::clicked, this, &ToolBar::polygonBtnClicked);
     connect(strokeWidthButton, &QPushButton::clicked, this, &ToolBar::strokeWidthBtnClicked);
     connect(fontSizeButton, &QPushButton::clicked, this, &ToolBar::fontSizeBtnClicked);
     connect(editTextButton, &QPushButton::clicked, this, &ToolBar::editTextBtnClicked);
@@ -57,6 +59,7 @@ void ToolBar::closeCanvas()
     lineButton->setEnabled(false);
     textButton->setEnabled(false);
     polylineButton->setEnabled(false);
+    polygonButton->setEnabled(false);
     hideShapeEditTools();
 }
 
@@ -68,6 +71,7 @@ void ToolBar::openCanvas()
     lineButton->setEnabled(true);
     textButton->setEnabled(true);
     polylineButton->setEnabled(true);
+    polygonButton->setEnabled(true);
     hideShapeEditTools();
 }
 
@@ -194,4 +198,11 @@ void ToolBar::roundedRectBtnClicked()
     if (drawingArea == nullptr)
         return;
     drawingArea->createRoundedRect();
+}
+
+void ToolBar::polygonBtnClicked()
+{
+    if (drawingArea == nullptr)
+        return;
+    drawingArea->createPolygon();
 }

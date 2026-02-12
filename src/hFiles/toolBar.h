@@ -19,6 +19,7 @@ private:
     QPushButton *lineButton = new QPushButton("Line");
     QPushButton *textButton = new QPushButton("Text");
     QPushButton *polylineButton = new QPushButton("Freehand");
+    QPushButton *polygonButton = new QPushButton("Hexagon");
     QPushButton *strokeWidthButton = new QPushButton("Stroke Width");
     QPushButton *fontSizeButton = new QPushButton("Font Size");
     QPushButton *editTextButton = new QPushButton("Edit Text");
@@ -42,6 +43,7 @@ private slots:
     void rectBtnClicked();
     void lineBtnClicked();
     void textBtnClicked();
+    void polygonBtnClicked();
     void polylineBtnClicked();
     void roundedRectBtnClicked();
 };
