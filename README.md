@@ -69,7 +69,6 @@
 - see QmenuBar and QToolbar vs QWidget
 - use QTransform only for text
 - for rest all just chnage the geomatry values using the conversion formula and eevything wud work gud
-- integerate clipboard with undo redo stacks
 - give rounded rect radius edit feature
 
 

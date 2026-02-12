@@ -227,14 +227,12 @@ void DrawingArea::createShape(int x, int y)
     }
 }
 
-void DrawingArea::undo()
+void DrawingArea::undoRedoChanges(std::tuple<int, std::string, std::string> change)
 {
-    std::cout << "Current length of objects vector: " << objects.size() << std::endl;
-    auto change = changesStack.undo();
     if (std::get<0>(change) == -1)
         return;
     deselect();
-    std::cout << objects[std::get<0>(change)]->getId() << std::endl;
+
     if (std::get<1>(change)[0] == '!')
     {
         objects.erase(objects.begin() + std::get<0>(change));
@@ -244,24 +242,9 @@ void DrawingArea::undo()
     }
 
     std::string toStrip = std::get<1>(change);
-    std::cout << toStrip << std::endl;
     auto pos = toStrip.find(' ');
     toStrip.erase(0, pos + 1);
-    std::cout << toStrip << std::endl;
-    objects[std::get<0>(change)]->undoRedo(toStrip);
-    repaint();
-}
 
-void DrawingArea::redo()
-{
-    std::cout << "Current length of objects vector: " << objects.size() << std::endl;
-    auto change = changesStack.redo();
-    if (std::get<0>(change) == -1)
-        return;
-    deselect();
-    std::string toStrip = std::get<1>(change);
-    auto pos = toStrip.find(' ');
-    toStrip.erase(0, pos + 1);
     if (std::get<2>(change)[0] == '!')
     {
         std::string shape = std::get<2>(change);
@@ -300,6 +283,20 @@ void DrawingArea::redo()
     }
     objects[std::get<0>(change)]->undoRedo(toStrip);
     repaint();
+}
+
+void DrawingArea::undo()
+{
+    std::cout << "Current length of objects vector: " << objects.size() << std::endl;
+    auto change = changesStack.undo();
+    undoRedoChanges(change);
+}
+
+void DrawingArea::redo()
+{
+    std::cout << "Current length of objects vector: " << objects.size() << std::endl;
+    auto change = changesStack.redo();
+    undoRedoChanges(change);
 }
 
 bool DrawingArea::isValidSelection()
@@ -500,8 +497,12 @@ void DrawingArea::cutObject()
 {
     if (isValidSelection())
     {
-        clipBoard->cutClip(objects[selectedIndex]->getXML());
+        std::string xml = objects[selectedIndex]->getXML();
+        auto pos = xml.find(' ');
+        std::string shape = xml.substr(1, pos - 1);
+        clipBoard->cutClip(xml);
         objects.erase(objects.begin() + selectedIndex);
+        changesStack.addChange(xml, "!" + shape + "!", selectedIndex);
         deselect();
         repaint();
     }
@@ -514,36 +515,8 @@ void DrawingArea::pasteObject()
         return;
     auto pos = xml.find(' ');
     std::string shape = xml.substr(1, pos - 1);
-    xml.erase(0, pos + 1);
-    std::cout << shape << " " << xml << std::endl;
-    if (shape == "circle")
-    {
-        objects.push_back(std::make_unique<Circle>(xml, objects.size()));
-    }
-    else if (shape == "rect")
-    {
-        objects.push_back(std::make_unique<Rect>(xml, objects.size()));
-    }
-    else if (shape == "line")
-    {
-        objects.push_back(std::make_unique<Line>(xml, objects.size()));
-    }
-    else if (shape == "polyline")
-    {
-        objects.push_back(std::make_unique<Polyline>(xml, objects.size()));
-    }
-    else if (shape == "polygon")
-    {
-        objects.push_back(std::make_unique<Polygon>(xml, objects.size()));
-    }
-    else if (shape == "text")
-    {
-        std::stringstream buff(xml);
-        std::string tag, textData;
-        std::getline(buff, tag, '>');
-        std::getline(buff, textData, '<');
-        objects.push_back(std::make_unique<Text>(tag, textData, objects.size()));
-    }
+    undoRedoChanges({objects.size(), xml, "!" + shape + "!"});
     selectedIndex = objects.size() - 1;
+    changesStack.addChange("!" + shape + "!", xml, selectedIndex);
     repaint();
 }

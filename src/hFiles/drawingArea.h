@@ -18,6 +18,7 @@ private:
     std::pair<ld, ld> size;
     const std::pair<ld, ld> NEW_SIZE = {1500, 1000};
     void selectWidget(int x, int y);
+    void undoRedoChanges(std::tuple < int, std::string, std::string> change);
     int selectedIndex = -1;
     bool isMouseDown = false;
     bool isScaling = false;
