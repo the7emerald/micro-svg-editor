@@ -479,7 +479,17 @@ void DrawingArea::copyObject()
     }
 }
 
-void DrawingArea::cutObject() {}
+void DrawingArea::cutObject()
+{
+    if (isValidSelection())
+    {
+        clipBoard->cutClip(objects[selectedIndex]->getXML());
+        objects.erase(objects.begin() + selectedIndex);
+        deselect();
+        repaint();
+    }
+}
+
 void DrawingArea::pasteObject()
 {
     std::string xml = clipBoard->pasteClip();
@@ -513,5 +523,6 @@ void DrawingArea::pasteObject()
         std::getline(buff, textData, '<');
         objects.push_back(std::make_unique<Text>(tag, textData, objects.size()));
     }
+    selectedIndex = objects.size() - 1;
     repaint();
 }
