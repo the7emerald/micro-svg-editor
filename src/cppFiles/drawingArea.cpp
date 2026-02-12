@@ -218,7 +218,7 @@ void DrawingArea::createShape(int x, int y)
         isCreating = true;
         repaint();
     }
-     else if (creatingShape == "polygon")
+    else if (creatingShape == "polygon")
     {
         objects.push_back(std::make_unique<Polygon>(x, y, objects.size()));
         selectedIndex = objects.size() - 1;
@@ -281,6 +281,10 @@ void DrawingArea::redo()
         else if (shape == "polyline")
         {
             objects.push_back(std::make_unique<Polyline>(toStrip, objects.size()));
+        }
+        else if (shape == "polygon")
+        {
+            objects.push_back(std::make_unique<Polygon>(toStrip, objects.size()));
         }
         else if (shape == "text")
         {
@@ -527,6 +531,10 @@ void DrawingArea::pasteObject()
     else if (shape == "polyline")
     {
         objects.push_back(std::make_unique<Polyline>(xml, objects.size()));
+    }
+    else if (shape == "polygon")
+    {
+        objects.push_back(std::make_unique<Polygon>(xml, objects.size()));
     }
     else if (shape == "text")
     {
