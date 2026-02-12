@@ -26,6 +26,20 @@ Polyline::Polyline(ld x, ld y, int layer, std::string fill, std::string stroke, 
     setBoundingBox();
 }
 
+void Polyline::setShapeTransform()
+{
+    for(auto &i : points)
+    {
+        i.first = getGlobalX(i.first);
+        i.second = getGlobalY(i.second);
+    }
+
+    parsedTransform.translate.x = 0;
+    parsedTransform.translate.y = 0;
+    parsedTransform.scale.x = 1;
+    parsedTransform.scale.y = 1;
+}
+
 void Polyline::creatingObject(int x, int y)
 {
     if (points.empty())

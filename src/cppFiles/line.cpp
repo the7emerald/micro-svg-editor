@@ -29,6 +29,19 @@ Line::Line(ld x, ld y,int layer, std::string fill, std::string stroke, ld stroke
     setBoundingBox();
 }
 
+void Line::setShapeTransform()
+{
+    setX1(getGlobalX(x1));
+    setY1(getGlobalY(y1));
+    setX2(getGlobalX(x2));
+    setY2(getGlobalY(y2));
+
+    parsedTransform.translate.x = 0;
+    parsedTransform.translate.y = 0;
+    parsedTransform.scale.x = 1;
+    parsedTransform.scale.y = 1;
+}
+
 bool Line::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName == "x1")

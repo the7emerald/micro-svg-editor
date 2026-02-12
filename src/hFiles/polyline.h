@@ -19,6 +19,8 @@ public:
 
     void print() override;
 
+    void setShapeTransform() override;
+
     std::string getPersonalXML() override;
 
     void drawShape(QPainter &painter) override;

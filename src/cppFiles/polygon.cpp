@@ -25,6 +25,25 @@ Polygon::Polygon(ld x, ld y, int layer, std::string fill, std::string stroke, ld
     setBoundingBox();
 }
 
+void Polygon::setShapeTransform()
+{
+    for(auto &i : points)
+    {
+        i.first = getGlobalX(i.first);
+        i.second = getGlobalY(i.second);
+    }
+
+    minX = getGlobalX(minX);
+    maxX = getGlobalX(maxX);
+    minY = getGlobalY(minY);
+    maxY = getGlobalY(maxY);
+
+    parsedTransform.translate.x = 0;
+    parsedTransform.translate.y = 0;
+    parsedTransform.scale.x = 1;
+    parsedTransform.scale.y = 1;
+}
+
 void Polygon::creatingObject(int x, int y)
 {
     int dx = x - initalCoords.first;

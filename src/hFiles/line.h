@@ -20,6 +20,8 @@ public:
 
     void drawShape(QPainter &painter) override;
 
+    void setShapeTransform() override;
+
     std::string getPersonalXML() override;
 
     void setBoundingBox() override;

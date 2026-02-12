@@ -24,10 +24,10 @@ GraphicsObject::~GraphicsObject()
 
 void GraphicsObject::init(std::string xml, int layer)
 {
-    parsedTransform.translate.x=0;
-    parsedTransform.translate.y=0;
-    parsedTransform.scale.x=1;
-    parsedTransform.scale.y=1;
+    parsedTransform.translate.x = 0;
+    parsedTransform.translate.y = 0;
+    parsedTransform.scale.x = 1;
+    parsedTransform.scale.y = 1;
 
     this->layer = layer;
     removeEndline(xml);
@@ -160,7 +160,7 @@ std::string GraphicsObject::getPersonalXML() { return ""; }
 void GraphicsObject::drawShape(QPainter &painter) {}
 void GraphicsObject::setBoundingBox() {}
 
-void GraphicsObject::creatingObject(int x,int y){}
+void GraphicsObject::creatingObject(int x, int y) {}
 
 bool GraphicsObject::boundingBoxUnderMouse(int x, int y)
 {
@@ -204,9 +204,20 @@ void GraphicsObject::setId(std::string id) { this->id = id; }
 void GraphicsObject::setX(ld x) { this->x = x; }
 void GraphicsObject::setY(ld y) { this->y = y; }
 
+ld GraphicsObject::getGlobalX(ld x) { return x*parsedTransform.scale.x + parsedTransform.translate.x; }
+ld GraphicsObject::getGlobalY(ld y) { return y*parsedTransform.scale.y + parsedTransform.translate.y; }
+ld GraphicsObject::getGlobalLenX(ld x){return x*parsedTransform.scale.x;}
+ld GraphicsObject::getGlobalLenY(ld y){return y*parsedTransform.scale.y;}
+
 void GraphicsObject::setTransform()
 {
     transform = QTransform();
+    setShapeTransform();
+    setBoundingBox();
+}
+
+void GraphicsObject::setShapeTransform()
+{
     transform.translate(parsedTransform.translate.x, parsedTransform.translate.y);
     transform.scale(parsedTransform.scale.x, parsedTransform.scale.y);
 }
@@ -283,7 +294,11 @@ void GraphicsObject::setStyle(std::string style)
 }
 void GraphicsObject::setFill(std::string fill) { this->fill = fill; }
 void GraphicsObject::setStroke(std::string stroke) { this->stroke = stroke; }
-void GraphicsObject::setStrokeWidth(ld strokeWidth) { this->strokeWidth = strokeWidth;setBoundingBox(); }
+void GraphicsObject::setStrokeWidth(ld strokeWidth)
+{
+    this->strokeWidth = strokeWidth;
+    setBoundingBox();
+}
 void GraphicsObject::setLayer(int layer) { this->layer = layer; }
 
 std::string GraphicsObject::getId() { return id; }
@@ -293,4 +308,3 @@ std::string GraphicsObject::getFill() { return fill; }
 std::string GraphicsObject::getStroke() { return stroke; }
 ld GraphicsObject::getStrokeWidth() { return strokeWidth; }
 int GraphicsObject::getLayer() { return layer; }
-

@@ -29,6 +29,21 @@ Rect::Rect(ld x, ld y,int layer, ld w, ld h,ld rx, ld ry, std::string fill, std:
     setBoundingBox();
 }
 
+void Rect::setShapeTransform()
+{
+    setX(getGlobalX(x));
+    setY(getGlobalY(y));
+    setWidth(getGlobalLenX(w));
+    setHeight(getGlobalLenY(h));
+    setRx(getGlobalLenX(rx));
+    setRy(getGlobalLenY(ry));
+
+    parsedTransform.translate.x = 0;
+    parsedTransform.translate.y = 0;
+    parsedTransform.scale.x = 1;
+    parsedTransform.scale.y = 1;
+}
+
 bool Rect::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName == "x")

@@ -29,6 +29,10 @@ protected:
     BoundingBox *boundingBox = nullptr;
     ld anchorX, anchorY;
     int scaleAnchorX = 1, scaleAnchorY = 1;
+    ld getGlobalLenX(ld x);
+    ld getGlobalLenY(ld y);
+    ld getGlobalX(ld x);
+    ld getGlobalY(ld y);
 
 public:
     ~GraphicsObject();
@@ -46,6 +50,7 @@ public:
 
     virtual bool underMouse(int x, int y);
     virtual bool boundingBoxUnderMouse(int x, int y);
+    virtual void setShapeTransform();
 
     std::string getStyleXML();
     std::string getTransformXML();

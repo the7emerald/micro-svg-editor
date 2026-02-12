@@ -21,6 +21,8 @@ public:
 
     void drawShape(QPainter &painter) override;
 
+    void setShapeTransform() override;
+
     void setBoundingBox() override;
 
     bool underMouse(int x, int y) override;
