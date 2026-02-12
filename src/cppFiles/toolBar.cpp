@@ -28,7 +28,9 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     layout->addWidget(polylineButton);
     layout->addWidget(polygonButton);
     layout->addWidget(fillButton);
+    layout->addWidget(fillNoneButton);
     layout->addWidget(strokeButton);
+    layout->addWidget(strokeNoneButton);
     layout->addWidget(strokeWidthButton);
     layout->addWidget(fontSizeButton);
     layout->addWidget(editTextButton);
@@ -40,7 +42,9 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     this->setStyleSheet("background-color: #898989; border-right: 1px solid black;");
 
     connect(fillButton, &QPushButton::clicked, this, &ToolBar::fillBtnClicked);
+    connect(fillNoneButton, &QPushButton::clicked, this, &ToolBar::fillNoneBtnClicked);
     connect(strokeButton, &QPushButton::clicked, this, &ToolBar::strokeBtnClicked);
+    connect(strokeNoneButton, &QPushButton::clicked, this, &ToolBar::strokeNoneBtnClicked);
     connect(circleButton, &QPushButton::clicked, this, &ToolBar::circleBtnClicked);
     connect(rectButton, &QPushButton::clicked, this, &ToolBar::rectBtnClicked);
     connect(roundedRectButton, &QPushButton::clicked, this, &ToolBar::roundedRectBtnClicked);
@@ -82,7 +86,9 @@ void ToolBar::openCanvas()
 void ToolBar::showShapeEditTools()
 {
     fillButton->setEnabled(true);
+    fillNoneButton->setEnabled(true);
     strokeButton->setEnabled(true);
+    strokeNoneButton->setEnabled(true);
     strokeWidthButton->setEnabled(true);
     fontSizeButton->setEnabled(true);
     editTextButton->setEnabled(true);
@@ -93,7 +99,9 @@ void ToolBar::showShapeEditTools()
 void ToolBar::hideShapeEditTools()
 {
     fillButton->setEnabled(false);
+    fillNoneButton->setEnabled(false);
     strokeButton->setEnabled(false);
+    strokeNoneButton->setEnabled(false);
     strokeWidthButton->setEnabled(false);
     fontSizeButton->setEnabled(false);
     editTextButton->setEnabled(false);
@@ -110,6 +118,13 @@ void ToolBar::fillBtnClicked()
         drawingArea->updateFill(color.name().toStdString());
 }
 
+void ToolBar::fillNoneBtnClicked()
+{
+    if (drawingArea == nullptr || !drawingArea->isValidSelection())
+        return;
+    drawingArea->updateFill("none");
+}
+
 void ToolBar::strokeBtnClicked()
 {
     if (drawingArea == nullptr || !drawingArea->isValidSelection())
@@ -117,6 +132,13 @@ void ToolBar::strokeBtnClicked()
     QColor color = QColorDialog::getColor(QColor(drawingArea->getSelectedStroke().c_str()), this, "Select Stroke Color");
     if (color.isValid())
         drawingArea->updateStroke(color.name().toStdString());
+}
+
+void ToolBar::strokeNoneBtnClicked()
+{
+    if (drawingArea == nullptr || !drawingArea->isValidSelection())
+        return;
+    drawingArea->updateStroke("none");
 }
 
 ld ToolBar::openNumInputDialog(std::string title, std::string labelText, ld defaultValue, ld minVal, ld maxVal)

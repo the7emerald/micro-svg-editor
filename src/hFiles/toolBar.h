@@ -12,7 +12,9 @@ class ToolBar : public QWidget
 private:
     DrawingArea *drawingArea;
     QPushButton *fillButton = new QPushButton("Fill Color");
+    QPushButton *fillNoneButton = new QPushButton("Fill None");
     QPushButton *strokeButton = new QPushButton("Stroke Color");
+    QPushButton *strokeNoneButton = new QPushButton("Stroke None");
     QPushButton *circleButton = new QPushButton("Circle");
     QPushButton *rectButton = new QPushButton("Rect");
     QPushButton *roundedRectButton = new QPushButton("Rounded Rect");
@@ -37,7 +39,9 @@ public:
 
 private slots:
     void fillBtnClicked();
+    void fillNoneBtnClicked();
     void strokeBtnClicked();
+    void strokeNoneBtnClicked();
     void strokeWidthBtnClicked();
     void fontSizeBtnClicked();
     void editTextBtnClicked();
