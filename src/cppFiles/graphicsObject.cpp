@@ -173,8 +173,18 @@ void GraphicsObject::moveObject(int x, int y)
     parsedTransform.moveTranslate(x, y);
 }
 
+void GraphicsObject::startScaling(int x, int y)
+{
+    scalingMouseCoord = std::make_pair(x, y);
+}
+
 void GraphicsObject::scaleObject(int x, int y)
 {
+    ld dx = x - scalingMouseCoord.first;
+    ld dy = y - scalingMouseCoord.second;
+    startScaling(x, y);
+    x = dx;
+    y = dy;
     x *= scaleAnchorX;
     y *= scaleAnchorY;
     ld currW = parsedTransform.scale.x * (boundingBox->getX2() - boundingBox->getX1());
@@ -204,10 +214,10 @@ void GraphicsObject::setId(std::string id) { this->id = id; }
 void GraphicsObject::setX(ld x) { this->x = x; }
 void GraphicsObject::setY(ld y) { this->y = y; }
 
-ld GraphicsObject::getGlobalX(ld x) { return x*parsedTransform.scale.x + parsedTransform.translate.x; }
-ld GraphicsObject::getGlobalY(ld y) { return y*parsedTransform.scale.y + parsedTransform.translate.y; }
-ld GraphicsObject::getGlobalLenX(ld x){return x*parsedTransform.scale.x;}
-ld GraphicsObject::getGlobalLenY(ld y){return y*parsedTransform.scale.y;}
+ld GraphicsObject::getGlobalX(ld x) { return x * parsedTransform.scale.x + parsedTransform.translate.x; }
+ld GraphicsObject::getGlobalY(ld y) { return y * parsedTransform.scale.y + parsedTransform.translate.y; }
+ld GraphicsObject::getGlobalLenX(ld x) { return x * parsedTransform.scale.x; }
+ld GraphicsObject::getGlobalLenY(ld y) { return y * parsedTransform.scale.y; }
 
 void GraphicsObject::setTransform()
 {

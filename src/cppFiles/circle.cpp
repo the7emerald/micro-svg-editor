@@ -26,6 +26,34 @@ Circle::Circle(ld x, ld y, int layer, ld r, std::string fill, std::string stroke
     setBoundingBox();
 }
 
+void Circle::startScaling(int x, int y)
+{
+    GraphicsObject::startScaling(x, y);
+    initalCoords = {this->x, this->y};
+    scalingRadius = this->r;
+}
+
+void Circle::scaleObject(int x, int y)
+{
+    if(scaleAnchorY == 0)scaleAnchorY = scaleAnchorX;
+    if(scaleAnchorX == 0)scaleAnchorX = scaleAnchorY;
+    x = x - scalingMouseCoord.first;
+    y = y - scalingMouseCoord.second;
+    ld maxDist = std::max(abs(x), abs(y));
+    if (abs(x) == maxDist)
+    {
+        y = x * scaleAnchorX * scaleAnchorY;
+    }
+    else
+        x = y * scaleAnchorX * scaleAnchorY;
+    this->x = initalCoords.first + maxDist / 2 * abs(x) / x;
+    this->y = initalCoords.second + maxDist / 2 * abs(y) / y;
+    x *= scaleAnchorX;
+    y *= scaleAnchorY;
+    this->r = scalingRadius + maxDist / 2 * abs(x) / x;
+    setBoundingBox();
+}
+
 bool Circle::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName == "cx")

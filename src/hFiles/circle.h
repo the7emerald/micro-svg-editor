@@ -8,6 +8,7 @@ class Circle : public GraphicsObject
 private:
     ld r;
     std::pair<int,int> initalCoords;
+    ld scalingRadius;
 
 public:
     Circle(std::string xml, int layer);
@@ -17,6 +18,9 @@ public:
     bool setPropValuePair(std::string propName, std::string propValue) override;
 
     void print() override;
+
+    void startScaling(int x, int y) override;
+    void scaleObject(int x, int y) override;
 
     std::string getPersonalXML() override;
 

@@ -139,7 +139,7 @@ void DrawingArea::mouseMoveEvent(QMouseEvent *event)
         }
         else if (isValidSelection() && isScaling)
         {
-            objects[selectedIndex]->scaleObject(-mouseStartCoord.first + x, -mouseStartCoord.second + y);
+            objects[selectedIndex]->scaleObject(x, y);
             mouseStartCoord = {x, y};
             repaint();
         }
@@ -311,6 +311,7 @@ void DrawingArea::selectWidget(int x, int y)
         if (objects[selectedIndex]->boundingBoxUnderMouse(x, y))
         {
             isScaling = true;
+            objects[selectedIndex]->startScaling(x, y);
             return;
         }
     }

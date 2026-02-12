@@ -29,6 +29,7 @@ protected:
     BoundingBox *boundingBox = nullptr;
     ld anchorX, anchorY;
     int scaleAnchorX = 1, scaleAnchorY = 1;
+    std::pair<int,int> scalingMouseCoord;
     ld getGlobalLenX(ld x);
     ld getGlobalLenY(ld y);
     ld getGlobalX(ld x);
@@ -52,6 +53,8 @@ public:
     virtual bool boundingBoxUnderMouse(int x, int y);
     virtual void setShapeTransform();
 
+    virtual void startScaling(int x,int y);
+
     std::string getStyleXML();
     std::string getTransformXML();
     virtual std::string getXML();
@@ -63,7 +66,7 @@ public:
     virtual void setBoundingBox();
 
     void moveObject(int x, int y);
-    void scaleObject(int x, int y);
+    virtual void scaleObject(int x, int y);
     virtual void creatingObject(int x,int y);
 
     void setId(std::string id);
