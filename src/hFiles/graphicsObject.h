@@ -19,7 +19,6 @@ struct AnchorPoint
     int scaleX;
     int scaleY;
 };
-
 class BoundingBox;
 enum class ShapeType;
 
@@ -36,58 +35,62 @@ protected:
     QTransform transform = QTransform();
     HeheTransform parsedTransform;
     BoundingBox *boundingBox = nullptr;
-    // ld anchorX, anchorY;
-    // int scaleAnchorX = 1, scaleAnchorY = 1;
     AnchorPoint anchorPoint;
     std::pair<int, int> scalingMouseCoord;
     ShapeType shapeType;
-
+    // transformations
     ld getGlobalLenX(ld x);
     ld getGlobalLenY(ld y);
     ld getGlobalX(ld x);
     ld getGlobalY(ld y);
+    // renderers
     virtual void drawShape(QPainter &painter);
 
 public:
     GraphicsObject();
     ~GraphicsObject();
+    // parser
     void init(std::string xml, int layer, ShapeType shapeType);
+    virtual bool setPropValuePair(std::string propName, std::string propValue);
+    // renderer
     void draw(QPainter &painter);
-    std::string getStyleXML();
-    std::string getTransformXML();
-    void getLocalMouse(int &x, int &y);
     void paintBoundingBox(QPainter &painter);
+    // serializers
+    virtual std::string getXML() const;
+    virtual std::string getPersonalXML() const;
+    std::string getStyleXML() const;
+    std::string getTransformXML() const;
+    // atribute parsers
+    void setHeheTransform(std::string propValue);
+    void setStyle(std::string style);
+    // transformations
+    void getLocalMouse(int &x, int &y);
     void moveObject(int x, int y);
+    void setTransform();
+    virtual void setShapeTransform();
+    virtual void startScaling(int x, int y);
+    virtual void setBoundingBox();
+    virtual void scaleObject(int x, int y);
+    virtual void creatingObject(int x, int y);
+    virtual bool underMouse(int x, int y);
+    virtual bool boundingBoxUnderMouse(int x, int y);
+    //general fuctions
+    virtual void undoRedo(std::string xml);
+    virtual void print() const;
     void setId(std::string id);
     void setX(ld x);
     void setY(ld y);
-    void setHeheTransform(std::string propValue);
-    void setTransform();
-    void setStyle(std::string style);
     void setFill(std::string fill);
     void setStroke(std::string stroke);
     void setStrokeWidth(ld strokeWidth);
     void setLayer(int layer);
-    std::string getId();
-    ld getX();
-    ld getY();
-    std::string getFill();
-    std::string getStroke();
-    ld getStrokeWidth();
-    int getLayer();
-
-    virtual void undoRedo(std::string xml);
-    virtual bool setPropValuePair(std::string propName, std::string propValue);
-    virtual void print();
-    virtual bool underMouse(int x, int y);
-    virtual bool boundingBoxUnderMouse(int x, int y);
-    virtual void setShapeTransform();
-    virtual void startScaling(int x, int y);
-    virtual std::string getXML();
-    virtual std::string getPersonalXML();
-    virtual void setBoundingBox();
-    virtual void scaleObject(int x, int y);
-    virtual void creatingObject(int x, int y);
+    std::string getId() const;
+    ld getX() const;
+    ld getY() const;
+    std::string getFill() const;
+    std::string getStroke() const;
+    ld getStrokeWidth() const;
+    int getLayer() const;
 };
 
 #endif

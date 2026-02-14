@@ -17,9 +17,9 @@ public:
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
 
-    void print() override;
+    void print() const override;
 
-    std::string getPersonalXML() override;
+    std::string getPersonalXML() const override;
 
     void drawShape(QPainter &painter) override;
 

@@ -92,13 +92,13 @@ bool Polyline::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void Polyline::print()
+void Polyline::print() const
 {
     GraphicsObject::print();
     std::cout << "I am a polyline" << std::endl;
 }
 
-std::string Polyline::getPersonalXML()
+std::string Polyline::getPersonalXML() const
 {
     std::ostringstream buff;
     buff << "polyline points=\"";

@@ -51,7 +51,7 @@ bool Text::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void Text::print()
+void Text::print() const
 {
     GraphicsObject::print();
     std::cout << "Font size: " << fontSize << std::endl;
@@ -97,7 +97,7 @@ QString Text::getQString()
     return qs;
 }
 
-std::string Text::getXML()
+std::string Text::getXML() const
 {
     std::ostringstream xmlBuff;
     xmlBuff << "<text id=\"" << id << "\" x=\"" << x << "\" y=\"" << y << "\" font-size=\"" << fontSize << "\" ";

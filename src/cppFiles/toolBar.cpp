@@ -77,5 +77,5 @@ void ToolBar::toggleShapeEditTools(bool toggle)
 }
 
 // check for valid selection ; check if the canvas has an object selected
-bool ToolBar::isValidCanvas() { return drawingArea != nullptr; }
-bool ToolBar::isValidSelection() { return isValidCanvas() && drawingArea->isValidSelection(); }
+bool ToolBar::isValidCanvas() const { return drawingArea != nullptr; }
+bool ToolBar::isValidSelection() const { return isValidCanvas() && drawingArea->isValidSelection(); }

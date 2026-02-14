@@ -105,13 +105,13 @@ bool Polygon::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void Polygon::print()
+void Polygon::print() const
 {
     GraphicsObject::print();
     std::cout << "I am a polygon" << std::endl;
 }
 
-std::string Polygon::getPersonalXML()
+std::string Polygon::getPersonalXML() const
 {
     std::ostringstream buff;
     buff << "polygon points=\"";

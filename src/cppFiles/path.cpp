@@ -84,13 +84,13 @@ bool Path::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void Path::print()
+void Path::print() const
 {
     GraphicsObject::print();
     std::cout << "I am a path" << std::endl;
 }
 
-std::string Path::getPersonalXML()
+std::string Path::getPersonalXML() const
 {
     std::ostringstream buff;
     buff << "path d=\"";

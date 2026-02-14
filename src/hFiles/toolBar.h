@@ -44,8 +44,8 @@ public:
 private:
     ld openNumInputDialog(std::string title, std::string labelText, ld defaultValue, ld minVal, ld maxVal);
     std::string openStrInputDialog(std::string title, std::string labelText, std::string defaultValue);
-    bool isValidCanvas();
-    bool isValidSelection();
+    bool isValidCanvas() const;
+    bool isValidSelection() const;
     void updateNumDialogProprty(std::function<ld()> getCurrValue, std::function<void(ld)> updateFunc, std::string title, std::string labelText);
 
 private slots:

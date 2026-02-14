@@ -64,13 +64,13 @@ bool Rect::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void Rect::print()
+void Rect::print() const
 {
     GraphicsObject::print();
     std::cout << "Width: " << w << ", Height: " << h << ", Rx: " << rx << ", Ry: " << ry << std::endl;
 }
 
-std::string Rect::getPersonalXML()
+std::string Rect::getPersonalXML() const
 {
     std::ostringstream buff;
     buff << "rect x=\"" << x << "\" y=\"" << y << "\" width=\"" << w << "\" height=\"" << h << "\" rx=\"" << rx << "\" ry=\"" << ry << "\"";

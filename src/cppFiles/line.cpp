@@ -58,13 +58,13 @@ bool Line::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void Line::print()
+void Line::print() const
 {
-    GraphicsObject::print();
+    GraphicsObject::print() ;
     std::cout << "x1: " << x1 << ", y1: " << y1 << ", x2: " << x2 << ", y2: " << y2 << std::endl;
 }
 
-std::string Line::getPersonalXML()
+std::string Line::getPersonalXML() const
 {
     std::ostringstream buff;
     buff << "line x1=\"" << x1 << "\" y1=\"" << y1 << "\" x2=\"" << x2 << "\" y2=\"" << y2 << "\"";

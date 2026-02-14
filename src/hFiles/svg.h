@@ -13,7 +13,7 @@ public:
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
 
-    void print() override;
+    void print() const override;
 
     void setHeight(ld h);
     void setWidth(ld w);

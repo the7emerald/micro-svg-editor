@@ -19,7 +19,7 @@ bool SVG::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void SVG::print()
+void SVG::print() const
 {
     std::cout << "Width: " << w << ", Height: " << h << std::endl;
 }

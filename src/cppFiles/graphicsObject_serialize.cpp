@@ -5,7 +5,7 @@
 #include "heheTransform.h"
 
 // get the xml tag for the style attributes
-std::string GraphicsObject::getStyleXML()
+std::string GraphicsObject::getStyleXML() const
 {
     std::ostringstream styleBuff;
     styleBuff << "fill=\"" << fill << "\" ";
@@ -16,7 +16,7 @@ std::string GraphicsObject::getStyleXML()
 }
 
 // get the xml tag for the transform attributes
-std::string GraphicsObject::getTransformXML()
+std::string GraphicsObject::getTransformXML() const
 {
     std::ostringstream transBuff;
     transBuff << "transform=\"translate(" << parsedTransform.translate.x << "," << parsedTransform.translate.y << ")";
@@ -25,7 +25,7 @@ std::string GraphicsObject::getTransformXML()
 }
 
 // get the complete xml tag for the object
-std::string GraphicsObject::getXML()
+std::string GraphicsObject::getXML() const
 {
     std::ostringstream xmlBuff;
     xmlBuff << "<";
@@ -38,4 +38,4 @@ std::string GraphicsObject::getXML()
 }
 
 // get the xml tag for the shape specific attributes -- override in each shape class
-std::string GraphicsObject::getPersonalXML() { return ""; }
+std::string GraphicsObject::getPersonalXML() const { return ""; }

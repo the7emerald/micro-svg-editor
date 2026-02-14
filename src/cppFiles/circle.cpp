@@ -68,13 +68,13 @@ bool Circle::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void Circle::print()
+void Circle::print() const
 {
     GraphicsObject::print();
     std::cout << "Radius: " << this->r << std::endl;
 }
 
-std::string Circle::getPersonalXML()
+std::string Circle::getPersonalXML() const
 {
     std::ostringstream buff;
     buff << "circle cx=\"" << x << "\" cy=\"" << y << "\" r=\"" << r << "\"";
