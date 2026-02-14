@@ -1,8 +1,5 @@
-#include <parser.h>
-#include <QPainter>
-#include <QColor>
-#include <QPen>
-#include <QDebug>
+#include "graphicsObject.h"
+
 #include <fstream>
 #include <string>
 #include <vector>
@@ -10,26 +7,31 @@
 #include <algorithm>
 #include <sstream>
 
-#include "graphicsObject.h"
+#include <QPainter>
+#include <QColor>
+#include <QPen>
+
 #include "boundingBox.h"
 #include "heheTransform.h"
+#include "helperFunctions.h"
+#include "shapeEnums.h"
 
+GraphicsObject::GraphicsObject() {}
 GraphicsObject::~GraphicsObject()
 {
     if (boundingBox != nullptr)
-    {
         delete boundingBox;
-    }
 }
 
-void GraphicsObject::init(std::string xml, int layer)
-{
-    parsedTransform.translate.x = 0;
-    parsedTransform.translate.y = 0;
-    parsedTransform.scale.x = 1;
-    parsedTransform.scale.y = 1;
-
+//parse the xml tag and initialize the variables
+void GraphicsObject::init(std::string xml, int layer, ShapeType shapeType)
+{   
+    //initialize the variables
+    parsedTransform.reset();
+    this->shapeType = shapeType;
     this->layer = layer;
+
+    //parse the xml tag
     removeEndline(xml);
     int i = 0;
     int start = 0;
@@ -54,22 +56,16 @@ void GraphicsObject::init(std::string xml, int layer)
         propValue = xml.substr(start, i - start);
         i++;
         start = i;
-        std::cout << "Prop name is " << propName << " and prop value is " << propValue << std::endl;
         if (GraphicsObject::setPropValuePair(propName, propValue))
             continue;
         setPropValuePair(propName, propValue);
     }
     if (id == "Default")
-        setId(generateRandomId());
-    print();
-    setBoundingBox();
+        setId(generateRandomId()); //assign a unique id to each object
+    setBoundingBox();   //set the bounding box according to the shape and style
 }
 
-void GraphicsObject::undoRedo(std::string xml)
-{
-    init(xml, layer);
-}
-
+//set the geenral shape prop values according to the xml tag
 bool GraphicsObject::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName == "id")
@@ -89,6 +85,14 @@ bool GraphicsObject::setPropValuePair(std::string propName, std::string propValu
     return true;
 }
 
+void GraphicsObject::print(){}
+
+void GraphicsObject::undoRedo(std::string xml)
+{
+    init(xml, layer, shapeType);
+}
+
+//set styling and render the object on Qt
 void GraphicsObject::draw(QPainter &painter)
 {
     if (fill != "none")
@@ -102,11 +106,12 @@ void GraphicsObject::draw(QPainter &painter)
     {
         pen.setColor(toQColor(stroke));
         pen.setWidthF(strokeWidth);
-        pen.setCosmetic(true);
+        pen.setCosmetic(true); //dont scale the pen size with transform scale
     }
     else
         pen = Qt::NoPen;
     painter.setPen(pen);
+    //apply QTransform TODO: remoe this from here -- ovveride into drawShape
     painter.save();
     setTransform();
     painter.setTransform(transform);
@@ -114,17 +119,13 @@ void GraphicsObject::draw(QPainter &painter)
     painter.restore();
 }
 
-void GraphicsObject::print()
-{
-    std::cout << "Element ID: " << id << ", X: " << x << ", Y: " << y << ", Fill: " << fill << ", Stroke: " << stroke << ", Stroke Width: " << strokeWidth << std::endl;
-    std::cout << "Parsed Transform: Translate(" << parsedTransform.translate.x << "," << parsedTransform.translate.y << ") Scale(" << parsedTransform.scale.x << "," << parsedTransform.scale.y << ")" << std::endl;
-}
-
+//render the corresponding bounding box
 void GraphicsObject::paintBoundingBox(QPainter &painter)
 {
-    boundingBox->draw(painter, parsedTransform.scale.x, parsedTransform.scale.y, parsedTransform.translate.x, parsedTransform.translate.y);
+    boundingBox->draw(painter, parsedTransform);
 }
 
+// get the xml tag for the style attributes
 std::string GraphicsObject::getStyleXML()
 {
     std::ostringstream styleBuff;
@@ -135,6 +136,7 @@ std::string GraphicsObject::getStyleXML()
     return styleBuff.str();
 }
 
+// get the xml tag for the transform attributes
 std::string GraphicsObject::getTransformXML()
 {
     std::ostringstream transBuff;
@@ -143,6 +145,7 @@ std::string GraphicsObject::getTransformXML()
     return transBuff.str();
 }
 
+// get the complete xml tag for the object
 std::string GraphicsObject::getXML()
 {
     std::ostringstream xmlBuff;
@@ -155,17 +158,21 @@ std::string GraphicsObject::getXML()
     return xmlBuff.str();
 }
 
+// get the xml tag for the shape specific attributes -- override in each shape class
 std::string GraphicsObject::getPersonalXML() { return ""; }
 
+//set the bounding box  and shape rendering according to the shape -- override in each shape class
 void GraphicsObject::drawShape(QPainter &painter) {}
 void GraphicsObject::setBoundingBox() {}
 
+//creating object by dragging the mouse -- override in each shape class
 void GraphicsObject::creatingObject(int x, int y) {}
 
+//check if over bounding box
 bool GraphicsObject::boundingBoxUnderMouse(int x, int y)
 {
     getLocalMouse(x, y);
-    return boundingBox->underMouse(x, y, anchorX, anchorY, scaleAnchorX, scaleAnchorY);
+    return boundingBox->underMouse(x, y, anchorPoint);
 }
 
 void GraphicsObject::moveObject(int x, int y)
@@ -185,8 +192,8 @@ void GraphicsObject::scaleObject(int x, int y)
     startScaling(x, y);
     x = dx;
     y = dy;
-    x *= scaleAnchorX;
-    y *= scaleAnchorY;
+    x *= anchorPoint.scaleX;
+    y *= anchorPoint.scaleY;
     ld currW = parsedTransform.scale.x * (boundingBox->getX2() - boundingBox->getX1());
     ld currH = parsedTransform.scale.y * (boundingBox->getY2() - boundingBox->getY1());
     ld newWidth = currW + x;
@@ -196,8 +203,8 @@ void GraphicsObject::scaleObject(int x, int y)
     ld scaleX = newWidth / currW;
     ld scaleY = newHeight / currH;
 
-    parsedTransform.translate.x += anchorX * (1 - scaleX) * parsedTransform.scale.x;
-    parsedTransform.translate.y += anchorY * (1 - scaleY) * parsedTransform.scale.y;
+    parsedTransform.translate.x += anchorPoint.x * (1 - scaleX) * parsedTransform.scale.x;
+    parsedTransform.translate.y += anchorPoint.y * (1 - scaleY) * parsedTransform.scale.y;
 
     parsedTransform.moveScale(scaleX, scaleY);
 }

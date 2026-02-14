@@ -5,6 +5,8 @@
 #include <QPainter>
 
 typedef long double ld;
+class HeheTransform;
+struct AnchorPoint;
 
 class BoundingBox : QWidget
 {
@@ -17,8 +19,8 @@ private:
 
 public:
     BoundingBox(std::pair<ld, ld> c1, std::pair<ld, ld> c2);
-    bool underMouse(int x, int y, ld &anchorX, ld &anchorY, int &scaleAnchorX, int &scaleAnchorY);
-    void draw(QPainter &painter, ld scaleX, ld scaleY, ld translateX, ld translateY);
+    bool underMouse(int x, int y, AnchorPoint& anchorPoint);
+    void draw(QPainter &painter, HeheTransform transform);
     ld getX1();
     ld getY1();
     ld getX2();

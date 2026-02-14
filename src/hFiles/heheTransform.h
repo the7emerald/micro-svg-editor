@@ -19,6 +19,7 @@ struct HeheTransform
     translate translate;
     scale scale;
     HeheTransform();
+    void reset();
     void moveTranslate(ld x, ld y);
     void moveScale(ld x, ld y);
 };

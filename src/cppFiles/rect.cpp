@@ -1,6 +1,7 @@
 #include "rect.h"
 #include "parser.h"
 #include "boundingBox.h"
+#include "shapeEnums.h"
 
 #include <iostream>
 #include <sstream>
@@ -8,7 +9,7 @@
 
 Rect::Rect(std::string xml, int layer)
 {
-    init(xml, layer);
+    init(xml, layer,ShapeType::Rect);
 }
 
 Rect::Rect(ld x, ld y,int layer, ld w, ld h,ld rx, ld ry, std::string fill, std::string stroke, ld strokeWidth)

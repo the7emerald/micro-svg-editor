@@ -40,10 +40,10 @@ public:
     ~ToolBar() = default;
     void toggleCanvas(bool toggle);
     void toggleShapeEditTools(bool toggle);
-    ld openNumInputDialog(std::string title, std::string labelText, ld defaultValue, ld minVal, ld maxVal);
-    std::string openStrInputDialog(std::string title, std::string labelText, std::string defaultValue);
 
 private:
+    ld openNumInputDialog(std::string title, std::string labelText, ld defaultValue, ld minVal, ld maxVal);
+    std::string openStrInputDialog(std::string title, std::string labelText, std::string defaultValue);
     bool isValidCanvas();
     bool isValidSelection();
     void updateNumDialogProprty(std::function<ld()> getCurrValue, std::function<void(ld)> updateFunc, std::string title, std::string labelText);

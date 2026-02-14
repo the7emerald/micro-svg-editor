@@ -1,6 +1,7 @@
 #include "polygon.h"
 #include "boundingBox.h"
 #include "parser.h"
+#include "shapeEnums.h"
 
 #include <iostream>
 #include <cmath>
@@ -9,7 +10,7 @@
 
 Polygon::Polygon(std::string xml, int layer)
 {
-    init(xml, layer);
+    init(xml, layer,ShapeType::Polygon);
 }
 
 Polygon::Polygon(ld x, ld y, int layer, std::string fill, std::string stroke, ld strokeWidth)

@@ -1,6 +1,7 @@
 #include "circle.h"
 #include "parser.h"
 #include "boundingBox.h"
+#include "shapeEnums.h"
 
 #include <iostream>
 #include <sstream>
@@ -8,7 +9,7 @@
 
 Circle::Circle(std::string xml, int layer)
 {
-    init(xml, layer);
+    init(xml, layer,ShapeType::Circle);
 }
 
 Circle::Circle(ld x, ld y, int layer, ld r, std::string fill, std::string stroke, ld strokeWidth)
@@ -35,21 +36,21 @@ void Circle::startScaling(int x, int y)
 
 void Circle::scaleObject(int x, int y)
 {
-    if(scaleAnchorY == 0)scaleAnchorY = scaleAnchorX;
-    if(scaleAnchorX == 0)scaleAnchorX = scaleAnchorY;
+    if(anchorPoint.scaleY == 0)anchorPoint.scaleY = anchorPoint.scaleX;
+    if(anchorPoint.scaleX == 0)anchorPoint.scaleX = anchorPoint.scaleY;
     x = x - scalingMouseCoord.first;
     y = y - scalingMouseCoord.second;
     ld maxDist = std::max(abs(x), abs(y));
     if (abs(x) == maxDist)
     {
-        y = x * scaleAnchorX * scaleAnchorY;
+        y = x * anchorPoint.scaleX * anchorPoint.scaleY;
     }
     else
-        x = y * scaleAnchorX * scaleAnchorY;
+        x = y * anchorPoint.scaleX * anchorPoint.scaleY;
     this->x = initalCoords.first + maxDist / 2 * abs(x) / x;
     this->y = initalCoords.second + maxDist / 2 * abs(y) / y;
-    x *= scaleAnchorX;
-    y *= scaleAnchorY;
+    x *= anchorPoint.scaleX;
+    y *= anchorPoint.scaleY;
     this->r = scalingRadius + maxDist / 2 * abs(x) / x;
     setBoundingBox();
 }

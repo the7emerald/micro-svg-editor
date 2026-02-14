@@ -1,6 +1,7 @@
 #include "path.h"
 #include "parser.h"
 #include "boundingBox.h"
+#include "shapeEnums.h"
 
 #include <iostream>
 #include <sstream>
@@ -20,7 +21,7 @@ void PathMove::print()
 
 Path::Path(std::string xml, int layer)
 {
-    init(xml, layer);
+    init(xml, layer, ShapeType::Path);
 }
 
 bool Path::setPropValuePair(std::string propName, std::string propValue)

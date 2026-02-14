@@ -11,3 +11,10 @@ void HeheTransform::moveScale(ld x, ld y)
     scale.y *= y;
 }
 HeheTransform::HeheTransform(){}
+
+void HeheTransform::reset(){
+    translate.x = 0;
+    translate.y = 0;
+    scale.x = 1;
+    scale.y = 1;
+}

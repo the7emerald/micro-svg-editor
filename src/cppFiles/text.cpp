@@ -1,6 +1,7 @@
 #include "text.h"
 #include "parser.h"
 #include "boundingBox.h"
+#include "shapeEnums.h"
 
 #include <iostream>
 #include <sstream>
@@ -9,7 +10,7 @@
 Text::Text(std::string xml, std::string textData, int layer)
 {
     setText(textData);
-    init(xml, layer);
+    init(xml, layer,ShapeType::Text);
 }
 
 Text::Text(ld x, ld y, int layer, std::string textData, ld fontSize, std::string fill, std::string stroke, ld strokeWidth)
@@ -34,7 +35,7 @@ void Text::undoRedo(std::string xml)
     std::getline(buff, tag, '>');
     std::getline(buff, textData, '<');
     setText(textData);
-    init(xml, layer);
+    init(xml, layer,ShapeType::Text);
 }
 
 bool Text::setPropValuePair(std::string propName, std::string propValue)

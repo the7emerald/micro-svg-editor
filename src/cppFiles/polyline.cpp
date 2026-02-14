@@ -1,6 +1,7 @@
 #include "polyline.h"
 #include "boundingBox.h"
 #include "parser.h"
+#include "shapeEnums.h"
 
 #include <iostream>
 #include <sstream>
@@ -8,7 +9,7 @@
 
 Polyline::Polyline(std::string xml, int layer)
 {
-    init(xml, layer);
+    init(xml, layer,ShapeType::Polyline);
 }
 
 Polyline::Polyline(ld x, ld y, int layer, std::string fill, std::string stroke, ld strokeWidth)

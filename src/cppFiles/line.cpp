@@ -1,6 +1,7 @@
 #include "line.h"
 #include "parser.h"
 #include "boundingBox.h"
+#include "shapeEnums.h"
 
 #include <iostream>
 #include <sstream>
@@ -10,7 +11,7 @@
 
 Line::Line(std::string xml, int layer)
 {
-    init(xml, layer);
+    init(xml, layer, ShapeType::Line);
 }
 
 Line::Line(ld x, ld y,int layer, std::string fill, std::string stroke, ld strokeWidth)

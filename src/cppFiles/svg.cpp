@@ -1,10 +1,11 @@
 #include "svg.h"
+#include "shapeEnums.h"
 
 #include <iostream>
 
 SVG::SVG(std::string xml, int layer)
 {
-    init(xml, layer);
+    init(xml, layer,ShapeType::SVG);
 }
 
 bool SVG::setPropValuePair(std::string propName, std::string propValue)

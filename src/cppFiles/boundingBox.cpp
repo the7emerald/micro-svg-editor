@@ -3,6 +3,7 @@
 #include "rect.h"
 #include "parser.h"
 #include <iostream>
+#include "heheTransform.h"
 
 ld getGlobalPntX(ld x, ld scaleX, ld translateX)
 {
@@ -22,76 +23,76 @@ BoundingBox::BoundingBox(std::pair<ld, ld> c1, std::pair<ld, ld> c2)
     y2 = c2.second;
 }
 
-bool BoundingBox::underMouse(int x, int y, ld &anchorX, ld &anchorY, int &scaleAnchorX, int &scaleAnchorY)
+bool BoundingBox::underMouse(int x, int y, AnchorPoint& anchorPoint)
 {
     if (checkCircle(x, y, x1, y1))
     {
-        anchorX = x2;
-        anchorY = y2;
-        scaleAnchorX = -1;
-        scaleAnchorY = -1;
+        anchorPoint.x = x2;
+        anchorPoint.y = y2;
+        anchorPoint.scaleX = -1;
+        anchorPoint.scaleY = -1;
         return true;
     }
     if (checkCircle(x, y, x2, y1))
     {
-        anchorX = x1;
-        anchorY = y2;
-        scaleAnchorX = 1;
-        scaleAnchorY = -1;
+        anchorPoint.x = x1;
+        anchorPoint.y = y2;
+        anchorPoint.scaleX = 1;
+        anchorPoint.scaleY = -1;
         return true;
     }
     if (checkCircle(x, y, x1, y2))
     {
-        anchorX = x2;
-        anchorY = y1;
-        scaleAnchorX = -1;
-        scaleAnchorY = 1;
+        anchorPoint.x = x2;
+        anchorPoint.y = y1;
+        anchorPoint.scaleX = -1;
+        anchorPoint.scaleY = 1;
         return true;
     }
     if (checkCircle(x, y, x2, y2))
     {
-        anchorX = x1;
-        anchorY = y1;
-        scaleAnchorX = 1;
-        scaleAnchorY = 1;
+        anchorPoint.x = x1;
+        anchorPoint.y = y1;
+        anchorPoint.scaleX = 1;
+        anchorPoint.scaleY = 1;
         return true;
     }
     if (checkCircle(x, y, (x1 + x2) / 2, y2))
     {
-        anchorX = x1;
-        anchorY = y1;
-        scaleAnchorX = 0;
-        scaleAnchorY = 1;
+        anchorPoint.x = (x1 + x2) / 2;
+        anchorPoint.y = y1;
+        anchorPoint.scaleX = 0;
+        anchorPoint.scaleY = 1;
         return true;
     }
     if (checkCircle(x, y, (x1 + x2) / 2, y1))
     {
-        anchorX = x2;
-        anchorY = y2;
-        scaleAnchorX = 0;
-        scaleAnchorY = -1;
+        anchorPoint.x = (x1 + x2) / 2;
+        anchorPoint.y = y2;
+        anchorPoint.scaleX = 0;
+        anchorPoint.scaleY = -1;
         return true;
     }
     if (checkCircle(x, y, x1, (y1 + y2) / 2))
     {
-        anchorX = x2;
-        anchorY = y2;
-        scaleAnchorX = -1;
-        scaleAnchorY = 0;
+        anchorPoint.x = x2;
+        anchorPoint.y = (y1 + y2) / 2;
+        anchorPoint.scaleX = -1;
+        anchorPoint.scaleY = 0;
         return true;
     }
     if (checkCircle(x, y, x2, (y1 + y2) / 2))
     {
-        anchorX = x1;
-        anchorY = y1;
-        scaleAnchorX = 1;
-        scaleAnchorY = 0;
+        anchorPoint.x = x1;
+        anchorPoint.y = (y1 + y2) / 2;
+        anchorPoint.scaleX = 1;
+        anchorPoint.scaleY = 0;
         return true;
     }
     return false;
 }
 
-void BoundingBox::draw(QPainter &painter, ld scaleX, ld scaleY, ld translateX, ld translateY)
+void BoundingBox::draw(QPainter &painter, HeheTransform transform)
 {
     std::cout << "Drawing bounding box with corners (" << (double)x1 << ", " << (double)y1 << ") and (" << (double)x2 << ", " << (double)y2 << ")" << std::endl;
     painter.setBrush(Qt::NoBrush);
@@ -101,10 +102,10 @@ void BoundingBox::draw(QPainter &painter, ld scaleX, ld scaleY, ld translateX, l
     pen.setWidthF(strokeWidth);
     pen.setCosmetic(true);
     painter.setPen(pen);
-    ld _x1 = getGlobalPntX(x1, scaleX, translateX);
-    ld _y1 = getGlobalPntY(y1, scaleY, translateY);
-    ld _x2 = getGlobalPntX(x2, scaleX, translateX);
-    ld _y2 = getGlobalPntY(y2, scaleY, translateY);
+    ld _x1 = getGlobalPntX(x1, transform.scale.x, transform.translate.x);
+    ld _y1 = getGlobalPntY(y1, transform.scale.y, transform.translate.y);
+    ld _x2 = getGlobalPntX(x2, transform.scale.x, transform.translate.x);
+    ld _y2 = getGlobalPntY(y2, transform.scale.y, transform.translate.y);
     painter.drawRect(_x1, _y1, _x2 - _x1, _y2 - _y1);
     painter.setBrush(toQColor("#d8d8d8"));
     painter.drawEllipse(_x1 - cornerRadius, _y1 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);

@@ -26,8 +26,17 @@
 - All the file handling like open,save are done by mainWindow as its the main central class and shd handle the file and maintain the file path for the current drawing
 - ToolBar however directly calls functions on the drawing area for shape editing as those are more direct interactions and dont need to be routed through the main window
 - the drawing area emits signals when shapes are selected or deselected, and the main window can use these signals to update the state of the menu bar and tool bar accordingly (e.g., enabling or disabling certain buttons based on whether a shape is selected)
-- the drawingArea doesnt directly call functions on menu and tool bar -- all are routed via the mainWindow
+- the drawingArea doesnt directly call functions on menu and tool bar -- all are routed using signals via the mainWindow
 - thus mainWindow acts as the main router for signals from menuBar and drawingArea but toolBar directly calls functions on drawingArea for shape editing
+- thus the dependencies are as follows:
+   - MainWindow -> ToolBar (mainWindow can call functions on toolBar to update its state based on signals from drawingArea)
+   - MainWindow -> MenuBar (mainwindow refers to menubar for signals )
+   - ToolBar -> DrawingArea (toolBar directly calls functions on drawingArea for shape editing)
+
+- thus, this architecutre makes the mainWindow play the role of orchestrator and avoids circular dependecies
+- the back communication from compoenents to mainWindow is done using Qt signals
+   - DrawingArea -> MainWindow (signals emitted by drawingArea are handled by mainWindow to update menu and tool bar state)
+   - MenuBar -> MainWindow (signals emitted by menuBar are handled by mainWindow)
 
 
 ## HelperFunctions
@@ -45,9 +54,14 @@
 - parseSVG: takes an SVG file path as input, reads the XML content, and creates objects of the supported shape types based on the tags and attributes in the SVG file.
 
 ## MainWindow
-- Handles the main application window, including setting up the menu bar, tool bar, and drawing area. It also manages the routing of signals between these components and **handles file operations** like opening and saving SVG files.
-- It maintains the current file path and updates the state of the menu and tool bar based on the selection of shapes in the drawing area.
-- contains a enum for denoting the current file state i.e. whether a new file is open, no file is open or a file with path is open
+### MainWindow file
+- Handles the main application window, including setting up the menu bar, tool bar, and drawing area. It also manages the routing of signals between these components
+- updates the state of the menu and tool bar based on the selection of shapes in the drawing area.
+
+### File Interactions
+- **handles file operations** like opening and saving SVG files.
+- uses a enum for denoting the current file state i.e. whether a new file is open, no file is open or a file with path is open
+- maintains the current file path for the drawing and updates it when a new file is opened or saved
 
 ## MenuBar
 - Creates the menu bar with buttons for file operations (e.g., New, Open, Save, Save As) and emits signals when these buttons are pressed. The MainWindow connects to these signals to perform the corresponding operations.
@@ -57,6 +71,12 @@
 - opens color and number input dialogs for editing shape properties when the corresponding buttons are pressed
 - directly calls functions on the drawing area to apply the changes to the selected shapes when the buttons are pressed
 - no routing through the main window
+### ToolBar File
+- defines the UI layout and maps buttons to their corresponding functions for shape editing and creation
+- provides functions to toggle the toolBar buttons based on the selection of shapes in the drawing area (e.g., enabling fill and stroke buttons when a shape is selected)
+### toolbar button actions
+- provides functions to open a number or string or color dialog box to take input
+- defines the methods that are called when the toolbar buttons are pressed, which in turn call the corresponding functions on the drawing area to apply the changes to the selected shapes
 
 
 
