@@ -6,7 +6,7 @@
 void GraphicsObject::init(std::string xml, int layer, ShapeType shapeType)
 {   
     //initialize the variables
-    parsedTransform.reset();
+    parsedTransform->reset();
     this->shapeType = shapeType;
     this->layer = layer;
 

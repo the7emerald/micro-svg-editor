@@ -19,8 +19,9 @@ private:
 
 public:
     BoundingBox(std::pair<ld, ld> c1, std::pair<ld, ld> c2);
+    void update(std::pair<ld, ld> c1, std::pair<ld, ld> c2);
     bool underMouse(int x, int y, AnchorPoint& anchorPoint);
-    void draw(QPainter &painter, HeheTransform transform);
+    void draw(QPainter &painter, const HeheTransform& transform);
     ld getX1();
     ld getY1();
     ld getX2();

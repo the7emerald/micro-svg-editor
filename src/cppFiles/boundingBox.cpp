@@ -23,7 +23,15 @@ BoundingBox::BoundingBox(std::pair<ld, ld> c1, std::pair<ld, ld> c2)
     y2 = c2.second;
 }
 
-bool BoundingBox::underMouse(int x, int y, AnchorPoint& anchorPoint)
+void BoundingBox::update(std::pair<ld, ld> c1, std::pair<ld, ld> c2)
+{
+    x1 = c1.first;
+    y1 = c1.second;
+    x2 = c2.first;
+    y2 = c2.second;
+}
+
+bool BoundingBox::underMouse(int x, int y, AnchorPoint &anchorPoint)
 {
     if (checkCircle(x, y, x1, y1))
     {
@@ -92,7 +100,7 @@ bool BoundingBox::underMouse(int x, int y, AnchorPoint& anchorPoint)
     return false;
 }
 
-void BoundingBox::draw(QPainter &painter, HeheTransform transform)
+void BoundingBox::draw(QPainter &painter, const HeheTransform &transform)
 {
     std::cout << "Drawing bounding box with corners (" << (double)x1 << ", " << (double)y1 << ") and (" << (double)x2 << ", " << (double)y2 << ")" << std::endl;
     painter.setBrush(Qt::NoBrush);

@@ -37,10 +37,7 @@ void Line::setShapeTransform()
     setX2(getGlobalX(x2));
     setY2(getGlobalY(y2));
 
-    parsedTransform.translate.x = 0;
-    parsedTransform.translate.y = 0;
-    parsedTransform.scale.x = 1;
-    parsedTransform.scale.y = 1;
+    parsedTransform->reset();
 }
 
 bool Line::setPropValuePair(std::string propName, std::string propValue)
@@ -79,7 +76,7 @@ void Line::drawShape(QPainter &painter)
 
 void Line::setBoundingBox()
 {
-    boundingBox = new BoundingBox(std::pair<ld, ld>(std::min(x1, x2) - 0.5 * strokeWidth, std::min(y1, y2) - 0.5 * strokeWidth), std::pair<ld, ld>(std::max(x1, x2) + 0.5 * strokeWidth, std::max(y1, y2) + 0.5 * strokeWidth));
+    boundingBox->update(std::pair<ld, ld>(std::min(x1, x2) - 0.5 * strokeWidth, std::min(y1, y2) - 0.5 * strokeWidth), std::pair<ld, ld>(std::max(x1, x2) + 0.5 * strokeWidth, std::max(y1, y2) + 0.5 * strokeWidth));
 }
 
 bool Line::underMouse(int x, int y)

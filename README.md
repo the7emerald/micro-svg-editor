@@ -78,6 +78,11 @@
 - provides functions to open a number or string or color dialog box to take input
 - defines the methods that are called when the toolbar buttons are pressed, which in turn call the corresponding functions on the drawing area to apply the changes to the selected shapes
 
+## GraphicsObject
+### owenerhsip of pointers
+- GraphicsObject → owns Transform
+- GraphicsObject → owns BoundingBox
+- BoundingBox → references Transform (non-owning)
 
 
 

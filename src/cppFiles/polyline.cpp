@@ -35,10 +35,7 @@ void Polyline::setShapeTransform()
         i.second = getGlobalY(i.second);
     }
 
-    parsedTransform.translate.x = 0;
-    parsedTransform.translate.y = 0;
-    parsedTransform.scale.x = 1;
-    parsedTransform.scale.y = 1;
+   parsedTransform->reset();
 }
 
 void Polyline::creatingObject(int x, int y)
@@ -134,7 +131,7 @@ void Polyline::setBoundingBox()
     pathBoundingBox = path.boundingRect();
     double pad = strokeWidth / 2.0;
     pathBoundingBox.adjust(-pad, -pad, pad, pad);
-    boundingBox = new BoundingBox(std::pair<ld, ld>(pathBoundingBox.x(), pathBoundingBox.y()), std::pair<ld, ld>(pathBoundingBox.x() + pathBoundingBox.width(), pathBoundingBox.y() + pathBoundingBox.height()));
+    boundingBox->update(std::pair<ld, ld>(pathBoundingBox.x(), pathBoundingBox.y()), std::pair<ld, ld>(pathBoundingBox.x() + pathBoundingBox.width(), pathBoundingBox.y() + pathBoundingBox.height()));
 }
 
 bool Polyline::underMouse(int x, int y)

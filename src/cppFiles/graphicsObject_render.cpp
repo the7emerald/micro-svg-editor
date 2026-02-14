@@ -37,6 +37,6 @@ void GraphicsObject::draw(QPainter &painter)
 //render the corresponding bounding box
 void GraphicsObject::paintBoundingBox(QPainter &painter)
 {
-    boundingBox->draw(painter, parsedTransform);
+    boundingBox->draw(painter, *parsedTransform);
 }
 void GraphicsObject::drawShape(QPainter &painter) {}

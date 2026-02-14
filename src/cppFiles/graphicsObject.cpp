@@ -12,14 +12,13 @@
 #include "helperFunctions.h"
 #include "shapeEnums.h"
 
-GraphicsObject::GraphicsObject() {}
-GraphicsObject::~GraphicsObject()
+GraphicsObject::GraphicsObject()
 {
-    if (boundingBox != nullptr)
-        delete boundingBox;
+    parsedTransform = std::make_unique<HeheTransform>();
+    boundingBox = std::make_unique<BoundingBox>(std::make_pair(0, 0), std::make_pair(0, 0));
 }
 
-void GraphicsObject::print() const{}
+void GraphicsObject::print() const {}
 
 void GraphicsObject::undoRedo(std::string xml)
 {

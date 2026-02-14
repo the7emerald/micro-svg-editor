@@ -9,7 +9,7 @@
 
 Circle::Circle(std::string xml, int layer)
 {
-    init(xml, layer,ShapeType::Circle);
+    init(xml, layer, ShapeType::Circle);
 }
 
 Circle::Circle(ld x, ld y, int layer, ld r, std::string fill, std::string stroke, ld strokeWidth)
@@ -36,8 +36,10 @@ void Circle::startScaling(int x, int y)
 
 void Circle::scaleObject(int x, int y)
 {
-    if(anchorPoint.scaleY == 0)anchorPoint.scaleY = anchorPoint.scaleX;
-    if(anchorPoint.scaleX == 0)anchorPoint.scaleX = anchorPoint.scaleY;
+    if (anchorPoint.scaleY == 0)
+        anchorPoint.scaleY = anchorPoint.scaleX;
+    if (anchorPoint.scaleX == 0)
+        anchorPoint.scaleX = anchorPoint.scaleY;
     x = x - scalingMouseCoord.first;
     y = y - scalingMouseCoord.second;
     ld maxDist = std::max(abs(x), abs(y));
@@ -89,7 +91,7 @@ void Circle::drawShape(QPainter &painter)
 
 void Circle::setBoundingBox()
 {
-    boundingBox = new BoundingBox(std::pair<ld, ld>(x - r - 0.5 * strokeWidth, y - r - 0.5 * strokeWidth), std::pair<ld, ld>(x + r + 0.5 * strokeWidth, y + r + 0.5 * strokeWidth));
+    boundingBox->update(std::pair<ld, ld>(x - r - 0.5 * strokeWidth, y - r - 0.5 * strokeWidth), std::pair<ld, ld>(x + r + 0.5 * strokeWidth, y + r + 0.5 * strokeWidth));
 }
 
 bool Circle::underMouse(int x, int y)

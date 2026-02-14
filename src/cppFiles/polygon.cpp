@@ -39,10 +39,7 @@ void Polygon::setShapeTransform()
     minY = getGlobalY(minY);
     maxY = getGlobalY(maxY);
 
-    parsedTransform.translate.x = 0;
-    parsedTransform.translate.y = 0;
-    parsedTransform.scale.x = 1;
-    parsedTransform.scale.y = 1;
+    parsedTransform->reset();
 }
 
 void Polygon::creatingObject(int x, int y)
@@ -137,7 +134,7 @@ void Polygon::drawShape(QPainter &painter)
 
 void Polygon::setBoundingBox()
 {
-    boundingBox = new BoundingBox(std::pair<ld, ld>(minX, minY), std::pair<ld, ld>(maxX, maxY));
+    boundingBox->update(std::pair<ld, ld>(minX, minY), std::pair<ld, ld>(maxX, maxY));
 }
 
 bool Polygon::underMouse(int x, int y)

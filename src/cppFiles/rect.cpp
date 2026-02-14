@@ -39,10 +39,7 @@ void Rect::setShapeTransform()
     setRx(getGlobalLenX(rx));
     setRy(getGlobalLenY(ry));
 
-    parsedTransform.translate.x = 0;
-    parsedTransform.translate.y = 0;
-    parsedTransform.scale.x = 1;
-    parsedTransform.scale.y = 1;
+    parsedTransform->reset();
 }
 
 bool Rect::setPropValuePair(std::string propName, std::string propValue)
@@ -85,7 +82,7 @@ void Rect::drawShape(QPainter &painter)
 
 void Rect::setBoundingBox()
 {
-    boundingBox = new BoundingBox(std::pair<ld, ld>(x - 0.5 * strokeWidth, y - 0.5 * strokeWidth), std::pair<ld, ld>(x + w + 0.5 * strokeWidth, y + h + 0.5 * strokeWidth));
+    boundingBox->update(std::pair<ld, ld>(x - 0.5 * strokeWidth, y - 0.5 * strokeWidth), std::pair<ld, ld>(x + w + 0.5 * strokeWidth, y + h + 0.5 * strokeWidth));
 }
 
 bool Rect::underMouse(int x, int y)

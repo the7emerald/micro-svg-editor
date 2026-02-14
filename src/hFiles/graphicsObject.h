@@ -9,6 +9,7 @@
 #include <QPainterPath>
 #include <QTransform>
 #include "heheTransform.h"
+#include "boundingBox.h"
 
 typedef long double ld;
 
@@ -19,7 +20,6 @@ struct AnchorPoint
     int scaleX;
     int scaleY;
 };
-class BoundingBox;
 enum class ShapeType;
 
 class GraphicsObject
@@ -33,8 +33,8 @@ protected:
     int layer = -1;
     const ld selectTolerance = 10;
     QTransform transform = QTransform();
-    HeheTransform parsedTransform;
-    BoundingBox *boundingBox = nullptr;
+    std::unique_ptr<HeheTransform> parsedTransform;
+    std::unique_ptr<BoundingBox> boundingBox;
     AnchorPoint anchorPoint;
     std::pair<int, int> scalingMouseCoord;
     ShapeType shapeType;
@@ -48,7 +48,7 @@ protected:
 
 public:
     GraphicsObject();
-    ~GraphicsObject();
+    ~GraphicsObject()=default;
     // parser
     void init(std::string xml, int layer, ShapeType shapeType);
     virtual bool setPropValuePair(std::string propName, std::string propValue);

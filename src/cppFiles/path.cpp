@@ -149,7 +149,7 @@ void Path::setBoundingBox()
     pathBoundingBox = path.boundingRect();
     double pad = strokeWidth / 2.0;
     pathBoundingBox.adjust(-pad, -pad, pad, pad);
-    boundingBox = new BoundingBox(std::pair<ld, ld>(pathBoundingBox.x(), pathBoundingBox.y()), std::pair<ld, ld>(pathBoundingBox.x() + pathBoundingBox.width(), pathBoundingBox.y() + pathBoundingBox.height()));
+    boundingBox->update(std::pair<ld, ld>(pathBoundingBox.x(), pathBoundingBox.y()), std::pair<ld, ld>(pathBoundingBox.x() + pathBoundingBox.width(), pathBoundingBox.y() + pathBoundingBox.height()));
 }
 
 bool Path::underMouse(int x, int y)

@@ -19,8 +19,8 @@ std::string GraphicsObject::getStyleXML() const
 std::string GraphicsObject::getTransformXML() const
 {
     std::ostringstream transBuff;
-    transBuff << "transform=\"translate(" << parsedTransform.translate.x << "," << parsedTransform.translate.y << ")";
-    transBuff << " scale(" << parsedTransform.scale.x << "," << parsedTransform.scale.y << ")\" ";
+    transBuff << "transform=\"translate(" << parsedTransform->translate.x << "," << parsedTransform->translate.y << ")";
+    transBuff << " scale(" << parsedTransform->scale.x << "," << parsedTransform->scale.y << ")\" ";
     return transBuff.str();
 }
 

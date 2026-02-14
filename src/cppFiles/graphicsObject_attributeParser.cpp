@@ -27,9 +27,9 @@ void GraphicsObject::setHeheTransform(std::string propValue)
             if (prop == "translate")
             {
                 if (cnt == 0)
-                    parsedTransform.moveTranslate(std::stold(attribute), 0);
+                    parsedTransform->moveTranslate(std::stold(attribute), 0);
                 if (cnt == 1)
-                    parsedTransform.moveTranslate(0, std::stold(attribute));
+                    parsedTransform->moveTranslate(0, std::stold(attribute));
                 cnt++;
                 if (cnt == 2)
                     cnt = 0;
@@ -37,9 +37,9 @@ void GraphicsObject::setHeheTransform(std::string propValue)
             else if (prop == "scale")
             {
                 if (cnt == 0)
-                    parsedTransform.moveScale(std::stold(attribute), 1);
+                    parsedTransform->moveScale(std::stold(attribute), 1);
                 if (cnt == 1)
-                    parsedTransform.moveScale(1, std::stold(attribute));
+                    parsedTransform->moveScale(1, std::stold(attribute));
                 cnt++;
                 if (cnt == 2)
                     cnt = 0;

@@ -80,7 +80,7 @@ void Text::setBoundingBox()
     textBoundingBox = path.boundingRect();
     double pad = strokeWidth / 2.0;
     textBoundingBox.adjust(-pad, -pad, pad, pad);
-    boundingBox = new BoundingBox(std::pair<ld, ld>(textBoundingBox.x(), textBoundingBox.y()), std::pair<ld, ld>(textBoundingBox.x() + textBoundingBox.width(), textBoundingBox.y() + textBoundingBox.height()));
+    boundingBox->update(std::pair<ld, ld>(textBoundingBox.x(), textBoundingBox.y()), std::pair<ld, ld>(textBoundingBox.x() + textBoundingBox.width(), textBoundingBox.y() + textBoundingBox.height()));
 }
 
 bool Text::underMouse(int x, int y)
