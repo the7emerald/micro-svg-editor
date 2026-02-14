@@ -14,6 +14,35 @@
    ```
 
 
+## HelperFunctions
+- toQColor: converts a string in the format of "black" or "#fffff" to a QColor object
+- isNumber: checks if a string is a number
+- generateRandomId: generates a unique hash code for an object
+- removeEndline: removes endline characters from a string
+- removeSpaces: removes spaces from a string
+
+## ShapeEnums
+- ShapeType: an enum class that defines the types of shapes supported (e.g., Circle, Rectangle, Path, etc.)
+- Functions to map between string representations of shape types and the enum values, such as `stringToShapeType` and `shapeTypeToString`.
+
+## Parser
+- parseSVG: takes an SVG file path as input, reads the XML content, and creates objects of the supported shape types based on the tags and attributes in the SVG file.
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Google style guide
+- Include headers in the following order: Related header, C system headers, C++ standard library headers, other libraries' headers, your project's headers. Separate each non-empty group with one blank line.
+
 
 ## What all done
 ### SUpported tags

@@ -67,7 +67,7 @@ void DrawingArea::updateFilePath(std::string file)
         this->hide();
         return;
     }
-    objects = readSvgXml(file, size);            // get the circle objects
+    objects = parseSVG(file, size);            // get the circle objects
     this->setFixedSize(size.first, size.second); // give the drawing area some size
     this->show();
     changesStack.clearStacks();
