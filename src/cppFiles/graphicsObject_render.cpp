@@ -1,0 +1,42 @@
+#include "graphicsObject.h"
+
+#include <QPainter>
+#include <QPen>
+#include <QColor>
+
+#include "helperFunctions.h"
+#include "boundingBox.h"
+
+//set styling and render the object on Qt
+void GraphicsObject::draw(QPainter &painter)
+{
+    if (fill != "none")
+        painter.setBrush(toQColor(fill));
+    else
+        painter.setBrush(Qt::NoBrush);
+
+    QPen pen;
+    pen.setJoinStyle(Qt::MiterJoin);
+    if (stroke != "none")
+    {
+        pen.setColor(toQColor(stroke));
+        pen.setWidthF(strokeWidth);
+        pen.setCosmetic(true); //dont scale the pen size with transform scale
+    }
+    else
+        pen = Qt::NoPen;
+    painter.setPen(pen);
+    //apply QTransform TODO: remoe this from here -- ovveride into drawShape
+    painter.save();
+    setTransform();
+    painter.setTransform(transform);
+    drawShape(painter);
+    painter.restore();
+}
+
+//render the corresponding bounding box
+void GraphicsObject::paintBoundingBox(QPainter &painter)
+{
+    boundingBox->draw(painter, parsedTransform);
+}
+void GraphicsObject::drawShape(QPainter &painter) {}

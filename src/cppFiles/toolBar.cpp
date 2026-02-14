@@ -60,7 +60,7 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
     connect(polygonButton, &QPushButton::clicked, this, [this]
             {if (isValidCanvas()) this->drawingArea->createPolygon(); });
 }
-
+//TODO: deselect the shape when a shape edit is clicked
 // toggle the enabled state of shape creation buttons based on whether a canvas is open or not
 void ToolBar::toggleCanvas(bool toggle)
 {
