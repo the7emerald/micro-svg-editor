@@ -3,11 +3,10 @@
 
 #include <string>
 #include <vector>
-#include <unordered_map>
-#include <QColor>
+
 #include <QPainter>
-#include <QPainterPath>
 #include <QTransform>
+
 #include "heheTransform.h"
 #include "boundingBox.h"
 
@@ -55,6 +54,9 @@ public:
     // renderer
     void draw(QPainter &painter);
     void paintBoundingBox(QPainter &painter);
+    void setTransform();
+    virtual void setShapeTransform();
+    virtual void setBoundingBox();
     // serializers
     virtual std::string getXML() const;
     virtual std::string getPersonalXML() const;
@@ -66,10 +68,7 @@ public:
     // transformations
     void getLocalMouse(int &x, int &y);
     void moveObject(int x, int y);
-    void setTransform();
-    virtual void setShapeTransform();
     virtual void startScaling(int x, int y);
-    virtual void setBoundingBox();
     virtual void scaleObject(int x, int y);
     virtual void creatingObject(int x, int y);
     virtual bool underMouse(int x, int y);

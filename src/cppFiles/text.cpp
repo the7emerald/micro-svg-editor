@@ -6,6 +6,7 @@
 #include <iostream>
 #include <sstream>
 #include <QDebug>
+#include <QPainterPath>
 
 Text::Text(std::string xml, std::string textData, int layer)
 {

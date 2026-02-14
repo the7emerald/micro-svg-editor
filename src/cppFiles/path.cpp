@@ -6,6 +6,7 @@
 #include <iostream>
 #include <sstream>
 #include <QDebug>
+#include <QPainterPath>
 
 PathMove::PathMove(char type)
 {

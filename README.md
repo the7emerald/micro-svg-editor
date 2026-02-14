@@ -83,6 +83,16 @@
 - GraphicsObject → owns Transform
 - GraphicsObject → owns BoundingBox
 - BoundingBox → references Transform (non-owning)
+### Structure
+- The base file intializes the uniqeu poitners and porvides general setters and getter functions
+- the transform file provides functions related to transformations like move, scale, get global coordinates etc.
+- the render file provides functions related to rendering the shape and its bounding box
+- the serialization file provides functions to serialize the shape back to svg format for saving
+- the parser file provides functions to parse the shape from svg format and initialize the shape objects accordingly
+- the attribute parser file provides functions to parse the common attributes like fill, stroke, stroke-width etc. for all shapes and set them in the shape objects
+- The transform file deals only with the custom Transform Struct i.e. all the functions in that file edit only the transfomr struct of the object
+- the renderer functions are responsible for parsing that transform and applying them to the corresponiding coordinates of the shape for rendering and also update the bounding box and render it
+- Thus, the Transform struct acts as a mode of communication between the transform and the renderer functions
 
 
 

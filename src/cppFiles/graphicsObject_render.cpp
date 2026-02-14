@@ -40,3 +40,19 @@ void GraphicsObject::paintBoundingBox(QPainter &painter)
     boundingBox->draw(painter, *parsedTransform);
 }
 void GraphicsObject::drawShape(QPainter &painter) {}
+
+void GraphicsObject::setTransform()
+{
+    transform = QTransform();
+    setShapeTransform();
+    setBoundingBox();
+}
+
+void GraphicsObject::setShapeTransform()
+{
+    transform.translate(parsedTransform->translate.x, parsedTransform->translate.y);
+    transform.scale(parsedTransform->scale.x, parsedTransform->scale.y);
+}
+
+//set the bounding box  and shape rendering according to the shape -- override in each shape class
+void GraphicsObject::setBoundingBox() {}

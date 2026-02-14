@@ -6,6 +6,7 @@
 #include <iostream>
 #include <sstream>
 #include <QDebug>
+#include <QPainterPath>
 
 Polyline::Polyline(std::string xml, int layer)
 {

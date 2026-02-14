@@ -14,6 +14,7 @@
 
 GraphicsObject::GraphicsObject()
 {
+    //intialize the unique pointers
     parsedTransform = std::make_unique<HeheTransform>();
     boundingBox = std::make_unique<BoundingBox>(std::make_pair(0, 0), std::make_pair(0, 0));
 }
@@ -22,9 +23,11 @@ void GraphicsObject::print() const {}
 
 void GraphicsObject::undoRedo(std::string xml)
 {
+    // for undo and redo, we will just reparse the object with the new xml
     init(xml, layer, shapeType);
 }
 
+//setters
 void GraphicsObject::setId(std::string id) { this->id = id; }
 void GraphicsObject::setX(ld x) { this->x = x; }
 void GraphicsObject::setY(ld y) { this->y = y; }
@@ -37,6 +40,7 @@ void GraphicsObject::setStrokeWidth(ld strokeWidth)
 }
 void GraphicsObject::setLayer(int layer) { this->layer = layer; }
 
+//getters - dont modify the object and hecnce const type
 std::string GraphicsObject::getId() const { return id; }
 ld GraphicsObject::getX() const { return x; }
 ld GraphicsObject::getY() const { return y; }
