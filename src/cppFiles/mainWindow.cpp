@@ -1,48 +1,43 @@
+#include "mainWindow.h"
+
 #include <iostream>
 #include <fstream>
-#include <QColor>
-#include <QPainter>
+
 #include <QWidget>
-#include <QApplication>
-#include <QDebug>
-#include <QVBoxLayout>
-#include <QHBoxLayout>
 #include <QPushButton>
 #include <QMainWindow>
 #include <QGridLayout>
 #include <QFileDialog>
 
-#include "mainWindow.h"
 #include "drawingArea.h"
 #include "toolBar.h"
 #include "menuBar.h"
 
+// construct the whole window that the user sees
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
 {
-    QWidget *central = new QWidget(this);
+    QWidget *central = new QWidget(this); // declare a central widget to hold the menu, toolbar and drawing area
     setCentralWidget(central);
     central->setStyleSheet("background-color: #2d2d2d;"); // bg color
-
-    auto *mainLayout = new QGridLayout(central);
-    drawingArea = new DrawingArea(this);
-    toolBar = new ToolBar(nullptr, drawingArea);
-    menuBar = new MenuBar(nullptr);
-
+    auto *mainLayout = new QGridLayout(central);          // use grid layout for ease of UI design
+    drawingArea = new DrawingArea(this);                  // no need of unique ptrs as Qt parent-child system will handle
+    toolBar = new ToolBar(this, drawingArea);
+    menuBar = new MenuBar(this);
     mainLayout->addWidget(menuBar, 0, 1);
     mainLayout->addWidget(drawingArea, 1, 1, Qt::AlignCenter);
     mainLayout->addWidget(toolBar, 1, 0);
-
-    connect(menuBar->getOpenButton(), &QPushButton::clicked, this, &MainWindow::openFile);
-    connect(menuBar->getNewButton(), &QPushButton::clicked, this, &MainWindow::newFile);
-    connect(menuBar->getCloseButton(), &QPushButton::clicked, this, &MainWindow::closeFile);
-    connect(menuBar->getSaveButton(), &QPushButton::clicked, this, &MainWindow::saveFile);
-    connect(menuBar->getSaveAsButton(), &QPushButton::clicked, this, &MainWindow::saveFileAs);
-    connect(menuBar->getUndoButton(), &QPushButton::clicked, drawingArea, &DrawingArea::undo);
-    connect(menuBar->getRedoButton(), &QPushButton::clicked, drawingArea, &DrawingArea::redo);
-    connect(menuBar->getCutButton(), &QPushButton::clicked, drawingArea, &DrawingArea::cutObject);
-    connect(menuBar->getCopyButton(), &QPushButton::clicked, drawingArea, &DrawingArea::copyObject);
-    connect(menuBar->getPasteButton(), &QPushButton::clicked, drawingArea, &DrawingArea::pasteObject);
-
+    // connect the menubar signals to functions
+    connect(menuBar, &MenuBar::clickedOpenButton, this, &MainWindow::openFile);
+    connect(menuBar, &MenuBar::clickedNewButton, this, &MainWindow::newFile);
+    connect(menuBar, &MenuBar::clickedCloseButton, this, &MainWindow::closeFile);
+    connect(menuBar, &MenuBar::clickedSaveButton, this, &MainWindow::saveFile);
+    connect(menuBar, &MenuBar::clickedSaveAsButton, this, &MainWindow::saveFileAs);
+    connect(menuBar, &MenuBar::clickedUndoButton, drawingArea, &DrawingArea::undo);
+    connect(menuBar, &MenuBar::clickedRedoButton, drawingArea, &DrawingArea::redo);
+    connect(menuBar, &MenuBar::clickedCutButton, drawingArea, &DrawingArea::cutObject);
+    connect(menuBar, &MenuBar::clickedCopyButton, drawingArea, &DrawingArea::copyObject);
+    connect(menuBar, &MenuBar::clickedPasteButton, drawingArea, &DrawingArea::pasteObject);
+    // connect the shortcuts
     connect(saveShortcut, &QShortcut::activated, this, &MainWindow::saveFile);
     connect(closeShortcut, &QShortcut::activated, this, &MainWindow::closeFile);
     connect(saveAsShortcut, &QShortcut::activated, this, &MainWindow::saveFileAs);
@@ -56,7 +51,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(pasteShortcut, &QShortcut::activated, drawingArea, &DrawingArea::pasteObject);
 }
 
-void MainWindow::updateFileXML(std::string xml, std::string filePath)
+// save the xml string to svg file
+void MainWindow::saveXMlToSVGFile(std::string xml, std::string filePath)
 {
     if (filePath.find(".svg") == std::string::npos || filePath.substr(filePath.size() - 4) != ".svg")
     {
@@ -68,7 +64,6 @@ void MainWindow::updateFileXML(std::string xml, std::string filePath)
     {
         file << xml;
         file.close();
-        std::cout << "File saved successfully to " << filePath << std::endl;
     }
     else
     {
@@ -76,62 +71,58 @@ void MainWindow::updateFileXML(std::string xml, std::string filePath)
     }
 }
 
+// open a file dialog to select an svg file and open it in the drawing area
 void MainWindow::openFile()
 {
-    std::cout << "hehe opening" << std::endl;
     QString filePath = QFileDialog::getOpenFileName(this, tr("Open File"), "./", tr("SVG (*.svg)"));
     if (filePath.isEmpty() || !filePath.endsWith(".svg", Qt::CaseInsensitive))
         return;
-    std::cout << "opening: " << filePath.toStdString() << std::endl;
-    this->file = filePath.toStdString();
-    drawingArea->updateFilePath(file);
-    toolBar->openCanvas();
+    this->openFilePath = filePath.toStdString();       // update the file path
+    this->currentFileState = CurrentFileState::Opened; // update the file state
+    drawingArea->updateFilePath(openFilePath);
+    toolBar->toggleCanvas(true); // enable the toolbar buttons as a file is now open
 }
 
+// close the file
 void MainWindow::closeFile()
 {
-    std::cout << "hehe closing" << std::endl;
-    this->file = "";
-    drawingArea->updateFilePath(file);
-    toolBar->closeCanvas();
+    this->openFilePath = "";
+    this->currentFileState = CurrentFileState::None;
+    drawingArea->updateFilePath(openFilePath);
+    toolBar->toggleCanvas(false); // disable the toolbar buttons as no file is open
 }
 
+// save the file
 void MainWindow::saveFile()
 {
-    if (file == "")
+    if (currentFileState == CurrentFileState::None) // no canvas was open - nothing to save
         return;
-    if (file == "!new!")
+    if (currentFileState == CurrentFileState::New) // canvas was new and not saved before - open save as dialog
         return saveFileAs();
-    std::cout << "hehe saving" << std::endl;
-    std::cout << drawingArea->getXML();
-    updateFileXML(drawingArea->getXML(), file);
-    // drawingArea->updateFilePath(file);
+    saveXMlToSVGFile(drawingArea->getXML(), openFilePath);
 }
 
+// save file as -- open a file dailgo to take in input
 void MainWindow::saveFileAs()
 {
-    std::cout << "hehe saving as" << std::endl;
     QString filePath = QFileDialog::getSaveFileName(this, tr("Save SVG"), "./hehe.svg", tr("SVG (*.svg)"));
     if (filePath.isEmpty())
         return;
     if (!filePath.endsWith(".svg", Qt::CaseInsensitive))
         filePath += ".svg";
-    updateFileXML(drawingArea->getXML(), filePath.toStdString());
-    this->file = filePath.toStdString();
-    drawingArea->updateFilePath(file);
+    saveXMlToSVGFile(drawingArea->getXML(), filePath.toStdString());
+    this->openFilePath = filePath.toStdString();
+    this->currentFileState = CurrentFileState::Opened;
+    drawingArea->updateFilePath(openFilePath);
 }
 
+//create a new canvas
 void MainWindow::newFile()
 {
-    std::cout << "hehe new file" << std::endl;
-    this->file = "!new!";
+    this->openFilePath = "";
+    this->currentFileState = CurrentFileState::New;
     drawingArea->newCanvas();
-    toolBar->openCanvas();
+    toolBar->toggleCanvas(true);
 }
 
-void MainWindow::showShapeEditTools() {
-    toolBar->showShapeEditTools();
-}
-void MainWindow::hideShapeEditTools() {
-    toolBar->hideShapeEditTools();
-}
+void MainWindow::toggleShapeEditTools(bool toggle) { toolBar->toggleShapeEditTools(toggle); }

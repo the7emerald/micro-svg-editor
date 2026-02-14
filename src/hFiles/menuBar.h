@@ -6,6 +6,7 @@
 
 class MenuBar : public QWidget
 {
+    Q_OBJECT
 protected:
     QPushButton *newButton = new QPushButton("New");
     QPushButton *openButton = new QPushButton("Open");
@@ -18,21 +19,21 @@ protected:
     QPushButton *undoButton = new QPushButton("Undo");
     QPushButton *redoButton = new QPushButton("Redo");
 
-public:
-    QPushButton *getOpenButton() const;
-    QPushButton *getCloseButton() const;
-    QPushButton *getSaveButton() const;
-    QPushButton *getSaveAsButton() const;
-    QPushButton *getNewButton() const;
-    QPushButton *getUndoButton() const;
-    QPushButton *getRedoButton() const;
-    QPushButton *getCutButton() const;
-    QPushButton *getCopyButton() const;
-    QPushButton *getPasteButton() const;
-
+signals:
+    void clickedOpenButton();
+    void clickedCloseButton();
+    void clickedSaveButton();
+    void clickedSaveAsButton();
+    void clickedNewButton();
+    void clickedUndoButton();
+    void clickedRedoButton();
+    void clickedCutButton();
+    void clickedCopyButton();
+    void clickedPasteButton();
 
 public:
     MenuBar(QWidget *parent = nullptr);
+    ~MenuBar() = default;
 };
 
 #endif

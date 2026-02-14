@@ -13,6 +13,22 @@
    ./run.sh true
    ```
 
+# Project structure
+- main.cpp: entry point of the application, sets up the main window and starts the event loop
+- mainWindow.cpp: implementation of the MainWindow class, which is the main application window
+- menuBar.cpp: implementation of the MenuBar class, which creates the menu bar with buttons and emits signals whenever a button is pressed
+- toolBar.cpp: implementation of the ToolBar class, which creates the toolbar with buttons for shape editing and directly calls functions on drawing canavas when those buttons are pressed
+- drawingArea.cpp: implementation of the DrawingArea class, which is the canvas where shapes are drawn and manipulated
+
+## Routing of signals
+- MenuBar shows buttons and emits signals when they are pressed
+- the MainWondow coordinates signals between menubar and toolbar and drawing area
+- All the file handling like open,save are done by mainWindow as its the main central class and shd handle the file and maintain the file path for the current drawing
+- ToolBar however directly calls functions on the drawing area for shape editing as those are more direct interactions and dont need to be routed through the main window
+- the drawing area emits signals when shapes are selected or deselected, and the main window can use these signals to update the state of the menu bar and tool bar accordingly (e.g., enabling or disabling certain buttons based on whether a shape is selected)
+- the drawingArea doesnt directly call functions on menu and tool bar -- all are routed via the mainWindow
+- thus mainWindow acts as the main router for signals from menuBar and drawingArea but toolBar directly calls functions on drawingArea for shape editing
+
 
 ## HelperFunctions
 - toQColor: converts a string in the format of "black" or "#fffff" to a QColor object
@@ -28,7 +44,19 @@
 ## Parser
 - parseSVG: takes an SVG file path as input, reads the XML content, and creates objects of the supported shape types based on the tags and attributes in the SVG file.
 
+## MainWindow
+- Handles the main application window, including setting up the menu bar, tool bar, and drawing area. It also manages the routing of signals between these components and **handles file operations** like opening and saving SVG files.
+- It maintains the current file path and updates the state of the menu and tool bar based on the selection of shapes in the drawing area.
+- contains a enum for denoting the current file state i.e. whether a new file is open, no file is open or a file with path is open
 
+## MenuBar
+- Creates the menu bar with buttons for file operations (e.g., New, Open, Save, Save As) and emits signals when these buttons are pressed. The MainWindow connects to these signals to perform the corresponding operations.
+
+## ToolBar
+- Creates the toolbar with buttons for shape editing (fill, stroke, font size) and for creating shapes
+- opens color and number input dialogs for editing shape properties when the corresponding buttons are pressed
+- directly calls functions on the drawing area to apply the changes to the selected shapes when the buttons are pressed
+- no routing through the main window
 
 
 

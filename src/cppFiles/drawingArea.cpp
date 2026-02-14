@@ -54,7 +54,7 @@ void DrawingArea::deselect()
     isMouseDown = false;
     isScaling = false;
     creatingShape = "";
-    mainWindow->hideShapeEditTools();
+    mainWindow->toggleShapeEditTools(false);
     repaint();
 }
 
@@ -100,7 +100,7 @@ void DrawingArea::mousePressEvent(QMouseEvent *event)
             selectedIndex = objects.size() - 1;
             repaint();
             before = "!text!";
-            mainWindow->showShapeEditTools();
+            mainWindow->toggleShapeEditTools(true);
             return;
         }
         if (creatingShape != "")
@@ -115,7 +115,7 @@ void DrawingArea::mousePressEvent(QMouseEvent *event)
                 before = (objects[selectedIndex])->getXML();
             else
                 before = "!" + creatingShape + "!";
-            mainWindow->showShapeEditTools();
+            mainWindow->toggleShapeEditTools(true);
         }
     }
 }

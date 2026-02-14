@@ -9,10 +9,18 @@ class DrawingArea;
 class MenuBar;
 class ToolBar;
 
+enum class CurrentFileState
+{
+    None,
+    New,
+    Opened
+};
+
 class MainWindow : public QMainWindow
 {
 protected:
-    std::string file = "";
+    std::string openFilePath = "";
+    CurrentFileState currentFileState = CurrentFileState::None;
     DrawingArea *drawingArea;
     MenuBar *menuBar;
     ToolBar *toolBar;
@@ -30,11 +38,11 @@ protected:
 
 public:
     MainWindow(QWidget *parent);
-    void showShapeEditTools();
-    void hideShapeEditTools();
+    ~MainWindow() = default;
+    void toggleShapeEditTools(bool toggle);
 
 private:
-    void updateFileXML(std::string xml, std::string filePath);
+    void saveXMlToSVGFile(std::string xml, std::string filePath);
 
 private slots:
     void openFile();

@@ -1,20 +1,12 @@
-#include <iostream>
-#include <QColor>
-#include <QPainter>
+#include "menuBar.h"
+
 #include <QWidget>
-#include <QApplication>
-#include <QDebug>
-#include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QPushButton>
-#include <QMainWindow>
-#include <QGridLayout>
-#include <QFileDialog>
-
-#include "menuBar.h"
 
 MenuBar::MenuBar(QWidget *parent) : QWidget(parent)
 {
+    //add buttons to layout
     auto *layout = new QHBoxLayout(this);
     layout->addWidget(newButton);
     layout->addWidget(openButton);
@@ -27,17 +19,18 @@ MenuBar::MenuBar(QWidget *parent) : QWidget(parent)
     layout->addWidget(undoButton);
     layout->addWidget(redoButton);
     layout->addStretch();
-    this->setStyleSheet("background-color: #898989; border-bottom: 1px solid black;");
+    setAttribute(Qt::WA_StyledBackground, true); //set bg color using the stylesheet
+    this->setStyleSheet(" background-color: #898989; border-bottom: 1px solid black; ");
+    //map the buttons to signals that the main window can connect to
+    connect(newButton, &QPushButton::clicked, this, &MenuBar::clickedNewButton);
+    connect(openButton, &QPushButton::clicked, this, &MenuBar::clickedOpenButton);
+    connect(saveButton, &QPushButton::clicked, this, &MenuBar::clickedSaveButton);
+    connect(saveAsButton, &QPushButton::clicked, this, &MenuBar::clickedSaveAsButton);
+    connect(closeButton, &QPushButton::clicked, this, &MenuBar::clickedCloseButton);
+    connect(cutButton, &QPushButton::clicked, this, &MenuBar::clickedCutButton);
+    connect(copyButton, &QPushButton::clicked, this, &MenuBar::clickedCopyButton);
+    connect(pasteButton, &QPushButton::clicked, this, &MenuBar::clickedPasteButton);
+    connect(undoButton, &QPushButton::clicked, this, &MenuBar::clickedUndoButton);
+    connect(redoButton, &QPushButton::clicked, this, &MenuBar::clickedRedoButton);
 }
-
-QPushButton *MenuBar::getCloseButton() const { return closeButton; }
-QPushButton *MenuBar::getOpenButton() const { return openButton; }
-QPushButton *MenuBar::getSaveButton() const { return saveButton; }
-QPushButton *MenuBar::getSaveAsButton() const { return saveAsButton; }
-QPushButton *MenuBar::getNewButton() const { return newButton; }
-QPushButton *MenuBar::getUndoButton() const { return undoButton; }
-QPushButton *MenuBar::getRedoButton() const { return redoButton; }
-QPushButton *MenuBar::getCutButton() const { return cutButton; }
-QPushButton *MenuBar::getCopyButton() const { return copyButton; }
-QPushButton *MenuBar::getPasteButton() const { return pasteButton; }
 
