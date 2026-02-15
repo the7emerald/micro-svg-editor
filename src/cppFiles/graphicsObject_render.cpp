@@ -51,6 +51,7 @@ void GraphicsObject::prepareForRender()
 // set the shape transform according to the parsed transform and shape type -- override in each shape class
 void GraphicsObject::updateShapeForRender()
 {
+    //default --- dont use maths, just use QTransform to scale and move the object while rendering
     transform.translate(parsedTransform->Translate.x, parsedTransform->Translate.y);
     transform.scale(parsedTransform->Scale.x, parsedTransform->Scale.y);
 }

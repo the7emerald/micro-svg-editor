@@ -1,7 +1,6 @@
 #include <QApplication>
 #include <QMainWindow>
 #include "mainWindow.h"
-#include "parser.h"
 
 int main(int argc, char *argv[])
 {
