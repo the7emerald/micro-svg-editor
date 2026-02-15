@@ -3,7 +3,7 @@
 #include "mainWindow.h"
 #include "parser.h"
 
-typedef long double ld;
+typedef double ld;
 
 int main(int argc, char *argv[])
 {

@@ -165,6 +165,18 @@
 - saves the clip as copy/cut/none 
 - gives otpion to retrieve the clipboard content for pasting and also to clear the clipboard when needed
 
+## AnchorPoint
+- defines structs and enums for anchor points and handles
+- provides struct to save the location of anchor point and the type of anchor point (e.g., top-left, top-right, bottom-left, bottom-right, etc.)
+- has functions to map the anchor types to their anchor scales
+- porvides constratint on anchor scale to be -1 1 0
+
+## Bounding Box
+- each shape has one
+- the bounding box is updated at render time based on the current coordinates of the shape and its stroke width
+- the bounding box is rendered as a rectangle around the shape when it is selected
+- contains acnhor handles for scaling and resizing the shape
+- the anchor handles are rendered as small circles at the corners and midpoints of the bounding box
 
 
 

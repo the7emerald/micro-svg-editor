@@ -9,6 +9,6 @@
 
 class GraphicsObject;
 
-std::vector<std::unique_ptr<GraphicsObject>> parseSVG(const std::string &path, std::pair<long double, long double> &svgSize);
+std::vector<std::unique_ptr<GraphicsObject>> parseSVG(const std::string &path, std::pair<double, double> &svgSize);
 
 #endif

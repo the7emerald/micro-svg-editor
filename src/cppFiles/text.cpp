@@ -113,7 +113,7 @@ std::string Text::getXML() const // ovveride whole XML function as it is not gen
     return xmlBuff.str();
 }
 
-void Text::setFontSize(long double size) { fontSize = size; }
+void Text::setFontSize(double size) { fontSize = size; }
 void Text::setText(std::string text)
 {
     removeEndline(text); // svg does that too i.e. ignore whitespaces

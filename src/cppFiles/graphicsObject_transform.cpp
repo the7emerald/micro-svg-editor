@@ -23,8 +23,8 @@ void GraphicsObject::scaleObject(int x, int y)
     startScaling(x, y);
     x = dx;
     y = dy;
-    x *= anchorPoint.scaleX;
-    y *= anchorPoint.scaleY;
+    x *= static_cast<int>(getAnchorSign(anchorPoint.type).scaleX);
+    y *= static_cast<int>(getAnchorSign(anchorPoint.type).scaleY);
     ld currW = parsedTransform->Scale.x * (boundingBox->getX2() - boundingBox->getX1());
     ld currH = parsedTransform->Scale.y * (boundingBox->getY2() - boundingBox->getY1());
     ld newWidth = currW + x;

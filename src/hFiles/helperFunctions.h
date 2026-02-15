@@ -5,7 +5,7 @@
 
 #include <QColor>
 
-typedef long double ld;
+typedef double ld;
 
 bool isEndline(char c);
 bool isSpace(char c);

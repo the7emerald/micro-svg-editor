@@ -9,16 +9,10 @@
 
 #include "shapeTransform.h"
 #include "boundingBox.h"
+#include "anchorPoint.h"
 
-typedef long double ld;
+typedef double ld;
 
-struct AnchorPoint
-{
-    ld x;
-    ld y;
-    int scaleX;
-    int scaleY;
-};
 enum class ShapeType;
 
 class GraphicsObject

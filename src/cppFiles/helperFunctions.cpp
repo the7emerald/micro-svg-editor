@@ -14,7 +14,7 @@ bool isNumber(std::string s)
 {
     try
     {
-        long double _ = std::stold(s);
+        double _ = std::stod(s);
         return true;
     }
     catch (...)

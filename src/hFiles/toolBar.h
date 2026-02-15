@@ -4,7 +4,7 @@
 #include <QWidget>
 #include <QPushButton>
 
-typedef long double ld;
+typedef double ld;
 
 class DrawingArea;
 

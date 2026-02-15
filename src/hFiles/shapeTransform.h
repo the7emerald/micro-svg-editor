@@ -1,7 +1,7 @@
 #ifndef SHAPETRANSFORM_H
 #define SHAPETRANSFORM_H
 
-typedef long double ld;
+typedef double ld;
 
 struct ShapeTransform
 {

@@ -9,7 +9,7 @@
 #include "boundingBox.h"
 #include "changeStack.h"
 
-typedef long double ld;
+typedef double ld;
 class MainWindow;
 class ClipBoard;
 class DrawingArea : public QWidget

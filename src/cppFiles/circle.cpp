@@ -59,23 +59,24 @@ void Circle::startScaling(int x, int y)
 
 void Circle::scaleObject(int x, int y)
 {
-    if (anchorPoint.scaleX == 0 && anchorPoint.scaleY == 0)
+    AnchorSign anchorSign = getAnchorSign(this->anchorPoint.type);
+    if (anchorSign.scaleX == AnchorScaleValues::Zero && anchorSign.scaleY == AnchorScaleValues::Zero)
         return;
-    if (anchorPoint.scaleY == 0)
-        anchorPoint.scaleY = anchorPoint.scaleX;
-    if (anchorPoint.scaleX == 0)
-        anchorPoint.scaleX = anchorPoint.scaleY;
+    if (anchorSign.scaleY == AnchorScaleValues::Zero)
+        anchorSign.scaleY = anchorSign.scaleX;
+    if (anchorSign.scaleX == AnchorScaleValues::Zero)
+        anchorSign.scaleX = anchorSign.scaleY;
     x = x - scalingMouseCoord.first; // find deltas
     y = y - scalingMouseCoord.second;
     ld maxDist = std::max(abs(x), abs(y)); // maintain aspect ratio -- dont allow ellipse. find the maximum distance in x and y direction and scale according to that
     if (abs(x) == maxDist)
-        y = x * anchorPoint.scaleX * anchorPoint.scaleY; // get the corresponding y according to the anchor directions
+        y = x * static_cast<int>(anchorSign.scaleX) * static_cast<int>(anchorSign.scaleY); // get the corresponding y according to the anchor directions
     else
-        x = y * anchorPoint.scaleX * anchorPoint.scaleY;
+        x = y * static_cast<int>(anchorSign.scaleX) * static_cast<int>(anchorSign.scaleY);
     this->x = mouseStartCreatingCoords.first + maxDist / 2 * (x / abs(x));  // update the center according to choosen anchor points
     this->y = mouseStartCreatingCoords.second + maxDist / 2 * (y / abs(y)); // directions of delx and dely wud be same as direction of move of (x,y)
-    x *= anchorPoint.scaleX;                                    // multiply with anchor scales to interpret reducing or increasing size
-    y *= anchorPoint.scaleY;
+    x *= static_cast<int>(anchorSign.scaleX);                                    // multiply with anchor scales to interpret reducing or increasing size
+    y *= static_cast<int>(anchorSign.scaleY);
     this->r = abs(scalingRadius + maxDist / 2 * abs(x) / x); // update radius accordingly
 }
 
