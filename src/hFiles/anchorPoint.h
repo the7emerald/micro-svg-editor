@@ -31,13 +31,16 @@ struct AnchorPoint
     double x{0};
     double y{0};
    AnchorType type;
+
+   AnchorPoint() = default;
+   AnchorPoint(double x, double y, AnchorType type) : x(x), y(y), type(type) {};
 };
 
 struct AnchorHandle{
     double x;
     double y;
-    AnchorType type;
-    AnchorHandle(double x, double y, AnchorType type) : x(x), y(y), type(type) {};
+    AnchorPoint point;
+    AnchorHandle(double x, double y, double anchorX, double anchorY, AnchorType type) : x(x), y(y), point({anchorX, anchorY, type}) {};
 };
 
 AnchorSign getAnchorSign(AnchorType type);

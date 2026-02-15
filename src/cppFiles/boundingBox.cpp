@@ -27,22 +27,22 @@ void BoundingBox::update(std::pair<double, double> c1, std::pair<double, double>
 bool BoundingBox::underMouse(int x, int y, AnchorPoint &anchorPoint)
 {
     std::vector<AnchorHandle> anchors = {
-        {x1, y1, AnchorType::TopLeft},
-        {(x1 + x2) / 2, y1, AnchorType::Top},
-        {x2, y1, AnchorType::TopRight},
-        {x2, (y1 + y2) / 2, AnchorType::Right},
-        {x2, y2, AnchorType::BottomRight},
-        {(x1 + x2) / 2, y2, AnchorType::Bottom},
-        {x1, y2, AnchorType::BottomLeft},
-        {x1, (y1 + y2) / 2, AnchorType::Left}};
+        {x1, y1, x2, y2, AnchorType::TopLeft},
+        {(x1 + x2) / 2, y1, x2, y2, AnchorType::Top},
+        {x2, y1, x1, y2, AnchorType::TopRight},
+        {x2, (y1 + y2) / 2, x1, y1, AnchorType::Right},
+        {x2, y2, x1, y1, AnchorType::BottomRight},
+        {(x1 + x2) / 2, y2, x1, y1, AnchorType::Bottom},
+        {x1, y2, x2, y1, AnchorType::BottomLeft},
+        {x1, (y1 + y2) / 2, x2, y2, AnchorType::Left}};
 
     for (auto &anchor : anchors)
     {
         if (checkCircle(x, y, anchor.x, anchor.y))
         {
-            anchorPoint.x = anchor.x;
-            anchorPoint.y = anchor.y;
-            anchorPoint.type = anchor.type;
+            anchorPoint.x = anchor.point.x;
+            anchorPoint.y = anchor.point.y;
+            anchorPoint.type = anchor.point.type;
             return true;
         }
     }
