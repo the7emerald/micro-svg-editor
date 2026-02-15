@@ -82,6 +82,8 @@ protected:
 
 signals:
     void shapeSelected(bool selected);
+    void rectSelected(bool selected);
+    void textSelected(bool selected);
 };
 
 #endif

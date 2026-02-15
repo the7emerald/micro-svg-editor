@@ -31,6 +31,7 @@ std::string ToolBar::openStrInputDialog(std::string title, std::string labelText
 // change shape properties by calling functions on drawing area
 void ToolBar::fillBtnClicked()
 {
+    resetShapeOnCanvas();
     if (!isValidSelection())
         return;
     QColor color = QColorDialog::getColor(QColor(drawingArea->getSelectedFill().c_str()), this, "Select Fill Color");
@@ -40,6 +41,7 @@ void ToolBar::fillBtnClicked()
 
 void ToolBar::strokeBtnClicked()
 {
+    resetShapeOnCanvas();
     if (!isValidSelection())
         return;
     QColor color = QColorDialog::getColor(QColor(drawingArea->getSelectedStroke().c_str()), this, "Select Stroke Color");

@@ -49,8 +49,6 @@ private slots:
     void saveFile();
     void saveFileAs();
     void newFile();
-public slots:
-    void toggleShapeEditTools(bool toggle);
 };
 
 #endif

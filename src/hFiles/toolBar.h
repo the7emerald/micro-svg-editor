@@ -31,25 +31,32 @@ private:
     QPushButton *polygonButton = new QPushButton("Hexagon");
 
     std::vector<QPushButton *> shapeButtons = {circleButton, rectButton, roundedRectButton, lineButton, textButton, polylineButton, polygonButton};
-    std::vector<QPushButton *> shapeEditButtons = {fillButton, fillNoneButton, strokeButton, strokeNoneButton, strokeWidthButton, fontSizeButton, editTextButton, rxButton, ryButton};
+    std::vector<QPushButton *> shapeEditButtons = {fillButton, fillNoneButton, strokeButton, strokeNoneButton, strokeWidthButton};
+    std::vector<QPushButton *> textEditButtons = {fontSizeButton, editTextButton};
+    std::vector<QPushButton *> rectEditButtons = {rxButton, ryButton};
 
 public:
     ToolBar(QWidget *parent = nullptr, DrawingArea *drawingArea = nullptr);
     ~ToolBar() = default;
     void toggleCanvas(bool toggle);
-    void toggleShapeEditTools(bool toggle);
 
 private:
     double openNumInputDialog(std::string title, std::string labelText, double defaultValue, double minVal, double maxVal);
     std::string openStrInputDialog(std::string title, std::string labelText, std::string defaultValue);
     bool isValidCanvas() const;
     bool isValidSelection() const;
+    void resetShapeOnCanvas();
     void updateNumDialogProprty(std::function<double()> getCurrValue, std::function<void(double)> updateFunc, std::string title, std::string labelText);
 
 private slots:
     void fillBtnClicked();
     void strokeBtnClicked();
     void editTextBtnClicked();
+
+public slots:
+    void toggleShapeEditTools(bool toggle);
+    void toggleTextEditTools(bool toggle);
+    void toggleRectEditTools(bool toggle);
 };
 
 #endif

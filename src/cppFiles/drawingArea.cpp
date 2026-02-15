@@ -34,6 +34,8 @@ void DrawingArea::deselect() // deselct everything on the canvas
     creatingShapeEnum = ShapeType::Unknown;
     currentAction = CurrentAction::None;
     emit shapeSelected(false);
+    emit rectSelected(false);
+    emit textSelected(false);
     repaint();
 }
 

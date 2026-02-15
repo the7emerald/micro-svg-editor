@@ -121,4 +121,4 @@ void Text::setText(std::string text)
 }
 
 double Text::getFontSize() const { return fontSize; }
-std::string Text::getText() const { return text; }
+std::string Text::getText() const { return getQString().toStdString(); }

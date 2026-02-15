@@ -25,6 +25,8 @@ void DrawingArea::mousePressEvent(QMouseEvent *event)
             if (currentAction != CurrentAction::Creating) // if not creating than record the before state for undo redo
                 before = (objects[selectedIndex])->getXML();
             emit shapeSelected(true); // enable the shape edit tools in the main window
+            emit textSelected(objects[selectedIndex]->getShapeType() == ShapeType::Text);
+            emit rectSelected(objects[selectedIndex]->getShapeType() == ShapeType::Rect || objects[selectedIndex]->getShapeType() == ShapeType::RoundedRect);
         }
     }
 }
@@ -87,7 +89,6 @@ void DrawingArea::createShape(int x, int y)
     currentAction = CurrentAction::Creating;
     repaint();
 }
-
 
 void DrawingArea::selectWidget(int x, int y)
 {

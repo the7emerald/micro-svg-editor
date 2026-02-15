@@ -26,7 +26,6 @@ void GraphicsObject::draw(QPainter &painter)
     else
         pen = Qt::NoPen;
     painter.setPen(pen);
-    // apply QTransform TODO: remoe this from here -- ovveride into drawShape
     painter.save();
     prepareForRender();
     painter.setTransform(transform);
