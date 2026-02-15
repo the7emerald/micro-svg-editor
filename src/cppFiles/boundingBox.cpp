@@ -3,7 +3,7 @@
 #include "rect.h"
 #include "parser.h"
 #include <iostream>
-#include "heheTransform.h"
+#include "shapeTransform.h"
 
 ld getGlobalPntX(ld x, ld scaleX, ld translateX)
 {
@@ -100,7 +100,7 @@ bool BoundingBox::underMouse(int x, int y, AnchorPoint &anchorPoint)
     return false;
 }
 
-void BoundingBox::draw(QPainter &painter, const HeheTransform &transform)
+void BoundingBox::draw(QPainter &painter, const ShapeTransform &transform)
 {
     std::cout << "Drawing bounding box with corners (" << (double)x1 << ", " << (double)y1 << ") and (" << (double)x2 << ", " << (double)y2 << ")" << std::endl;
     painter.setBrush(Qt::NoBrush);
@@ -110,10 +110,10 @@ void BoundingBox::draw(QPainter &painter, const HeheTransform &transform)
     pen.setWidthF(strokeWidth);
     pen.setCosmetic(true);
     painter.setPen(pen);
-    ld _x1 = getGlobalPntX(x1, transform.scale.x, transform.translate.x);
-    ld _y1 = getGlobalPntY(y1, transform.scale.y, transform.translate.y);
-    ld _x2 = getGlobalPntX(x2, transform.scale.x, transform.translate.x);
-    ld _y2 = getGlobalPntY(y2, transform.scale.y, transform.translate.y);
+    ld _x1 = getGlobalPntX(x1, transform.Scale.x, transform.Translate.x);
+    ld _y1 = getGlobalPntY(y1, transform.Scale.y, transform.Translate.y);
+    ld _x2 = getGlobalPntX(x2, transform.Scale.x, transform.Translate.x);
+    ld _y2 = getGlobalPntY(y2, transform.Scale.y, transform.Translate.y);
     painter.drawRect(_x1, _y1, _x2 - _x1, _y2 - _y1);
     painter.setBrush(toQColor("#d8d8d8"));
     painter.drawEllipse(_x1 - cornerRadius, _y1 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);

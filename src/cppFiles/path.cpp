@@ -115,7 +115,7 @@ void Path::drawShape(QPainter &painter)
     painter.drawPath(generatePathObject()); // draw the path
 }
 
-void Path::setBoundingBox()
+void Path::updateBoundingBox()
 {
     pathBoundingBox = generatePathObject().boundingRect(); // get boudning box using Qt functions
     double pad = strokeWidth / 2.0;

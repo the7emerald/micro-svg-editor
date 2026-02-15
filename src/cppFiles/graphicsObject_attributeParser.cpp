@@ -5,7 +5,7 @@
 #include "helperFunctions.h"
 
 //set the transform attribute of the object by parsing the string value of the attribute and applying the transformations to the object
-void GraphicsObject::setHeheTransform(std::string propValue)
+void GraphicsObject::setShapeTransform(std::string propValue)
 {
     int i = 0;
     int start = 0;

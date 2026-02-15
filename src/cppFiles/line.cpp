@@ -29,7 +29,7 @@ Line::Line(ld x, ld y, int layer, std::string fill, std::string stroke, ld strok
     setId(generateRandomId());
 }
 
-void Line::setShapeTransform()
+void Line::updateShapeForRender()
 {
     setX1(getGlobalX(x1)); // update coordinates according to the transform
     setY1(getGlobalY(y1));
@@ -62,7 +62,7 @@ std::string Line::getPersonalXML() const
 
 void Line::drawShape(QPainter &painter) { painter.drawLine(x1, y1, x2, y2); }
 
-void Line::setBoundingBox()
+void Line::updateBoundingBox()
 {
     boundingBox->update(std::pair<ld, ld>(std::min(x1, x2) - 0.5 * strokeWidth, std::min(y1, y2) - 0.5 * strokeWidth), std::pair<ld, ld>(std::max(x1, x2) + 0.5 * strokeWidth, std::max(y1, y2) + 0.5 * strokeWidth));
 }

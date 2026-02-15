@@ -28,7 +28,7 @@ void GraphicsObject::draw(QPainter &painter)
     painter.setPen(pen);
     // apply QTransform TODO: remoe this from here -- ovveride into drawShape
     painter.save();
-    setTransform();
+    prepareForRender();
     painter.setTransform(transform);
     drawShape(painter);
     painter.restore();
@@ -42,19 +42,19 @@ void GraphicsObject::paintBoundingBox(QPainter &painter)
 void GraphicsObject::drawShape(QPainter &painter) {}
 
 // set the transform according to the parsed transform and shape type
-void GraphicsObject::setTransform()
+void GraphicsObject::prepareForRender()
 {
     transform = QTransform(); // default to a new Qtransform
-    setShapeTransform();      // fill in the transform values or edit the point coordinates according to the shape type
-    setBoundingBox();         // set the bounding box according to the shape
+    updateShapeForRender();      // fill in the transform values or edit the point coordinates according to the shape type
+    updateBoundingBox();         // set the bounding box according to the shape
 }
 
 // set the shape transform according to the parsed transform and shape type -- override in each shape class
-void GraphicsObject::setShapeTransform()
+void GraphicsObject::updateShapeForRender()
 {
-    transform.translate(parsedTransform->translate.x, parsedTransform->translate.y);
-    transform.scale(parsedTransform->scale.x, parsedTransform->scale.y);
+    transform.translate(parsedTransform->Translate.x, parsedTransform->Translate.y);
+    transform.scale(parsedTransform->Scale.x, parsedTransform->Scale.y);
 }
 
 // set the bounding box  and shape rendering according to the shape -- override in each shape class
-void GraphicsObject::setBoundingBox() {}
+void GraphicsObject::updateBoundingBox() {}

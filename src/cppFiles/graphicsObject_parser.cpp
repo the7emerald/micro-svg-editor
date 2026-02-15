@@ -57,7 +57,7 @@ bool GraphicsObject::setPropValuePair(std::string propName, std::string propValu
     else if (propName == "stroke-width")
         setStrokeWidth(std::stold(propValue));
     else if (propName == "transform")
-        setHeheTransform(propValue);
+        setShapeTransform(propValue);
     else
         return false;
     return true;

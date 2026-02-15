@@ -154,6 +154,12 @@
 - setup like this to allow canvas resize and move and all functionalities in future extensions of the project
 - currently the svg object is not rendered as it is just a container for all the other objects and thus it doesnt have any specific attributes or rendering logic but it can be extended in the future to render the background or something like that if needed
 
+## ShapeTransform
+- a custom transform object that maintains the shapes current translate and scale
+- can be easily extended for rtoation
+- acts as medium of communication between transform adn redner functions
+- it is kind of a transformation matrix between the local and global coordingates of a shape
+
 ## Google style guide
 - Include headers in the following order: Related header, C system headers, C++ standard library headers, other libraries' headers, your project's headers. Separate each non-empty group with one blank line.
 

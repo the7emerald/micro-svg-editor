@@ -2,7 +2,7 @@
 
 #include <sstream>
 
-#include "heheTransform.h"
+#include "shapeTransform.h"
 
 // get the xml tag for the style attributes
 std::string GraphicsObject::getStyleXML() const
@@ -19,8 +19,8 @@ std::string GraphicsObject::getStyleXML() const
 std::string GraphicsObject::getTransformXML() const
 {
     std::ostringstream transBuff;
-    transBuff << "transform=\"translate(" << parsedTransform->translate.x << "," << parsedTransform->translate.y << ")";
-    transBuff << " scale(" << parsedTransform->scale.x << "," << parsedTransform->scale.y << ")\" ";
+    transBuff << "transform=\"translate(" << parsedTransform->Translate.x << "," << parsedTransform->Translate.y << ")";
+    transBuff << " scale(" << parsedTransform->Scale.x << "," << parsedTransform->Scale.y << ")\" ";
     return transBuff.str();
 }
 

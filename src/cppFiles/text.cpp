@@ -61,7 +61,7 @@ void Text::drawShape(QPainter &painter)
     painter.drawPath(path);
 }
 
-void Text::setBoundingBox()
+void Text::updateBoundingBox()
 {
     QPainterPath path;
     QFont font = QFont(DEFAULT_FONT.c_str());

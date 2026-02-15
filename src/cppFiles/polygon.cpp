@@ -24,7 +24,7 @@ Polygon::Polygon(ld x, ld y, int layer, std::string fill, std::string stroke, ld
     setId(generateRandomId());
 }
 
-void Polygon::setShapeTransform() // convert local acoords to global and reset the transform
+void Polygon::updateShapeForRender() // convert local acoords to global and reset the transform
 {
     for (auto &i : points)
     {
@@ -120,7 +120,7 @@ void Polygon::drawShape(QPainter &painter) //render the shape
     painter.drawPolygon(polygon);
 }
 
-void Polygon::setBoundingBox()
+void Polygon::updateBoundingBox()
 {
     boundingBox->update(std::pair<ld, ld>(minX, minY), std::pair<ld, ld>(maxX, maxY));
 }

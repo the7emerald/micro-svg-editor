@@ -15,10 +15,10 @@ public:
     Polyline(ld x, ld y, int layer, std::string fill = "none", std::string stroke = "#000000", ld strokeWidth = 1);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
-    void setShapeTransform() override;
+    void updateShapeForRender() override;
     std::string getPersonalXML() const override;
     void drawShape(QPainter &painter) override;
-    void setBoundingBox() override;
+    void updateBoundingBox() override;
     bool underMouse(int x, int y) override;
     void creatingObject(int x, int y) override;
 };

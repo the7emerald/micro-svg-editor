@@ -7,7 +7,7 @@
 #include <QPainter>
 #include <QTransform>
 
-#include "heheTransform.h"
+#include "shapeTransform.h"
 #include "boundingBox.h"
 
 typedef long double ld;
@@ -32,7 +32,7 @@ protected:
     int layer = -1;
     const ld SELECT_TOLERANCE = 10;
     QTransform transform = QTransform();
-    std::unique_ptr<HeheTransform> parsedTransform;
+    std::unique_ptr<ShapeTransform> parsedTransform;
     std::unique_ptr<BoundingBox> boundingBox;
     AnchorPoint anchorPoint;
     std::pair<int, int> scalingMouseCoord;
@@ -54,16 +54,16 @@ public:
     // renderer
     void draw(QPainter &painter);
     void paintBoundingBox(QPainter &painter);
-    void setTransform();
-    virtual void setShapeTransform();
-    virtual void setBoundingBox();
+    void prepareForRender();
+    virtual void updateShapeForRender();
+    virtual void updateBoundingBox();
     // serializers
     virtual std::string getXML() const;
     virtual std::string getPersonalXML() const;
     std::string getStyleXML() const;
     std::string getTransformXML() const;
     // atribute parsers
-    void setHeheTransform(std::string propValue);
+    void setShapeTransform(std::string propValue);
     void setStyle(std::string style);
     // transformations
     void getLocalMouse(int &x, int &y);

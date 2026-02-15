@@ -25,7 +25,7 @@ public:
     bool setPropValuePair(std::string propName, std::string propValue) override;
     std::string getPersonalXML() const override;
     void drawShape(QPainter &painter) override;
-    void setBoundingBox() override;
+    void updateBoundingBox() override;
     bool underMouse(int x, int y) override;
 };
 

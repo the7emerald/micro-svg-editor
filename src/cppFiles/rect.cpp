@@ -34,7 +34,7 @@ Rect::Rect(ld x, ld y, int layer, ld w, ld h, ld rx, ld ry, std::string fill, st
     setId(generateRandomId());
 }
 
-void Rect::setShapeTransform() // local to global
+void Rect::updateShapeForRender() // local to global
 {
     setX(getGlobalX(x));
     setY(getGlobalY(y));
@@ -76,7 +76,7 @@ void Rect::drawShape(QPainter &painter)
     painter.drawRoundedRect(x, y, w, h, rx, ry);
 }
 
-void Rect::setBoundingBox()
+void Rect::updateBoundingBox()
 {
     boundingBox->update(std::pair<ld, ld>(x - 0.5 * strokeWidth, y - 0.5 * strokeWidth), std::pair<ld, ld>(x + w + 0.5 * strokeWidth, y + h + 0.5 * strokeWidth));
 }

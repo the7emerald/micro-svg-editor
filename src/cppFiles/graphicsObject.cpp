@@ -8,14 +8,14 @@
 #include <sstream>
 
 #include "boundingBox.h"
-#include "heheTransform.h"
+#include "shapeTransform.h"
 #include "helperFunctions.h"
 #include "shapeEnums.h"
 
 GraphicsObject::GraphicsObject()
 {
     // intialize the unique pointers
-    parsedTransform = std::make_unique<HeheTransform>();
+    parsedTransform = std::make_unique<ShapeTransform>();
     boundingBox = std::make_unique<BoundingBox>(std::make_pair(0, 0), std::make_pair(0, 0));
 }
 

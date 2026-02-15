@@ -80,7 +80,7 @@ void Circle::scaleObject(int x, int y)
 }
 
 // update the bounding box to circle attribute
-void Circle::setBoundingBox()
+void Circle::updateBoundingBox()
 {
     boundingBox->update(std::pair<ld, ld>(x - r - 0.5 * strokeWidth, y - r - 0.5 * strokeWidth), std::pair<ld, ld>(x + r + 0.5 * strokeWidth, y + r + 0.5 * strokeWidth));
 }

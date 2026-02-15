@@ -27,7 +27,7 @@ Polyline::Polyline(ld x, ld y, int layer, std::string fill, std::string stroke, 
     setId(generateRandomId());
 }
 
-void Polyline::setShapeTransform() // update the local coords to global
+void Polyline::updateShapeForRender() // update the local coords to global
 {
     for (auto &i : points)
     {
@@ -109,7 +109,7 @@ void Polyline::drawShape(QPainter &painter) //draw the polyline
     painter.drawPolyline(polyline);
 }
 
-void Polyline::setBoundingBox() //set bbox using Qt functions
+void Polyline::updateBoundingBox() //set bbox using Qt functions
 {
     QPainterPath path;
     QPolygon polyline;

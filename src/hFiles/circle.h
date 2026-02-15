@@ -19,7 +19,7 @@ public:
     void scaleObject(int x, int y) override;
     std::string getPersonalXML() const override;
     void drawShape(QPainter &painter) override;
-    void setBoundingBox() override;
+    void updateBoundingBox() override;
     bool underMouse(int x, int y) override;
     void creatingObject(int x, int y) override;
 
