@@ -30,7 +30,7 @@ protected:
     std::string stroke = "#000000";
     ld strokeWidth = 1;
     int layer = -1;
-    const ld selectTolerance = 10;
+    const ld SELECT_TOLERANCE = 10;
     QTransform transform = QTransform();
     std::unique_ptr<HeheTransform> parsedTransform;
     std::unique_ptr<BoundingBox> boundingBox;
@@ -38,10 +38,10 @@ protected:
     std::pair<int, int> scalingMouseCoord;
     ShapeType shapeType;
     // transformations
-    ld getGlobalLenX(ld x);
-    ld getGlobalLenY(ld y);
-    ld getGlobalX(ld x);
-    ld getGlobalY(ld y);
+    ld getGlobalLenX(ld x) const;
+    ld getGlobalLenY(ld y) const;
+    ld getGlobalX(ld x) const;
+    ld getGlobalY(ld y) const;
     // renderers
     virtual void drawShape(QPainter &painter);
 

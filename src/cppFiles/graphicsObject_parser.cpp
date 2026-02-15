@@ -41,7 +41,6 @@ void GraphicsObject::init(std::string xml, int layer, ShapeType shapeType)
     }
     if (id == "Default")
         setId(generateRandomId()); //assign a unique id to each object
-    setBoundingBox();   //set the bounding box according to the shape and style
 }
 
 //set the geenral shape prop values according to the xml tag

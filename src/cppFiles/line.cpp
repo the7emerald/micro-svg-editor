@@ -1,43 +1,41 @@
 #include "line.h"
-#include "parser.h"
+
+#include <sstream>
+#include <cmath>
+
+#include <QLineF>
+
+#include "helperFunctions.h"
 #include "boundingBox.h"
 #include "shapeEnums.h"
-
-#include <iostream>
-#include <sstream>
-#include <QLineF>
-#include <cmath>
-#include <QDebug>
 
 Line::Line(std::string xml, int layer)
 {
     init(xml, layer, ShapeType::Line);
 }
 
-Line::Line(ld x, ld y,int layer, std::string fill, std::string stroke, ld strokeWidth)
+Line::Line(ld x, ld y, int layer, std::string fill, std::string stroke, ld strokeWidth)
 {
     this->x1 = x;
     this->y1 = y;
     this->x2 = x;
     this->y2 = y;
     this->layer = layer;
+    this->shapeType = ShapeType::Line;
     this->fill = fill;
     this->stroke = stroke;
     this->strokeWidth = strokeWidth;
     this->initalCoords = {x, y};
     setId(generateRandomId());
-    print();
-    setBoundingBox();
 }
 
 void Line::setShapeTransform()
 {
-    setX1(getGlobalX(x1));
+    setX1(getGlobalX(x1)); // update coordinates according to the transform
     setY1(getGlobalY(y1));
     setX2(getGlobalX(x2));
     setY2(getGlobalY(y2));
-
-    parsedTransform->reset();
+    parsedTransform->reset(); //reset transform as now the coordinates are updated according to the transform
 }
 
 bool Line::setPropValuePair(std::string propName, std::string propValue)
@@ -55,24 +53,14 @@ bool Line::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void Line::print() const
-{
-    GraphicsObject::print() ;
-    std::cout << "x1: " << x1 << ", y1: " << y1 << ", x2: " << x2 << ", y2: " << y2 << std::endl;
-}
-
 std::string Line::getPersonalXML() const
 {
     std::ostringstream buff;
-    buff << "line x1=\"" << x1 << "\" y1=\"" << y1 << "\" x2=\"" << x2 << "\" y2=\"" << y2 << "\"";
+    buff << getShapeTag(shapeType) << " x1=\"" << x1 << "\" y1=\"" << y1 << "\" x2=\"" << x2 << "\" y2=\"" << y2 << "\"";
     return buff.str();
 }
 
-void Line::drawShape(QPainter &painter)
-{
-    qDebug() << "Drawing line from (" << (double)x1 << ", " << (double)y1 << ") to (" << (double)x2 << ", " << (double)y2 << ")";
-    painter.drawLine(x1, y1, x2, y2);
-}
+void Line::drawShape(QPainter &painter) { painter.drawLine(x1, y1, x2, y2); }
 
 void Line::setBoundingBox()
 {
@@ -85,21 +73,15 @@ bool Line::underMouse(int x, int y)
     ld num = abs((x2 - x1) * (y1 - y) - (x1 - x) * (y2 - y1));
     ld den = std::sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
     ld distFromLine = num / den;
-
     // find coords of perepneciular to the line
     ld xp = x1 + ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / (pow(x2 - x1, 2) + pow(y2 - y1, 2)) * (x2 - x1);
     ld yp = y1 + ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / (pow(x2 - x1, 2) + pow(y2 - y1, 2)) * (y2 - y1);
-
     ld distFrom1 = std::sqrt(pow(xp - x1, 2) + pow(yp - y1, 2));
     ld distFrom2 = std::sqrt(pow(xp - x2, 2) + pow(yp - y2, 2));
     // abv two ka sum shd be equal to line lengthelse perpenciudlar shd lie on the line segment
-
-    std::cout << "Line length: " << den << ", distFromLine: " << distFromLine << ", distFrom1: " << distFrom1 << ", distFrom2: " << distFrom2 << std::endl;
-
-    if (distFrom1 + distFrom2 > den + selectTolerance)
+    if (distFrom1 + distFrom2 > den + SELECT_TOLERANCE)
         return false;
-
-    return (distFromLine <= selectTolerance + strokeWidth / 2);
+    return (distFromLine <= SELECT_TOLERANCE + strokeWidth / 2);
 }
 
 void Line::creatingObject(int x, int y)
@@ -108,7 +90,6 @@ void Line::creatingObject(int x, int y)
     this->y1 = initalCoords.second;
     this->x2 = x;
     this->y2 = y;
-    setBoundingBox();
 }
 
 void Line::setX1(ld x1) { this->x1 = x1; }

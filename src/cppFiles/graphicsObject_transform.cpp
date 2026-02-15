@@ -3,19 +3,19 @@
 #include "boundingBox.h"
 #include "heheTransform.h"
 
-//move object by dragging the mouse
+// move object by dragging the mouse
 void GraphicsObject::moveObject(int x, int y)
 {
     parsedTransform->moveTranslate(x, y);
 }
 
-//intialize the mouse coordinates for scaling
+// intialize the mouse coordinates for scaling
 void GraphicsObject::startScaling(int x, int y)
 {
     scalingMouseCoord = std::make_pair(x, y);
 }
 
-//scale object based on change in mouse coordinates and the inital mouse coordinates
+// scale object based on change in mouse coordinates and the inital mouse coordinates
 void GraphicsObject::scaleObject(int x, int y)
 {
     ld dx = x - scalingMouseCoord.first;
@@ -40,26 +40,26 @@ void GraphicsObject::scaleObject(int x, int y)
     parsedTransform->moveScale(scaleX, scaleY);
 }
 
-//convert mouse coordinates to local coordinates by applying inverse of the transformations to the mouse coordinates
+// convert mouse coordinates to local coordinates by applying inverse of the transformations to the mouse coordinates
 void GraphicsObject::getLocalMouse(int &x, int &y)
 {
     x = (x - parsedTransform->translate.x) / parsedTransform->scale.x;
     y = (y - parsedTransform->translate.y) / parsedTransform->scale.y;
 }
 
-//check if mouse is over the shape -- override in each shape class
+// check if mouse is over the shape -- override in each shape class
 bool GraphicsObject::underMouse(int x, int y) { return false; }
 
-//get global coordinates by applying transformations to local coordinates
-ld GraphicsObject::getGlobalX(ld x) { return x * parsedTransform->scale.x + parsedTransform->translate.x; }
-ld GraphicsObject::getGlobalY(ld y) { return y * parsedTransform->scale.y + parsedTransform->translate.y; }
-ld GraphicsObject::getGlobalLenX(ld x) { return x * parsedTransform->scale.x; }
-ld GraphicsObject::getGlobalLenY(ld y) { return y * parsedTransform->scale.y; }
+// get global coordinates by applying transformations to local coordinates
+ld GraphicsObject::getGlobalX(ld x) const { return x * parsedTransform->scale.x + parsedTransform->translate.x; }
+ld GraphicsObject::getGlobalY(ld y) const { return y * parsedTransform->scale.y + parsedTransform->translate.y; }
+ld GraphicsObject::getGlobalLenX(ld x) const { return x * parsedTransform->scale.x; }
+ld GraphicsObject::getGlobalLenY(ld y) const { return y * parsedTransform->scale.y; }
 
-//creating object by dragging the mouse -- override in each shape class
+// creating object by dragging the mouse -- override in each shape class
 void GraphicsObject::creatingObject(int x, int y) {}
 
-//check if mouse is over bounding box
+// check if mouse is over bounding box
 bool GraphicsObject::boundingBoxUnderMouse(int x, int y)
 {
     getLocalMouse(x, y);

@@ -93,6 +93,9 @@
 - The transform file deals only with the custom Transform Struct i.e. all the functions in that file edit only the transfomr struct of the object
 - the renderer functions are responsible for parsing that transform and applying them to the corresponiding coordinates of the shape for rendering and also update the bounding box and render it
 - Thus, the Transform struct acts as a mode of communication between the transform and the renderer functions
+- the transform functions just update the parsedTransforms -- the renderer when called updates the coordinates of the shape and calls the update on bounding box as now it needs to render and must have the correct values
+- the transform functions dont affect the bounding box since the bounding box need not have the correct coordinates if it isnt being redered at the moment
+- the bbox doesnt store any reference to the main shape and is always updated by the shape at render time so one might think that just have one bbox in the canvas and every shape resuses it but the current method helps to increase the scope of the objet when we move on to multiple selections at the same time, which wud need each shape having its own bbox
 
 ## Circle
 - Circle class inherits from GraphicsObject and implements the specific attributes and methods for a circle shape, such as radius, center coordinates, and rendering logic.
@@ -101,6 +104,11 @@
 - circle scale is little specail: it doesnt track delta x of mouse pos and scale accordingly as we need to maintina 1:1 ratio and a (1,0) move followed by (0,1) move should result in 1pixel increase by first and no increase by second move but if we track delta than we wud change by 1px in both moves and thus the acnhor point could not be tracked easily by mouse
 - The circle class underMOuse is also special as it takes in the case when the fill is none and thus allow selection only by clicnking the stroke and not the interior
 
+## Line
+- Line class inherits from GraphicsObject and implements the specific attributes and methods for a line shape, such as start and end coordinates, and rendering logic.
+- The Line class also implements the parsing logic to initialize its attributes from the SVG file and the serialization logic to convert its attributes back to SVG format for saving.
+- The Line class also handles the application of transformations to its attributes for rendering and updating the bounding box accordingly.
+- it uses geometry and the logic of distance from point to line segment to check if its under mouse for selection : allows some tolerance as set in the graphics object class for easier selection
 
 
 

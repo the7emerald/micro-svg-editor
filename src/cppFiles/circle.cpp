@@ -21,7 +21,6 @@ Circle::Circle(ld x, ld y, int layer, ld r, std::string fill, std::string stroke
     this->strokeWidth = strokeWidth;
     this->initalCoords = {x, y}; // the intial coordinates from where we start creating th eobject
     setId(generateRandomId());
-    setBoundingBox();
 }
 
 // custom variables of circle tag
@@ -77,7 +76,7 @@ void Circle::scaleObject(int x, int y)
     this->y = initalCoords.second + maxDist / 2 * (y / abs(y)); // directions of delx and dely wud be same as direction of move of (x,y)
     x *= anchorPoint.scaleX;                                    // multiply with anchor scales to interpret reducing or increasing size
     y *= anchorPoint.scaleY;
-    this->r = scalingRadius + maxDist / 2 * abs(x) / x; // update radius accordingly
+    this->r = abs(scalingRadius + maxDist / 2 * abs(x) / x); // update radius accordingly
 }
 
 // update the bounding box to circle attribute
@@ -94,7 +93,7 @@ bool Circle::underMouse(int x, int y)
     ld dy = y - this->y;
     ld dist = dx * dx + dy * dy; // circle equation: x^2 + y^2 = r^2
     if (fill == "none")          // allow clicking only on the stroke of the circle if fill is none
-        return ((((r - selectTolerance) * (r - selectTolerance)) <= dist) && (dist <= (r + strokeWidth + selectTolerance) * (r + strokeWidth + selectTolerance)));
+        return ((((r - SELECT_TOLERANCE) * (r - SELECT_TOLERANCE)) <= dist) && (dist <= (r + strokeWidth + SELECT_TOLERANCE) * (r + strokeWidth + SELECT_TOLERANCE)));
     return ((dx * dx + dy * dy) <= (r + strokeWidth) * (r + strokeWidth)); // else allow clicking anywhere on or in the circle
 }
 
@@ -107,7 +106,6 @@ void Circle::creatingObject(int x, int y)
     this->x = initalCoords.first + maxDist / 2 * (abs(dx) / dx);
     this->y = initalCoords.second + maxDist / 2 * (abs(dy) / dy);
     this->r = maxDist / 2;
-    setBoundingBox(); // update the bounding box according to the new coordinates and radius
 }
 
 void Circle::setRadius(ld r) { this->r = r; }
