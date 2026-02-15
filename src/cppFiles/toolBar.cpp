@@ -46,19 +46,19 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
 
     // connect each shape creatiion button to the drawingarea
     connect(circleButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Circle); });
+            {if (isValidCanvas()) this->drawingArea->updateCreatingShape(ShapeType::Circle); });
     connect(rectButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Rect); });
+            {if (isValidCanvas()) this->drawingArea->updateCreatingShape(ShapeType::Rect); });
     connect(roundedRectButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::RoundedRect); });
+            {if (isValidCanvas()) this->drawingArea->updateCreatingShape(ShapeType::RoundedRect); });
     connect(lineButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Line); });
+            {if (isValidCanvas()) this->drawingArea->updateCreatingShape(ShapeType::Line); });
     connect(textButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Text); });
+            {if (isValidCanvas()) this->drawingArea->updateCreatingShape(ShapeType::Text); });
     connect(polylineButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Polyline); });
+            {if (isValidCanvas()) this->drawingArea->updateCreatingShape(ShapeType::Polyline); });
     connect(polygonButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Polygon); });
+            {if (isValidCanvas()) this->drawingArea->updateCreatingShape(ShapeType::Polygon); });
 }
 //TODO: deselect the shape when a shape edit is clicked
 // toggle the enabled state of shape creation buttons based on whether a canvas is open or not

@@ -44,6 +44,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent)
     connect(cutShortcut, &QShortcut::activated, drawingArea, &DrawingArea::cutObject);
     connect(copyShortcut, &QShortcut::activated, drawingArea, &DrawingArea::copyObject);
     connect(pasteShortcut, &QShortcut::activated, drawingArea, &DrawingArea::pasteObject);
+    //connect drawing canvas events
+    connect(drawingArea, &DrawingArea::shapeSelected, this, &MainWindow::toggleShapeEditTools);
 }
 
 void MainWindow::toggleShapeEditTools(bool toggle) { toolBar->toggleShapeEditTools(toggle); }

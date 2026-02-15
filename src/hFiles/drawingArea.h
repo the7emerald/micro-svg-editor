@@ -7,7 +7,7 @@
 
 #include "graphicsObject.h"
 #include "boundingBox.h"
-#include "changeStack.h"
+#include "changesStack.h"
 #include "clipboard.h"
 #include "shapeEnums.h"
 
@@ -23,44 +23,49 @@ enum class CurrentAction
 
 class DrawingArea : public QWidget
 {
+    Q_OBJECT
 private:
     std::pair<double, double> size;
     const std::pair<double, double> NEW_SIZE = {1500, 1000};
-    void selectWidget(int x, int y);
-    void undoRedoChanges(std::tuple < int, std::string, ChangeType,ShapeType> change);
     int selectedIndex = -1;
     bool isMouseDown = false;
     std::pair<int, int> mouseStartCoord;
     ShapeType creatingShapeEnum = ShapeType::Unknown;
-    std::string before="";
+    std::string before = "";
     ChangesStack changesStack;
-    MainWindow* mainWindow;
     std::unique_ptr<ClipBoard> clipBoard;
     CurrentAction currentAction = CurrentAction::None;
 
+    void selectWidget(int x, int y);
+    void undoRedoChanges(std::tuple<int, std::string, ChangeType, ShapeType> change);
+
 public:
     std::vector<std::unique_ptr<GraphicsObject>> objects;
+
+    DrawingArea(QWidget *parent);
     bool isValidSelection();
-    DrawingArea(MainWindow* mainWindow);
     void deselect();
     void newCanvas();
     void updateFilePath(std::string file);
     std::string getXML();
+    void updateCreatingShape(ShapeType shape);
+    // setters
     void updateFill(std::string fill);
-    std::string getSelectedFill();
     void updateStroke(std::string stroke);
     void updateStrokeWidth(double strokeWidth);
     void updateFontSize(double fontSize);
     void updateText(std::string text);
     void updateRx(double rx);
     void updateRy(double ry);
+    // getters
+    std::string getSelectedFill();
     std::string getSelectedStroke();
     double getSelectedStrokeWidth();
     double getSelectedFontSize();
     std::string getSelectedText();
     double getSelectedRx();
     double getSelectedRy();
-   void createShape(ShapeType shape);
+    // undo and clip
     void undo();
     void redo();
     void cutObject();
@@ -69,10 +74,14 @@ public:
 
 protected:
     void paintEvent(QPaintEvent *) override;
+    // interactions
+    void createShape(int x, int y);
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
-    void createShape(int x,int y);
+
+signals:
+    void shapeSelected(bool selected);
 };
 
 #endif

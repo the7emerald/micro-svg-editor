@@ -39,7 +39,6 @@ protected:
 public:
     MainWindow(QWidget *parent);
     ~MainWindow() = default;
-    void toggleShapeEditTools(bool toggle);
 
 private:
     void saveXMlToSVGFile(std::string xml, std::string filePath);
@@ -50,6 +49,8 @@ private slots:
     void saveFile();
     void saveFileAs();
     void newFile();
+public slots:
+    void toggleShapeEditTools(bool toggle);
 };
 
 #endif
