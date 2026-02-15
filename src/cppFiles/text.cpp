@@ -1,17 +1,17 @@
 #include "text.h"
-#include "parser.h"
+
+#include <sstream>
+
+#include <QPainterPath>
+
+#include "helperFunctions.h"
 #include "boundingBox.h"
 #include "shapeEnums.h"
 
-#include <iostream>
-#include <sstream>
-#include <QDebug>
-#include <QPainterPath>
-
 Text::Text(std::string xml, std::string textData, int layer)
 {
-    setText(textData);
-    init(xml, layer,ShapeType::Text);
+    setText(textData);                 // set text data
+    init(xml, layer, ShapeType::Text); // initalize the rest of the properties using the xml
 }
 
 Text::Text(ld x, ld y, int layer, std::string textData, ld fontSize, std::string fill, std::string stroke, ld strokeWidth)
@@ -19,27 +19,26 @@ Text::Text(ld x, ld y, int layer, std::string textData, ld fontSize, std::string
     this->x = x;
     this->y = y;
     this->layer = layer;
+    this->shapeType = ShapeType::Text;
     setText(textData);
     this->fill = fill;
     this->stroke = stroke;
     this->strokeWidth = strokeWidth;
     this->fontSize = fontSize;
     setId(generateRandomId());
-    print();
-    setBoundingBox();
 }
 
-void Text::undoRedo(std::string xml)
+void Text::undoRedo(std::string xml) // override undo redo as we also need to set the text data
 {
     std::stringstream buff(xml);
     std::string tag, textData;
     std::getline(buff, tag, '>');
     std::getline(buff, textData, '<');
     setText(textData);
-    init(xml, layer,ShapeType::Text);
+    init(xml, layer, ShapeType::Text);
 }
 
-bool Text::setPropValuePair(std::string propName, std::string propValue)
+bool Text::setPropValuePair(std::string propName, std::string propValue) // get svg attributes
 {
     if (propName == "font-size")
         this->setFontSize(std::stold(propValue));
@@ -52,24 +51,14 @@ bool Text::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void Text::print() const
-{
-    GraphicsObject::print();
-    std::cout << "Font size: " << fontSize << std::endl;
-}
-
 void Text::drawShape(QPainter &painter)
 {
-    QFont font = QFont(DEFAULT_FONT.c_str());
-    font.setPixelSize(fontSize * CORRECTION_FACTOR);
+    QFont font = QFont(DEFAULT_FONT.c_str());        // font style is fixed
+    font.setPixelSize(fontSize * CORRECTION_FACTOR); // Qt and svg have different mesasurmeent units and need some approx correction factor
     painter.setFont(font);
-    QPainterPath path;
+    QPainterPath path;                                // render using the path object as the drawText doesnt allow text fill
     path.addText(x, y, painter.font(), getQString()); // to correctly use the fill prop-- else it just goes solid
-    qDebug() << "Drawing text at (" << (double)x << ", " << (double)y << ") with size " << (double)fontSize;
     painter.drawPath(path);
-    textBoundingBox = path.boundingRect();
-    double pad = strokeWidth / 2.0;
-    textBoundingBox.adjust(-pad, -pad, pad, pad);
 }
 
 void Text::setBoundingBox()
@@ -78,9 +67,9 @@ void Text::setBoundingBox()
     QFont font = QFont(DEFAULT_FONT.c_str());
     font.setPixelSize(fontSize * CORRECTION_FACTOR);
     path.addText(x, y, font, getQString());
-    textBoundingBox = path.boundingRect();
+    textBoundingBox = path.boundingRect(); // use the bounding box of the path to set the text bounding box as from maths it is tedious
     double pad = strokeWidth / 2.0;
-    textBoundingBox.adjust(-pad, -pad, pad, pad);
+    textBoundingBox.adjust(-pad, -pad, pad, pad); // take into account the stroke width for the bounding box
     boundingBox->update(std::pair<ld, ld>(textBoundingBox.x(), textBoundingBox.y()), std::pair<ld, ld>(textBoundingBox.x() + textBoundingBox.width(), textBoundingBox.y() + textBoundingBox.height()));
 }
 
@@ -90,34 +79,46 @@ bool Text::underMouse(int x, int y)
     return textBoundingBox.contains(x, y);
 }
 
-QString Text::getQString()
+QString Text::getQString() const
 {
     QString qs = QString::fromUtf8(text.c_str());
-    qs.replace("&lt;", "<");
+    qs.replace("&lt;", "<"); // connversions used by svg to render
     qs.replace("&gt;", ">");
     return qs;
 }
 
-std::string Text::getXML() const
+std::string Text::getSVGCompatibleText(std::string text) const // replace  < by &lt; and > by &gt;
+{
+    long pos = 0;
+    while ((pos = text.find("<", pos)) != std::string::npos)
+    {
+        text.replace(pos, 1, "&lt;");
+        pos += 4;
+    }
+    pos = 0;
+    while ((pos = text.find(">", pos)) != std::string::npos)
+    {
+        text.replace(pos, 1, "&gt;");
+        pos += 4;
+    }
+    return text;
+}
+
+std::string Text::getXML() const // ovveride whole XML function as it is not general </> tag but a  <> text </> tag
 {
     std::ostringstream xmlBuff;
-    xmlBuff << "<text id=\"" << id << "\" x=\"" << x << "\" y=\"" << y << "\" font-size=\"" << fontSize << "\" ";
+    xmlBuff << "<" << getShapeTag(shapeType) << " id=\"" << id << "\" x=\"" << x << "\" y=\"" << y << "\" font-size=\"" << fontSize << "\" ";
     xmlBuff << getStyleXML() << " ";
     xmlBuff << getTransformXML() << " >" << text << "</text>";
     return xmlBuff.str();
 }
 
-void Text::setFontSize(long double size)
-{
-    fontSize = size;
-    setBoundingBox();
-}
+void Text::setFontSize(long double size) { fontSize = size; }
 void Text::setText(std::string text)
 {
-    removeEndline(text);
-    this->text = text;
-    setBoundingBox();
+    removeEndline(text); // svg does that too i.e. ignore whitespaces
+    this->text = getSVGCompatibleText(text);
 }
 
-ld Text::getFontSize() { return fontSize; }
-std::string Text::getText() { return text; }
+ld Text::getFontSize() const { return fontSize; }
+std::string Text::getText() const { return text; }

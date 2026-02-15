@@ -141,7 +141,12 @@
 - the rect class also handles the case of rounded rects by taking in the corner radius attribute and applying it during rendering and also during parsing and serialization
 - uses pure maths to detect underMouse condition
 
-
+## Text
+- Text class inherits from GraphicsObject and implements the specific attributes and methods for a text shape, such as text content, font size, and rendering logic.
+- The Text class also implements the parsing logic to initialize its attributes from the SVG file and the serialization logic to convert its attributes back to SVG format for saving.
+- The Text class uses Qt boudning box function to get bbox else we need to deal with glyph and stuff if using pure maths
+- uses a default font style
+- text parsing allows the use of &gt; and &lt; for > and < just like svg does 
 
 ## Google style guide
 - Include headers in the following order: Related header, C system headers, C++ standard library headers, other libraries' headers, your project's headers. Separate each non-empty group with one blank line.
