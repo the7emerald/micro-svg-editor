@@ -45,3 +45,4 @@ std::string GraphicsObject::getFill() const { return fill; }
 std::string GraphicsObject::getStroke() const { return stroke; }
 double GraphicsObject::getStrokeWidth() const { return strokeWidth; }
 int GraphicsObject::getLayer() const { return layer; }
+ShapeType GraphicsObject::getShapeType() const { return shapeType; }

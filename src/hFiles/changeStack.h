@@ -4,6 +4,13 @@
 #include <stack>
 #include <string>
 
+enum class ChangeType
+{
+    Create,
+    Delete,
+    Edit
+};
+
 struct Change
 {
     std::string before, after;

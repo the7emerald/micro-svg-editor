@@ -1,22 +1,17 @@
+#include "drawingArea.h"
+
 #include <iostream>
 #include <sstream>
 #include <algorithm>
+
 #include <QColor>
 #include <QPainter>
 #include <QWidget>
-#include <QApplication>
 #include <QDebug>
-#include <QVBoxLayout>
-#include <QHBoxLayout>
-#include <QPushButton>
-#include <QMainWindow>
-#include <QGridLayout>
-#include <QFileDialog>
 
 #include "graphicsObject.h"
 #include "clipboard.h"
 #include "boundingBox.h"
-#include "drawingArea.h"
 #include "parser.h"
 #include "circle.h"
 #include "rect.h"
@@ -27,58 +22,56 @@
 #include "changeStack.h"
 #include "mainWindow.h"
 
-DrawingArea::DrawingArea(MainWindow *mw)
+DrawingArea::DrawingArea(MainWindow *mw) // constructor
 {
     mainWindow = mw;
-    clipBoard = new ClipBoard();
-    this->hide();
+    clipBoard = std::make_unique<ClipBoard>();
     changesStack.clearStacks();
+    this->hide();
     repaint();
 }
 
-void DrawingArea::newCanvas()
+void DrawingArea::newCanvas() // create a new canvas with NEW_SIZE dimensions
 {
     objects.clear();
-    selectedIndex = -1;
+    deselect();
     size = NEW_SIZE;
     this->setFixedSize(size.first, size.second);
-    this->show();
     changesStack.clearStacks();
+    this->show();
     repaint();
 }
 
-void DrawingArea::deselect()
+void DrawingArea::deselect() // deselct everything on the canvas
 {
     selectedIndex = -1;
-    isCreating = false;
     isMouseDown = false;
-    isScaling = false;
-    creatingShape = "";
+    creatingShapeEnum = ShapeType::Unknown;
+    currentAction = CurrentAction::None;
     mainWindow->toggleShapeEditTools(false);
     repaint();
 }
 
-void DrawingArea::updateFilePath(std::string file)
+void DrawingArea::updateFilePath(std::string file) // update the canvas with the file at the given path
 {
     objects.clear();
-    selectedIndex = -1;
+    deselect();
     if (file.empty())
     {
         this->hide();
         return;
     }
-    objects = parseSVG(file, size);            // get the circle objects
+    objects = parseSVG(file, size);              // get the circle objects
     this->setFixedSize(size.first, size.second); // give the drawing area some size
-    this->show();
     changesStack.clearStacks();
+    this->show();
     repaint();
 }
 
-void DrawingArea::paintEvent(QPaintEvent *)
+void DrawingArea::paintEvent(QPaintEvent *) // render the canvas
 {
     QPainter painter(this);                        // initalize the painter
     painter.setRenderHint(QPainter::Antialiasing); // antialiasing leads to smoother curves
-
     for (auto &obj : objects)
     {
         obj->draw(painter);
@@ -91,31 +84,33 @@ void DrawingArea::mousePressEvent(QMouseEvent *event)
 {
     if (event->button() == Qt::LeftButton) // if left mouse click
     {
+        // get mouse coords
         int x = event->pos().x();
         int y = event->pos().y();
         qDebug() << "Canvas clicked at:" << x << "," << y;
-        if (creatingShape == "text")
+        if (creatingShapeEnum == ShapeType::Text) // create a text object
         {
             objects.push_back(std::make_unique<Text>(x, y, objects.size()));
             selectedIndex = objects.size() - 1;
+            mainWindow->toggleShapeEditTools(true);
             repaint();
             before = "!text!";
-            mainWindow->toggleShapeEditTools(true);
+            isMouseDown = true;
             return;
         }
-        if (creatingShape != "")
+        if (creatingShapeEnum != ShapeType::Unknown) // create the shape if create mode
             createShape(x, y);
         else
-            selectWidget(x, y);
+            selectWidget(x, y); // see which widget got clicked
         isMouseDown = true;
-        mouseStartCoord = {x, y};
-        if (isValidSelection())
+        mouseStartCoord = {x, y}; // record the mouse coords
+        if (isValidSelection())   // if something got selected
         {
-            if (!isCreating)
+            if (currentAction != CurrentAction::Creating) // if not creating than record the before state for undo redo
                 before = (objects[selectedIndex])->getXML();
             else
-                before = "!" + creatingShape + "!";
-            mainWindow->toggleShapeEditTools(true);
+                before = "!" + getShape(creatingShapeEnum) + "!";
+            mainWindow->toggleShapeEditTools(true); // enable the shape edit tools in the main window
         }
     }
 }
@@ -124,57 +119,41 @@ void DrawingArea::mouseMoveEvent(QMouseEvent *event)
 {
     if (isMouseDown)
     {
+        // get mouse coords
         int x = event->pos().x();
         int y = event->pos().y();
-        if (isCreating)
+        if (currentAction == CurrentAction::Creating && creatingShapeEnum == ShapeType::Text)
+            return;
+        if (currentAction == CurrentAction::Creating) // if we are creating then call create function
         {
             objects[selectedIndex]->creatingObject(x, y);
             repaint();
         }
-        else if (isValidSelection() && !isScaling)
+        else if (isValidSelection() && currentAction == CurrentAction::Moving) // if valid selection and we moving
         {
-            objects[selectedIndex]->moveObject(-mouseStartCoord.first + x, -mouseStartCoord.second + y);
-            mouseStartCoord = {x, y};
+            objects[selectedIndex]->moveObject(-mouseStartCoord.first + x, -mouseStartCoord.second + y); // give the delta to the move function
+            mouseStartCoord = {x, y};                                                                    // update mouse coords
             repaint();
         }
-        else if (isValidSelection() && isScaling)
+        else if (isValidSelection() && currentAction == CurrentAction::Scaling) // if valid selection and we are scaling
         {
-            objects[selectedIndex]->scaleObject(x, y);
-            mouseStartCoord = {x, y};
+            objects[selectedIndex]->scaleObject(x, y); // send the current coords to the scale function
+            mouseStartCoord = {x, y};                  // record mouse coords
             repaint();
         }
-        qDebug() << "Mouse moved at:" << x << "," << y;
     }
 }
 
 void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
 {
-    if (event->button() == Qt::LeftButton && isMouseDown)
+    if (event->button() == Qt::LeftButton && isMouseDown) // on mouse release if left button and mouse was down before
     {
         isMouseDown = false;
-        isScaling = false;
-        isCreating = false;
-        creatingShape = "";
-        if (isValidSelection())
+        currentAction = CurrentAction::None;
+        creatingShapeEnum = ShapeType::Unknown;
+        if (isValidSelection()) // if we had something selected then record the after state and add the change to the stack for undo redo
         {
             std::string after = (objects[selectedIndex])->getXML();
-            std::cout << after << std::endl;
-            std::cout << "adding change with :" << before << " and " << after << std::endl;
-            changesStack.addChange(before, after, selectedIndex);
-            before = "";
-        }
-    }
-    else if (event->button() == Qt::LeftButton && before == "!text!")
-    {
-        isMouseDown = false;
-        isScaling = false;
-        isCreating = false;
-        creatingShape = "";
-        if (isValidSelection())
-        {
-            std::string after = (objects[selectedIndex])->getXML();
-            std::cout << after << std::endl;
-            std::cout << "adding change with :" << before << " and " << after << std::endl;
             changesStack.addChange(before, after, selectedIndex);
             before = "";
         }
@@ -183,46 +162,46 @@ void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
 
 void DrawingArea::createShape(int x, int y)
 {
-    if (creatingShape == "circle")
+    if (creatingShapeEnum == ShapeType::Circle)
     {
         objects.push_back(std::make_unique<Circle>(x, y, objects.size()));
         selectedIndex = objects.size() - 1;
-        isCreating = true;
+        currentAction = CurrentAction::Creating;
         repaint();
     }
-    else if (creatingShape == "rect")
+    else if (creatingShapeEnum == ShapeType::Rect)
     {
         objects.push_back(std::make_unique<Rect>(x, y, objects.size()));
         selectedIndex = objects.size() - 1;
-        isCreating = true;
+        currentAction = CurrentAction::Creating;
         repaint();
     }
-    else if (creatingShape == "rrect")
+    else if (creatingShapeEnum == ShapeType::RoundedRect)
     {
         objects.push_back(std::make_unique<Rect>(x, y, objects.size(), 0, 0, 50, 50));
         selectedIndex = objects.size() - 1;
-        isCreating = true;
+        currentAction = CurrentAction::Creating;
         repaint();
     }
-    else if (creatingShape == "line")
+    else if (creatingShapeEnum == ShapeType::Line)
     {
         objects.push_back(std::make_unique<Line>(x, y, objects.size()));
         selectedIndex = objects.size() - 1;
-        isCreating = true;
+        currentAction = CurrentAction::Creating;
         repaint();
     }
-    else if (creatingShape == "polyline")
+    else if (creatingShapeEnum == ShapeType::Polyline)
     {
         objects.push_back(std::make_unique<Polyline>(x, y, objects.size()));
         selectedIndex = objects.size() - 1;
-        isCreating = true;
+        currentAction = CurrentAction::Creating;
         repaint();
     }
-    else if (creatingShape == "polygon")
+    else if (creatingShapeEnum == ShapeType::Polygon)
     {
         objects.push_back(std::make_unique<Polygon>(x, y, objects.size()));
         selectedIndex = objects.size() - 1;
-        isCreating = true;
+        currentAction = CurrentAction::Creating;
         repaint();
     }
 }
@@ -310,26 +289,28 @@ bool DrawingArea::isValidSelection()
 
 void DrawingArea::selectWidget(int x, int y)
 {
-    if (isValidSelection())
+    if (isValidSelection()) //if already something selected then check for bbox hits
     {
-        if (objects[selectedIndex]->boundingBoxUnderMouse(x, y))
+        if (objects[selectedIndex]->boundingBoxUnderMouse(x, y)) //bbox hit
         {
-            isScaling = true;
-            objects[selectedIndex]->startScaling(x, y);
+            currentAction=CurrentAction::Scaling; //start scaling
+            objects[selectedIndex]->prepareForScaling(x, y); //call the function to prepare for scaling
             return;
         }
     }
+    // not valid selection or bbox hits -- check for different shape seeclions
     for (int i = objects.size() - 1; i >= 0; i--)
     {
-        if (objects[i]->underMouse(x, y))
+        if (objects[i]->underMouse(x, y)) //shape got hit
         {
             std::cout << "selected object has id: " << objects[i]->getId() << std::endl;
             selectedIndex = i;
+            currentAction = CurrentAction::Moving; //start moving
             repaint();
             return;
         }
     }
-    deselect();
+    deselect(); //nothing got hit -- deselect
     repaint();
 }
 
@@ -392,9 +373,10 @@ void DrawingArea::updateFontSize(double fontSize)
 {
     if (isValidSelection())
     {
-        if (Text *myText = dynamic_cast<Text *>(objects[selectedIndex].get()))
+        if (objects[selectedIndex]->getShapeType() == ShapeType::Text)
         {
             before = (objects[selectedIndex])->getXML();
+            Text *myText = dynamic_cast<Text *>(objects[selectedIndex].get());
             myText->setFontSize(fontSize);
             changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
             repaint();
@@ -406,9 +388,10 @@ void DrawingArea::updateText(std::string text)
 {
     if (isValidSelection())
     {
-        if (Text *myText = dynamic_cast<Text *>(objects[selectedIndex].get()))
+        if (objects[selectedIndex]->getShapeType() == ShapeType::Text)
         {
             before = (objects[selectedIndex])->getXML();
+            Text *myText = dynamic_cast<Text *>(objects[selectedIndex].get());
             myText->setText(text);
             changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
             repaint();
@@ -420,9 +403,10 @@ void DrawingArea::updateRx(double rx)
 {
     if (isValidSelection())
     {
-        if (Rect *myRect = dynamic_cast<Rect *>(objects[selectedIndex].get()))
+        if (objects[selectedIndex]->getShapeType() == ShapeType::Rect)
         {
             before = (objects[selectedIndex])->getXML();
+            Rect *myRect = dynamic_cast<Rect *>(objects[selectedIndex].get());
             myRect->setRx(rx);
             changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
             repaint();
@@ -434,9 +418,10 @@ void DrawingArea::updateRy(double ry)
 {
     if (isValidSelection())
     {
-        if (Rect *myRect = dynamic_cast<Rect *>(objects[selectedIndex].get()))
+        if (objects[selectedIndex]->getShapeType() == ShapeType::Rect)
         {
             before = (objects[selectedIndex])->getXML();
+            Rect *myRect = dynamic_cast<Rect *>(objects[selectedIndex].get());
             myRect->setRy(ry);
             changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
             repaint();
@@ -504,37 +489,37 @@ double DrawingArea::getSelectedRy()
 
 void DrawingArea::createCircle()
 {
-    creatingShape = "circle";
+   creatingShapeEnum = ShapeType::Circle;
 }
 
 void DrawingArea::createRect()
 {
-    creatingShape = "rect";
+    creatingShapeEnum = ShapeType::Rect;
 }
 
 void DrawingArea::createRoundedRect()
 {
-    creatingShape = "rrect";
+    creatingShapeEnum = ShapeType::RoundedRect;
 }
 
 void DrawingArea::createLine()
 {
-    creatingShape = "line";
+    creatingShapeEnum = ShapeType::Line;
 }
 
 void DrawingArea::createText()
 {
-    creatingShape = "text";
+    creatingShapeEnum = ShapeType::Text;
 }
 
 void DrawingArea::createPolyline()
 {
-    creatingShape = "polyline";
+    creatingShapeEnum = ShapeType::Polyline;
 }
 
 void DrawingArea::createPolygon()
 {
-    creatingShape = "polygon";
+    creatingShapeEnum = ShapeType::Polygon;
 }
 
 void DrawingArea::copyObject()
@@ -542,7 +527,6 @@ void DrawingArea::copyObject()
     if (isValidSelection())
     {
         clipBoard->copyClip(objects[selectedIndex]->getXML());
-        std::cout << "hehe" << std::endl;
     }
 }
 

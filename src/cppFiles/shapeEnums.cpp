@@ -8,6 +8,8 @@ ShapeType getShapeType(const std::string &shape)
         return ShapeType::Circle;
     if (shape == "rect")
         return ShapeType::Rect;
+    if (shape == "rrect")
+        return ShapeType::RoundedRect;
     if (shape == "path")
         return ShapeType::Path;
     if (shape == "polygon")
@@ -23,12 +25,20 @@ ShapeType getShapeType(const std::string &shape)
     return ShapeType::Unknown;
 }
 
+std::string getShape(const ShapeType &shape){
+    if(shape==ShapeType::RoundedRect)
+        return "rrect";
+    return getShapeTag(shape);
+}
+
 // maps enum values back to strings
 std::string getShapeTag(const ShapeType &shape)
 {
     if (shape == ShapeType::Circle)
         return "circle";
     if (shape == ShapeType::Rect)
+        return "rect";
+    if (shape == ShapeType::RoundedRect)
         return "rect";
     if (shape == ShapeType::Path)
         return "path";

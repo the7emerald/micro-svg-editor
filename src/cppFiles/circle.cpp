@@ -50,9 +50,9 @@ void Circle::drawShape(QPainter &painter)
 }
 
 // special scaling for circle to maintain 1:1 ratio
-void Circle::startScaling(int x, int y)
+void Circle::prepareForScaling(int x, int y)
 {
-    GraphicsObject::startScaling(x, y); // save the intial mouse click coordinates
+    GraphicsObject::prepareForScaling(x, y); // save the intial mouse click coordinates
     mouseStartCreatingCoords = {this->x, this->y};  // intial coords of the circle before scaling starts
     scalingRadius = this->r;
 }

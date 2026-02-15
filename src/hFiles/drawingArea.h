@@ -8,9 +8,19 @@
 #include "graphicsObject.h"
 #include "boundingBox.h"
 #include "changeStack.h"
+#include "clipboard.h"
+#include "shapeEnums.h"
 
 class MainWindow;
-class ClipBoard;
+
+enum class CurrentAction
+{
+    None,
+    Creating,
+    Moving,
+    Scaling
+};
+
 class DrawingArea : public QWidget
 {
 private:
@@ -20,14 +30,16 @@ private:
     void undoRedoChanges(std::tuple < int, std::string, std::string> change);
     int selectedIndex = -1;
     bool isMouseDown = false;
-    bool isScaling = false;
-    bool isCreating = false;
+    // bool isScaling = false;
+    // bool isCreating = false;
     std::pair<int, int> mouseStartCoord;
-    std::string creatingShape = "";
+    // std::string creatingShape = "";
+    ShapeType creatingShapeEnum = ShapeType::Unknown;
     std::string before="";
     ChangesStack changesStack;
     MainWindow* mainWindow;
-    ClipBoard* clipBoard;
+    std::unique_ptr<ClipBoard> clipBoard;
+    CurrentAction currentAction = CurrentAction::None;
 
 public:
     std::vector<std::unique_ptr<GraphicsObject>> objects;

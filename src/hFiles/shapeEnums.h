@@ -7,6 +7,7 @@ enum class ShapeType
 {
     Circle,
     Rect,
+    RoundedRect,
     Path,
     Polygon,
     Text,
@@ -18,5 +19,6 @@ enum class ShapeType
 
 ShapeType getShapeType(const std::string &shape);
 std::string getShapeTag(const ShapeType &shape);
+std::string getShape(const ShapeType &shape);
 
 #endif

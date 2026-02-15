@@ -15,7 +15,7 @@ public:
     Circle(double x, double y, int layer,double r=0, std::string fill = "#ffffff", std::string stroke = "#000000", double strokeWidth = 1);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
-    void startScaling(int x, int y) override;
+    void prepareForScaling(int x, int y) override;
     void scaleObject(int x, int y) override;
     std::string getPersonalXML() const override;
     void drawShape(QPainter &painter) override;

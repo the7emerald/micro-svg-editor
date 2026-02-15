@@ -60,7 +60,7 @@ public:
     // transformations
     void getLocalMouse(int &x, int &y);
     void moveObject(int x, int y);
-    virtual void startScaling(int x, int y);
+    virtual void prepareForScaling(int x, int y);
     virtual void scaleObject(int x, int y);
     virtual void creatingObject(int x, int y);
     virtual bool underMouse(int x, int y);
@@ -82,6 +82,7 @@ public:
     std::string getStroke() const;
     double getStrokeWidth() const;
     int getLayer() const;
+    ShapeType getShapeType() const;
 };
 
 #endif

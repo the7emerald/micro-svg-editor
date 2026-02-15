@@ -26,6 +26,7 @@ void BoundingBox::update(std::pair<double, double> c1, std::pair<double, double>
 
 bool BoundingBox::underMouse(int x, int y, AnchorPoint &anchorPoint)
 {
+    //vector of all handles
     std::vector<AnchorHandle> anchors = {
         {x1, y1, x2, y2, AnchorType::TopLeft},
         {(x1 + x2) / 2, y1, x2, y2, AnchorType::Top},
@@ -38,7 +39,7 @@ bool BoundingBox::underMouse(int x, int y, AnchorPoint &anchorPoint)
 
     for (auto &anchor : anchors)
     {
-        if (checkCircle(x, y, anchor.x, anchor.y))
+        if (checkCircle(x, y, anchor.x, anchor.y)) //check which handle clicked
         {
             anchorPoint.x = anchor.point.x;
             anchorPoint.y = anchor.point.y;
@@ -51,6 +52,7 @@ bool BoundingBox::underMouse(int x, int y, AnchorPoint &anchorPoint)
 
 void BoundingBox::draw(QPainter &painter, const ShapeTransform &transform)
 {
+    //draw the bbox
     painter.setBrush(Qt::NoBrush);
     painter.setPen(pen);
     double _x1 = getGlobalPntX(x1, transform);
@@ -71,6 +73,7 @@ void BoundingBox::draw(QPainter &painter, const ShapeTransform &transform)
 
 bool BoundingBox::checkCircle(int x, int y, int xm, int ym)
 {
+    //cehck if mouse clicking the anchor circle
     double dx = x - xm;
     double dy = y - ym;
     double distance = dx * dx + dy * dy;

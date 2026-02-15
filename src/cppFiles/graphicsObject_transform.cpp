@@ -10,7 +10,7 @@ void GraphicsObject::moveObject(int x, int y)
 }
 
 // intialize the mouse coordinates for scaling
-void GraphicsObject::startScaling(int x, int y)
+void GraphicsObject::prepareForScaling(int x, int y)
 {
     scalingMouseCoord = std::make_pair(x, y);
 }
@@ -20,7 +20,7 @@ void GraphicsObject::scaleObject(int x, int y)
 {
     double dx = x - scalingMouseCoord.first;
     double dy = y - scalingMouseCoord.second;
-    startScaling(x, y);
+    prepareForScaling(x, y);
     x = dx;
     y = dy;
     x *= static_cast<int>(getAnchorSign(anchorPoint.type).scaleX);
