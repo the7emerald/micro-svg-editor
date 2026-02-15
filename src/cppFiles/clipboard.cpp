@@ -1,5 +1,4 @@
 #include "clipboard.h"
-#include <iostream>
 
 ClipBoard::ClipBoard()
 {
@@ -9,14 +8,13 @@ ClipBoard::ClipBoard()
 void ClipBoard::cutClip(std::string xml)
 {
     this->type = ClipType::CUT;
-    this->xml = xml;
+    this->xml = xml; //update the clipboard with the new xml data
 }
 
 void ClipBoard::copyClip(std::string xml)
 {
-    std::cout<<"Copied to clipboard: "<<xml<<std::endl;
     this->type = ClipType::COPY;
-    this->xml = xml;
+    this->xml = xml; //update the clipboard with the new xml data
 }
 
 std::string ClipBoard::pasteClip()
@@ -24,11 +22,11 @@ std::string ClipBoard::pasteClip()
     if(this->type == ClipType::NONE)
         return "";
     else
-        return this->xml;
+        return this->xml;   //return the xml data
 }
 
 void ClipBoard::clearClip()
 {
     this->type = ClipType::NONE;
-    this->xml = "";
+    this->xml = ""; //clear the clipboard data
 }

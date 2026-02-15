@@ -160,6 +160,17 @@
 - acts as medium of communication between transform adn redner functions
 - it is kind of a transformation matrix between the local and global coordingates of a shape
 
+## Clipboard
+- maitnains a string with the xml of the copied object
+- saves the clip as copy/cut/none 
+- gives otpion to retrieve the clipboard content for pasting and also to clear the clipboard when needed
+
+
+
+
+
+
+
 ## Google style guide
 - Include headers in the following order: Related header, C system headers, C++ standard library headers, other libraries' headers, your project's headers. Separate each non-empty group with one blank line.
 
