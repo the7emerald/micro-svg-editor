@@ -1,16 +1,16 @@
 #include "polyline.h"
+
+#include <sstream>
+
+#include <QPainterPath>
+
 #include "boundingBox.h"
 #include "parser.h"
 #include "shapeEnums.h"
 
-#include <iostream>
-#include <sstream>
-#include <QDebug>
-#include <QPainterPath>
-
 Polyline::Polyline(std::string xml, int layer)
 {
-    init(xml, layer,ShapeType::Polyline);
+    init(xml, layer, ShapeType::Polyline);
 }
 
 Polyline::Polyline(ld x, ld y, int layer, std::string fill, std::string stroke, ld strokeWidth)
@@ -21,25 +21,23 @@ Polyline::Polyline(ld x, ld y, int layer, std::string fill, std::string stroke, 
     this->fill = fill;
     this->stroke = stroke;
     this->strokeWidth = strokeWidth;
+    this->shapeType = ShapeType::Polyline;
     this->points.clear();
     this->points.emplace_back(x, y);
     setId(generateRandomId());
-    print();
-    setBoundingBox();
 }
 
-void Polyline::setShapeTransform()
+void Polyline::setShapeTransform() // update the local coords to global
 {
-    for(auto &i : points)
+    for (auto &i : points)
     {
         i.first = getGlobalX(i.first);
         i.second = getGlobalY(i.second);
     }
-
-   parsedTransform->reset();
+    parsedTransform->reset();
 }
 
-void Polyline::creatingObject(int x, int y)
+void Polyline::creatingObject(int x, int y) // track the mouse and record the points at intervals defined by createTolerance
 {
     if (points.empty())
         points.emplace_back(x, y);
@@ -47,15 +45,15 @@ void Polyline::creatingObject(int x, int y)
     {
         ld dx = (points.back().first - x);
         ld dy = (points.back().second - y);
-        if (dx * dx + dy * dy < createTolerance * createTolerance)
+        if (dx * dx + dy * dy < CREATE_TOLERANCE * CREATE_TOLERANCE) // if mouse moved atleast this dostance than record a new point in the drawing
             return;
         points.emplace_back(x, y);
     }
-    setBoundingBox();
 }
 
 bool Polyline::setPropValuePair(std::string propName, std::string propValue)
 {
+    // parse the points attribute into a vector of points
     if (propName != "points")
         return false;
     points.clear();
@@ -65,13 +63,12 @@ bool Polyline::setPropValuePair(std::string propName, std::string propValue)
     char moveType = ' ';
     while (i < propValue.size())
     {
-        while (i < propValue.size() && propValue[i] == ' ') // take care of "M 80" and "M   80"
+        while (i < propValue.size() && propValue[i] == ' ')
             i++;
         start = i;
         while (i < propValue.size() && propValue[i] != ' ' && propValue[i] != ',')
             i++;
         std::string attribute = propValue.substr(start, i - start);
-        std::cout << attribute << std::endl;
         if (cnt == 0)
         {
             points.emplace_back();
@@ -90,16 +87,10 @@ bool Polyline::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void Polyline::print() const
-{
-    GraphicsObject::print();
-    std::cout << "I am a polyline" << std::endl;
-}
-
 std::string Polyline::getPersonalXML() const
 {
     std::ostringstream buff;
-    buff << "polyline points=\"";
+    buff << getShapeTag(shapeType) << " points=\"";
     for (auto &i : points)
     {
         buff << i.first << "," << i.second << " ";
@@ -108,10 +99,8 @@ std::string Polyline::getPersonalXML() const
     return buff.str();
 }
 
-void Polyline::drawShape(QPainter &painter)
+void Polyline::drawShape(QPainter &painter) //draw the polyline
 {
-    // GraphicsObject::draw(painter);
-    qDebug() << "Drawing polyline at";
     QPolygon polyline;
     for (auto &i : points)
     {
@@ -120,7 +109,7 @@ void Polyline::drawShape(QPainter &painter)
     painter.drawPolyline(polyline);
 }
 
-void Polyline::setBoundingBox()
+void Polyline::setBoundingBox() //set bbox using Qt functions
 {
     QPainterPath path;
     QPolygon polyline;
@@ -135,7 +124,7 @@ void Polyline::setBoundingBox()
     boundingBox->update(std::pair<ld, ld>(pathBoundingBox.x(), pathBoundingBox.y()), std::pair<ld, ld>(pathBoundingBox.x() + pathBoundingBox.width(), pathBoundingBox.y() + pathBoundingBox.height()));
 }
 
-bool Polyline::underMouse(int x, int y)
+bool Polyline::underMouse(int x, int y) //check if mouse over the olyline
 {
     getLocalMouse(x, y);
     return pathBoundingBox.contains(x, y);

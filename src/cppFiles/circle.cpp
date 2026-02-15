@@ -19,7 +19,7 @@ Circle::Circle(ld x, ld y, int layer, ld r, std::string fill, std::string stroke
     this->fill = fill;
     this->stroke = stroke;
     this->strokeWidth = strokeWidth;
-    this->initalCoords = {x, y}; // the intial coordinates from where we start creating th eobject
+    this->mouseStartCreatingCoords = {x, y}; // the intial coordinates from where we start creating th eobject
     setId(generateRandomId());
 }
 
@@ -53,7 +53,7 @@ void Circle::drawShape(QPainter &painter)
 void Circle::startScaling(int x, int y)
 {
     GraphicsObject::startScaling(x, y); // save the intial mouse click coordinates
-    initalCoords = {this->x, this->y};  // intial coords of the circle before scaling starts
+    mouseStartCreatingCoords = {this->x, this->y};  // intial coords of the circle before scaling starts
     scalingRadius = this->r;
 }
 
@@ -72,8 +72,8 @@ void Circle::scaleObject(int x, int y)
         y = x * anchorPoint.scaleX * anchorPoint.scaleY; // get the corresponding y according to the anchor directions
     else
         x = y * anchorPoint.scaleX * anchorPoint.scaleY;
-    this->x = initalCoords.first + maxDist / 2 * (x / abs(x));  // update the center according to choosen anchor points
-    this->y = initalCoords.second + maxDist / 2 * (y / abs(y)); // directions of delx and dely wud be same as direction of move of (x,y)
+    this->x = mouseStartCreatingCoords.first + maxDist / 2 * (x / abs(x));  // update the center according to choosen anchor points
+    this->y = mouseStartCreatingCoords.second + maxDist / 2 * (y / abs(y)); // directions of delx and dely wud be same as direction of move of (x,y)
     x *= anchorPoint.scaleX;                                    // multiply with anchor scales to interpret reducing or increasing size
     y *= anchorPoint.scaleY;
     this->r = abs(scalingRadius + maxDist / 2 * abs(x) / x); // update radius accordingly
@@ -100,11 +100,11 @@ bool Circle::underMouse(int x, int y)
 // creating circle
 void Circle::creatingObject(int x, int y)
 {
-    int dx = x - initalCoords.first; // find the delta in the mouse movement
-    int dy = y - initalCoords.second;
+    int dx = x - mouseStartCreatingCoords.first; // find the delta in the mouse movement
+    int dy = y - mouseStartCreatingCoords.second;
     ld maxDist = std::max(abs(dx), abs(dy)); // maintain aspect ratio -- dont allow ellipse
-    this->x = initalCoords.first + maxDist / 2 * (abs(dx) / dx);
-    this->y = initalCoords.second + maxDist / 2 * (abs(dy) / dy);
+    this->x = mouseStartCreatingCoords.first + maxDist / 2 * (abs(dx) / dx);
+    this->y = mouseStartCreatingCoords.second + maxDist / 2 * (abs(dy) / dy);
     this->r = maxDist / 2;
 }
 

@@ -25,7 +25,7 @@ Line::Line(ld x, ld y, int layer, std::string fill, std::string stroke, ld strok
     this->fill = fill;
     this->stroke = stroke;
     this->strokeWidth = strokeWidth;
-    this->initalCoords = {x, y};
+    this->mouseStartCreatingCoords = {x, y};
     setId(generateRandomId());
 }
 
@@ -86,8 +86,8 @@ bool Line::underMouse(int x, int y)
 
 void Line::creatingObject(int x, int y)
 {
-    this->x1 = initalCoords.first;
-    this->y1 = initalCoords.second;
+    this->x1 = mouseStartCreatingCoords.first;
+    this->y1 = mouseStartCreatingCoords.second;
     this->x2 = x;
     this->y2 = y;
 }

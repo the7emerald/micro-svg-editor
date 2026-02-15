@@ -7,7 +7,7 @@ class Circle : public GraphicsObject
 {
 private:
     ld r;
-    std::pair<int,int> initalCoords; //needed for fix aspect ratio scaling
+    std::pair<int,int> mouseStartCreatingCoords;
     ld scalingRadius;
 
 public:

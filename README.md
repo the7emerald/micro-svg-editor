@@ -111,7 +111,35 @@
 - it uses geometry and the logic of distance from point to line segment to check if its under mouse for selection : allows some tolerance as set in the graphics object class for easier selection
 
 
+## Path
+- path is a versatile object and can be used to geerate any shape
+- since it was not explciityl needed byy the assignment i implemented only the M, L, Q and Z commands for now but more can be added to make it more robust
+- i added it so that any path tag can be read from the svg and rendered although there is no option to create a path object from the toolbar
+- also the path relies on Qt for getting the bounding box and uses QTransform for scaling instead of manually editing the coordinates: i left is as of this as it wasnt required in assignmenet
 
+## Polygon
+- Polygon class inherits from GraphicsObject and implements the specific attributes and methods for a polygon shape, such as a list of points, and rendering logic.
+- The Polygon class also implements the parsing logic to initialize its attributes from the SVG file and the serialization logic to convert its attributes back to SVG format for saving.
+- The Polygon class also handles the application of transformations to its attributes for rendering and updating the bounding box accordingly.
+- for polygon, I used raycat to detect mouse inside the poylgon
+- thus, all functions work for any random poylgon like octagon, trapezium, any polygon
+- although the create function allows only a regualar hexagon to be created as stated in the assignmenet
+- the plygon uses min and max coords and thus doesnt take into account the stroke width while creating bbox
+
+## Polyline
+- Polyline class inherits from GraphicsObject and implements the specific attributes and methods for a polyline shape, such as a list of points, and rendering logic.
+- The Polyline class also implements the parsing logic to initialize its attributes from the SVG file and the serialization logic to convert its attributes back to SVG format for saving.
+- The Polyline class also handles the application of transformations to its attributes for rendering and updating the bounding box accordingly.
+- the polyline doesnt support fill as it is just a line and not a closed shape -- if fill is passed in the svg it is ignored and if fill is applied from the toolbar it is also ignored
+- although polyline can be rendered as a path allowing fill but the Qt fill doesnt match with the actual svg fill and thus wud be misleading
+- as the poyline has only stroke and no fill, its importatn to take into account the stroke with and thus we use Qt's .boundingBox option to get the bounding box of the polyline
+
+## Rect
+- Rect class inherits from GraphicsObject and implements the specific attributes and methods for a rectangle shape, such as width, height, corner radius, and rendering logic.
+- The Rect class also implements the parsing logic to initialize its attributes from the SVG file and the serialization logic to convert its attributes back to SVG format for saving.
+- The Rect class also handles the application of transformations to its attributes for rendering and updating the bounding box accordingly.
+- the rect class also handles the case of rounded rects by taking in the corner radius attribute and applying it during rendering and also during parsing and serialization
+- uses pure maths to detect underMouse condition
 
 
 

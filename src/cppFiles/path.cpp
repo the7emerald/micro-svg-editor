@@ -1,30 +1,21 @@
 #include "path.h"
-#include "parser.h"
+
+#include <sstream>
+
+#include <QPainterPath>
+
+#include "helperFunctions.h"
 #include "boundingBox.h"
 #include "shapeEnums.h"
 
-#include <iostream>
-#include <sstream>
-#include <QDebug>
-#include <QPainterPath>
-
-PathMove::PathMove(char type)
-{
-    this->type = type;
-}
-void PathMove::print()
-{
-    std::cout << type << " ";
-    for (auto i : coords)
-        std::cout << i << " ";
-    std::cout << std::endl;
-}
+PathMove::PathMove(char type) { this->type = type; } // initalize pth move with its type
 
 Path::Path(std::string xml, int layer)
 {
     init(xml, layer, ShapeType::Path);
 }
 
+// parse the "d" attribute for the path and store the moves in the moves vector
 bool Path::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName != "d")
@@ -42,7 +33,6 @@ bool Path::setPropValuePair(std::string propName, std::string propValue)
         while (i < propValue.size() && propValue[i] != ' ' && propValue[i] != ',')
             i++;
         std::string attribute = propValue.substr(start, i - start);
-        std::cout << attribute << std::endl;
         if (attribute == "Q")
         {
             moveType = 'Q';
@@ -71,9 +61,8 @@ bool Path::setPropValuePair(std::string propName, std::string propValue)
             }
             moves.back()->coords.push_back(std::stold(attribute));
             cnt++;
-            if (cnt == numAtt.at(moveType))
+            if (cnt == numberOfAttributes.at(moveType))
             {
-                moves.back()->print();
                 moveType = ' ';
                 cnt = 0;
             }
@@ -85,16 +74,10 @@ bool Path::setPropValuePair(std::string propName, std::string propValue)
     return true;
 }
 
-void Path::print() const
-{
-    GraphicsObject::print();
-    std::cout << "I am a path" << std::endl;
-}
-
 std::string Path::getPersonalXML() const
 {
     std::ostringstream buff;
-    buff << "path d=\"";
+    buff << getShapeTag(shapeType) << " d=\"";
     for (auto &i : moves)
     {
         if (i->type == 'M')
@@ -110,13 +93,11 @@ std::string Path::getPersonalXML() const
     return buff.str();
 }
 
-void Path::drawShape(QPainter &painter)
+QPainterPath Path::generatePathObject() // generate a path object
 {
-    qDebug() << "Drawing path at";
     QPainterPath path;
     for (auto &i : moves)
     {
-        i->print();
         if (i->type == 'M')
             path.moveTo(i->coords[0], i->coords[1]);
         else if (i->type == 'L')
@@ -126,28 +107,17 @@ void Path::drawShape(QPainter &painter)
         else if (i->type == 'Z')
             path.closeSubpath();
     }
-    painter.drawPath(path);
-    pathBoundingBox = path.boundingRect();
-    double pad = strokeWidth / 2.0;
-    pathBoundingBox.adjust(-pad, -pad, pad, pad);
+    return path;
+}
+
+void Path::drawShape(QPainter &painter)
+{
+    painter.drawPath(generatePathObject()); // draw the path
 }
 
 void Path::setBoundingBox()
 {
-    QPainterPath path;
-    for (auto &i : moves)
-    {
-        i->print();
-        if (i->type == 'M')
-            path.moveTo(i->coords[0], i->coords[1]);
-        else if (i->type == 'L')
-            path.lineTo(i->coords[0], i->coords[1]);
-        else if (i->type == 'Q')
-            path.quadTo(i->coords[0], i->coords[1], i->coords[2], i->coords[3]);
-        else if (i->type == 'Z')
-            path.closeSubpath();
-    }
-    pathBoundingBox = path.boundingRect();
+    pathBoundingBox = generatePathObject().boundingRect(); // get boudning box using Qt functions
     double pad = strokeWidth / 2.0;
     pathBoundingBox.adjust(-pad, -pad, pad, pad);
     boundingBox->update(std::pair<ld, ld>(pathBoundingBox.x(), pathBoundingBox.y()), std::pair<ld, ld>(pathBoundingBox.x() + pathBoundingBox.width(), pathBoundingBox.y() + pathBoundingBox.height()));
@@ -156,5 +126,5 @@ void Path::setBoundingBox()
 bool Path::underMouse(int x, int y)
 {
     getLocalMouse(x, y);
-    return pathBoundingBox.contains(x, y);
+    return pathBoundingBox.contains(x, y); // uses QRectF contains function to check if the mouse is inside the bbox
 }

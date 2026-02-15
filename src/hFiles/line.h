@@ -7,7 +7,7 @@ class Line : public GraphicsObject
 {
 private:
     ld x1, y1, x2, y2;
-    std::pair<int, int> initalCoords;
+    std::pair<int, int> mouseStartCreatingCoords;
 
 public:
     Line(std::string xml, int layer);

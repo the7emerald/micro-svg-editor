@@ -29,7 +29,7 @@ void GraphicsObject::scaleObject(int x, int y)
     ld currH = parsedTransform->scale.y * (boundingBox->getY2() - boundingBox->getY1());
     ld newWidth = currW + x;
     ld newHeight = currH + y;
-    if (newWidth <= 0 || newHeight <= 0)
+    if (newWidth <= 1 || newHeight <= 1) //ensure that the new values dont go to small or to zero as then the scaleX for the next time would just need to shoot up to infinity
         return;
     ld scaleX = newWidth / currW;
     ld scaleY = newHeight / currH;
