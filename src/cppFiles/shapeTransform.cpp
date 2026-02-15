@@ -1,11 +1,11 @@
 #include "shapeTransform.h"
 
-void ShapeTransform::moveTranslate(ld x, ld y)
+void ShapeTransform::moveTranslate(double x, double y)
 {
     Translate.x += x;
     Translate.y += y;
 }
-void ShapeTransform::moveScale(ld x, ld y)
+void ShapeTransform::moveScale(double x, double y)
 {
     Scale.x *= x;
     Scale.y *= y;

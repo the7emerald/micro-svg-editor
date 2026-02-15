@@ -16,7 +16,7 @@ private:
 
 public:
     Text(std::string xml, std::string textData, int layer);
-    Text(ld x, ld y, int layer, std::string textData="New Text",ld fontSize=50 ,std::string fill="#ffffff", std::string stroke="#000000", ld strokeWidth=1);
+    Text(double x, double y, int layer, std::string textData="New Text",double fontSize=50 ,std::string fill="#ffffff", std::string stroke="#000000", double strokeWidth=1);
     
     bool setPropValuePair(std::string propName, std::string propValue) override;
     void undoRedo(std::string xml) override;
@@ -25,7 +25,7 @@ public:
     bool underMouse(int x, int y) override;
     
     std::string getXML() const override;
-    ld getFontSize() const;
+    double getFontSize() const;
     std::string getText() const;
     
     void setFontSize(double size);

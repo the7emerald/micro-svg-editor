@@ -6,13 +6,13 @@
 class Polygon : public GraphicsObject
 {
 private:
-    std::vector<std::pair<ld, ld>> points;
-    ld minX=1e9, maxX=-1e9, minY=1e9, maxY=-1e9; //to maintain the boudning box
+    std::vector<std::pair<double, double>> points;
+    double minX=1e9, maxX=-1e9, minY=1e9, maxY=-1e9; //to maintain the boudning box
     std::pair<int,int> mouseStartCreatingCoords;
 
 public:
     Polygon(std::string xml, int layer);
-    Polygon(ld x, ld y, int layer, std::string fill = "#ffffff", std::string stroke = "#000000", ld strokeWidth = 1);
+    Polygon(double x, double y, int layer, std::string fill = "#ffffff", std::string stroke = "#000000", double strokeWidth = 1);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
     std::string getPersonalXML() const override;

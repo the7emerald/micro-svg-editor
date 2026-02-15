@@ -28,20 +28,20 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
             {if (isValidSelection()) this->drawingArea->updateFill("none"); });
     connect(strokeWidthButton, &QPushButton::clicked, this, [this]
             { updateNumDialogProprty([this]
-                                     { return this->drawingArea->getSelectedStrokeWidth(); }, [this](ld newWidth)
+                                     { return this->drawingArea->getSelectedStrokeWidth(); }, [this](double newWidth)
                                      { this->drawingArea->updateStrokeWidth(newWidth); }, "Stroke Width", "Enter new stroke width:"); });
     connect(fontSizeButton, &QPushButton::clicked, this, [this]
             { updateNumDialogProprty([this]
-                                     { return this->drawingArea->getSelectedFontSize(); }, [this](ld newWidth)
+                                     { return this->drawingArea->getSelectedFontSize(); }, [this](double newWidth)
                                      { this->drawingArea->updateFontSize(newWidth); }, "Font Size", "Enter new font size:"); });
     connect(editTextButton, &QPushButton::clicked, this, &ToolBar::editTextBtnClicked);
     connect(rxButton, &QPushButton::clicked, this, [this]
             { updateNumDialogProprty([this]
-                                     { return this->drawingArea->getSelectedRx(); }, [this](ld newWidth)
+                                     { return this->drawingArea->getSelectedRx(); }, [this](double newWidth)
                                      { this->drawingArea->updateRx(newWidth); }, "Rx", "Enter new rx:"); });
     connect(ryButton, &QPushButton::clicked, this, [this]
             { updateNumDialogProprty([this]
-                                     { return this->drawingArea->getSelectedRy(); }, [this](ld newWidth)
+                                     { return this->drawingArea->getSelectedRy(); }, [this](double newWidth)
                                      { this->drawingArea->updateRy(newWidth); }, "Ry", "Enter new ry:"); });
 
     // connect each shape creatiion button to the drawingarea

@@ -7,10 +7,10 @@
 #include "drawingArea.h"
 
 //open a numerical input dialog to take in input
-ld ToolBar::openNumInputDialog(std::string title, std::string labelText, ld defaultValue, ld minVal, ld maxVal)
+double ToolBar::openNumInputDialog(std::string title, std::string labelText, double defaultValue, double minVal, double maxVal)
 {
     bool validInput;
-    ld num = QInputDialog::getDouble(this, title.c_str(), labelText.c_str(), defaultValue, minVal, maxVal, 2, &validInput);
+    double num = QInputDialog::getDouble(this, title.c_str(), labelText.c_str(), defaultValue, minVal, maxVal, 2, &validInput);
     if (validInput)
         return num;
     else
@@ -57,11 +57,11 @@ void ToolBar::editTextBtnClicked()
 }
 
 // a general helper function to avoid rewriting the same code again and again for all numerical shape edits
-void ToolBar::updateNumDialogProprty(std::function<ld()> getCurrValue, std::function<void(ld)> updateFunc, std::string title, std::string labelText)
+void ToolBar::updateNumDialogProprty(std::function<double()> getCurrValue, std::function<void(double)> updateFunc, std::string title, std::string labelText)
 {
     if (!isValidSelection())
         return;
-    ld currValue = getCurrValue();
-    ld newValue = openNumInputDialog(title, labelText, currValue, 0.1, 1000.0);
+    double currValue = getCurrValue();
+    double newValue = openNumInputDialog(title, labelText, currValue, 0.1, 1000.0);
     updateFunc(newValue);
 }

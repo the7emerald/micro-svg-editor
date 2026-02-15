@@ -6,12 +6,12 @@
 class Rect : public GraphicsObject
 {
 private:
-    ld w, h, rx = -1, ry = -1;
+    double w, h, rx = -1, ry = -1;
     std::pair<int, int> mouseStartCreatingCoords;
 
 public:
     Rect(std::string xml, int layer);
-    Rect(ld x, ld y, int layer, ld w = 0, ld h = 0, ld rx = 0, ld ry = 0, std::string fill = "white", std::string stroke = "black", ld strokeWidth = 1);
+    Rect(double x, double y, int layer, double w = 0, double h = 0, double rx = 0, double ry = 0, std::string fill = "white", std::string stroke = "black", double strokeWidth = 1);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
     std::string getPersonalXML() const override;
@@ -21,13 +21,13 @@ public:
     bool underMouse(int x, int y) override;
     void creatingObject(int x, int y) override;
 
-    void setHeight(ld h);
-    void setWidth(ld w);
-    void setRx(ld rx);
-    void setRy(ld ry);
+    void setHeight(double h);
+    void setWidth(double w);
+    void setRx(double rx);
+    void setRy(double ry);
 
-    ld getRx() const;
-    ld getRy() const;
+    double getRx() const;
+    double getRy() const;
 };
 
 #endif

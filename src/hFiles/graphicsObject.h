@@ -11,20 +11,18 @@
 #include "boundingBox.h"
 #include "anchorPoint.h"
 
-typedef double ld;
-
 enum class ShapeType;
 
 class GraphicsObject
 {
 protected:
     std::string id = "Default";
-    ld x = 0, y = 0;
+    double x = 0, y = 0;
     std::string fill = "#000000";
     std::string stroke = "#000000";
-    ld strokeWidth = 1;
+    double strokeWidth = 1;
     int layer = -1;
-    const ld SELECT_TOLERANCE = 10;
+    const double SELECT_TOLERANCE = 10;
     QTransform transform = QTransform();
     std::unique_ptr<ShapeTransform> parsedTransform;
     std::unique_ptr<BoundingBox> boundingBox;
@@ -32,10 +30,10 @@ protected:
     std::pair<int, int> scalingMouseCoord;
     ShapeType shapeType;
     // transformations
-    ld getGlobalLenX(ld x) const;
-    ld getGlobalLenY(ld y) const;
-    ld getGlobalX(ld x) const;
-    ld getGlobalY(ld y) const;
+    double getGlobalLenX(double x) const;
+    double getGlobalLenY(double y) const;
+    double getGlobalX(double x) const;
+    double getGlobalY(double y) const;
     // renderers
     virtual void drawShape(QPainter &painter);
 
@@ -71,18 +69,18 @@ public:
     virtual void undoRedo(std::string xml);
     virtual void print() const;
     void setId(std::string id);
-    void setX(ld x);
-    void setY(ld y);
+    void setX(double x);
+    void setY(double y);
     void setFill(std::string fill);
     void setStroke(std::string stroke);
-    void setStrokeWidth(ld strokeWidth);
+    void setStrokeWidth(double strokeWidth);
     void setLayer(int layer);
     std::string getId() const;
-    ld getX() const;
-    ld getY() const;
+    double getX() const;
+    double getY() const;
     std::string getFill() const;
     std::string getStroke() const;
-    ld getStrokeWidth() const;
+    double getStrokeWidth() const;
     int getLayer() const;
 };
 

@@ -59,7 +59,7 @@ bool Path::setPropValuePair(std::string propName, std::string propValue)
                 moveType = 'L';
                 moves.push_back(std::make_unique<PathMove>('L'));
             }
-            moves.back()->coords.push_back(std::stold(attribute));
+            moves.back()->coords.push_back(std::stod(attribute));
             cnt++;
             if (cnt == numberOfAttributes.at(moveType))
             {
@@ -120,7 +120,7 @@ void Path::updateBoundingBox()
     pathBoundingBox = generatePathObject().boundingRect(); // get boudning box using Qt functions
     double pad = strokeWidth / 2.0;
     pathBoundingBox.adjust(-pad, -pad, pad, pad);
-    boundingBox->update(std::pair<ld, ld>(pathBoundingBox.x(), pathBoundingBox.y()), std::pair<ld, ld>(pathBoundingBox.x() + pathBoundingBox.width(), pathBoundingBox.y() + pathBoundingBox.height()));
+    boundingBox->update(std::pair<double, double>(pathBoundingBox.x(), pathBoundingBox.y()), std::pair<double, double>(pathBoundingBox.x() + pathBoundingBox.width(), pathBoundingBox.y() + pathBoundingBox.height()));
 }
 
 bool Path::underMouse(int x, int y)

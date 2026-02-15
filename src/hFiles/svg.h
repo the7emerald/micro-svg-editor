@@ -6,15 +6,15 @@
 class SVG : public GraphicsObject
 {
 private:
-    ld w, h;
+    double w, h;
 
 public:
     SVG(std::string xml, int layer);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
-    void setHeight(ld h);
-    void setWidth(ld w);
-    std::pair<ld, ld> getSize() const;
+    void setHeight(double h);
+    void setWidth(double w);
+    std::pair<double, double> getSize() const;
 };
 
 #endif

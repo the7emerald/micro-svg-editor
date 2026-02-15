@@ -4,10 +4,10 @@
 #include "shapeTransform.h"
 #include "anchorPoint.h"
 
-ld getGlobalPntX(ld x, const ShapeTransform &transform) { return x * transform.Scale.x + transform.Translate.x; }
-ld getGlobalPntY(ld y, const ShapeTransform &transform) { return y * transform.Scale.y + transform.Translate.y; }
+double getGlobalPntX(double x, const ShapeTransform &transform) { return x * transform.Scale.x + transform.Translate.x; }
+double getGlobalPntY(double y, const ShapeTransform &transform) { return y * transform.Scale.y + transform.Translate.y; }
 
-BoundingBox::BoundingBox(std::pair<ld, ld> c1, std::pair<ld, ld> c2)
+BoundingBox::BoundingBox(std::pair<double, double> c1, std::pair<double, double> c2)
 {
     update(c1, c2);
     pen.setJoinStyle(Qt::MiterJoin);
@@ -16,7 +16,7 @@ BoundingBox::BoundingBox(std::pair<ld, ld> c1, std::pair<ld, ld> c2)
     pen.setCosmetic(true);
 }
 
-void BoundingBox::update(std::pair<ld, ld> c1, std::pair<ld, ld> c2)
+void BoundingBox::update(std::pair<double, double> c1, std::pair<double, double> c2)
 {
     x1 = c1.first;
     y1 = c1.second;
@@ -53,10 +53,10 @@ void BoundingBox::draw(QPainter &painter, const ShapeTransform &transform)
 {
     painter.setBrush(Qt::NoBrush);
     painter.setPen(pen);
-    ld _x1 = getGlobalPntX(x1, transform);
-    ld _y1 = getGlobalPntY(y1, transform);
-    ld _x2 = getGlobalPntX(x2, transform);
-    ld _y2 = getGlobalPntY(y2, transform);
+    double _x1 = getGlobalPntX(x1, transform);
+    double _y1 = getGlobalPntY(y1, transform);
+    double _x2 = getGlobalPntX(x2, transform);
+    double _y2 = getGlobalPntY(y2, transform);
     painter.drawRect(_x1, _y1, _x2 - _x1, _y2 - _y1);
     painter.setBrush(toQColor("#d8d8d8"));
     painter.drawEllipse(_x1 - cornerRadius, _y1 - cornerRadius, 2 * cornerRadius, 2 * cornerRadius);
@@ -71,13 +71,13 @@ void BoundingBox::draw(QPainter &painter, const ShapeTransform &transform)
 
 bool BoundingBox::checkCircle(int x, int y, int xm, int ym)
 {
-    ld dx = x - xm;
-    ld dy = y - ym;
-    ld distance = dx * dx + dy * dy;
+    double dx = x - xm;
+    double dy = y - ym;
+    double distance = dx * dx + dy * dy;
     return distance <= cornerRadius * cornerRadius;
 }
 
-ld BoundingBox::getX1() const { return x1; }
-ld BoundingBox::getY1() const { return y1; }
-ld BoundingBox::getX2() const { return x2; }
-ld BoundingBox::getY2() const { return y2; }
+double BoundingBox::getX1() const { return x1; }
+double BoundingBox::getY1() const { return y1; }
+double BoundingBox::getX2() const { return x2; }
+double BoundingBox::getY2() const { return y2; }

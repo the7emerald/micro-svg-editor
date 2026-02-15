@@ -9,7 +9,7 @@ Circle::Circle(std::string xml, int layer)
     init(xml, layer, ShapeType::Circle);
 }
 
-Circle::Circle(ld x, ld y, int layer, ld r, std::string fill, std::string stroke, ld strokeWidth)
+Circle::Circle(double x, double y, int layer, double r, std::string fill, std::string stroke, double strokeWidth)
 {
     this->x = x + r;
     this->y = y + r;
@@ -27,11 +27,11 @@ Circle::Circle(ld x, ld y, int layer, ld r, std::string fill, std::string stroke
 bool Circle::setPropValuePair(std::string propName, std::string propValue)
 {
     if (propName == "cx")
-        this->setX(std::stold(propValue));
+        this->setX(std::stod(propValue));
     else if (propName == "cy")
-        this->setY(std::stold(propValue));
+        this->setY(std::stod(propValue));
     else if (propName == "r")
-        this->setRadius(std::stold(propValue));
+        this->setRadius(std::stod(propValue));
     else
         return false;
     return true;
@@ -68,7 +68,7 @@ void Circle::scaleObject(int x, int y)
         anchorSign.scaleX = anchorSign.scaleY;
     x = x - scalingMouseCoord.first; // find deltas
     y = y - scalingMouseCoord.second;
-    ld maxDist = std::max(abs(x), abs(y)); // maintain aspect ratio -- dont allow ellipse. find the maximum distance in x and y direction and scale according to that
+    double maxDist = std::max(abs(x), abs(y)); // maintain aspect ratio -- dont allow ellipse. find the maximum distance in x and y direction and scale according to that
     if (abs(x) == maxDist)
         y = x * static_cast<int>(anchorSign.scaleX) * static_cast<int>(anchorSign.scaleY); // get the corresponding y according to the anchor directions
     else
@@ -83,16 +83,16 @@ void Circle::scaleObject(int x, int y)
 // update the bounding box to circle attribute
 void Circle::updateBoundingBox()
 {
-    boundingBox->update(std::pair<ld, ld>(x - r - 0.5 * strokeWidth, y - r - 0.5 * strokeWidth), std::pair<ld, ld>(x + r + 0.5 * strokeWidth, y + r + 0.5 * strokeWidth));
+    boundingBox->update(std::pair<double, double>(x - r - 0.5 * strokeWidth, y - r - 0.5 * strokeWidth), std::pair<double, double>(x + r + 0.5 * strokeWidth, y + r + 0.5 * strokeWidth));
 }
 
 // check if mouse is over circle
 bool Circle::underMouse(int x, int y)
 {
     getLocalMouse(x, y); // convert mouse coordinates to local coordinates
-    ld dx = x - this->x;
-    ld dy = y - this->y;
-    ld dist = dx * dx + dy * dy; // circle equation: x^2 + y^2 = r^2
+    double dx = x - this->x;
+    double dy = y - this->y;
+    double dist = dx * dx + dy * dy; // circle equation: x^2 + y^2 = r^2
     if (fill == "none")          // allow clicking only on the stroke of the circle if fill is none
         return ((((r - SELECT_TOLERANCE) * (r - SELECT_TOLERANCE)) <= dist) && (dist <= (r + strokeWidth + SELECT_TOLERANCE) * (r + strokeWidth + SELECT_TOLERANCE)));
     return ((dx * dx + dy * dy) <= (r + strokeWidth) * (r + strokeWidth)); // else allow clicking anywhere on or in the circle
@@ -103,11 +103,11 @@ void Circle::creatingObject(int x, int y)
 {
     int dx = x - mouseStartCreatingCoords.first; // find the delta in the mouse movement
     int dy = y - mouseStartCreatingCoords.second;
-    ld maxDist = std::max(abs(dx), abs(dy)); // maintain aspect ratio -- dont allow ellipse
+    double maxDist = std::max(abs(dx), abs(dy)); // maintain aspect ratio -- dont allow ellipse
     this->x = mouseStartCreatingCoords.first + maxDist / 2 * (abs(dx) / dx);
     this->y = mouseStartCreatingCoords.second + maxDist / 2 * (abs(dy) / dy);
     this->r = maxDist / 2;
 }
 
-void Circle::setRadius(ld r) { this->r = r; }
-ld Circle::getRadius() const { return r; }
+void Circle::setRadius(double r) { this->r = r; }
+double Circle::getRadius() const { return r; }

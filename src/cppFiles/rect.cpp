@@ -17,7 +17,7 @@ Rect::Rect(std::string xml, int layer)
         rx = ry;
 }
 
-Rect::Rect(ld x, ld y, int layer, ld w, ld h, ld rx, ld ry, std::string fill, std::string stroke, ld strokeWidth)
+Rect::Rect(double x, double y, int layer, double w, double h, double rx, double ry, std::string fill, std::string stroke, double strokeWidth)
 {
     this->x = x;
     this->y = y;
@@ -48,17 +48,17 @@ void Rect::updateShapeForRender() // local to global
 bool Rect::setPropValuePair(std::string propName, std::string propValue) // parse the attributes
 {
     if (propName == "x")
-        setX(std::stold(propValue));
+        setX(std::stod(propValue));
     else if (propName == "y")
-        setY(std::stold(propValue));
+        setY(std::stod(propValue));
     else if (propName == "width")
-        setWidth(std::stold(propValue));
+        setWidth(std::stod(propValue));
     else if (propName == "height")
-        setHeight(std::stold(propValue));
+        setHeight(std::stod(propValue));
     else if (propName == "rx")
-        setRx(std::stold(propValue));
+        setRx(std::stod(propValue));
     else if (propName == "ry")
-        setRy(std::stold(propValue));
+        setRy(std::stod(propValue));
     else
         return false;
     return true;
@@ -78,7 +78,7 @@ void Rect::drawShape(QPainter &painter)
 
 void Rect::updateBoundingBox()
 {
-    boundingBox->update(std::pair<ld, ld>(x - 0.5 * strokeWidth, y - 0.5 * strokeWidth), std::pair<ld, ld>(x + w + 0.5 * strokeWidth, y + h + 0.5 * strokeWidth));
+    boundingBox->update(std::pair<double, double>(x - 0.5 * strokeWidth, y - 0.5 * strokeWidth), std::pair<double, double>(x + w + 0.5 * strokeWidth, y + h + 0.5 * strokeWidth));
 }
 
 bool Rect::underMouse(int x, int y) // cehcke if under mouse -- pure maths
@@ -99,9 +99,9 @@ void Rect::creatingObject(int x, int y) // set values while creating object
     this->h = dy;
 }
 
-void Rect::setHeight(ld h) { this->h = h; }
-void Rect::setWidth(ld w) { this->w = w; }
-void Rect::setRx(ld rx) { this->rx = rx; }
-void Rect::setRy(ld ry) { this->ry = ry; }
-ld Rect::getRx() const { return rx; }
-ld Rect::getRy() const { return ry; }
+void Rect::setHeight(double h) { this->h = h; }
+void Rect::setWidth(double w) { this->w = w; }
+void Rect::setRx(double rx) { this->rx = rx; }
+void Rect::setRy(double ry) { this->ry = ry; }
+double Rect::getRx() const { return rx; }
+double Rect::getRy() const { return ry; }

@@ -30,18 +30,18 @@ void GraphicsObject::undoRedo(std::string xml)
 
 // setters
 void GraphicsObject::setId(std::string id) { this->id = id; }
-void GraphicsObject::setX(ld x) { this->x = x; }
-void GraphicsObject::setY(ld y) { this->y = y; }
+void GraphicsObject::setX(double x) { this->x = x; }
+void GraphicsObject::setY(double y) { this->y = y; }
 void GraphicsObject::setFill(std::string fill) { this->fill = fill; }
 void GraphicsObject::setStroke(std::string stroke) { this->stroke = stroke; }
-void GraphicsObject::setStrokeWidth(ld strokeWidth) { this->strokeWidth = strokeWidth; }
+void GraphicsObject::setStrokeWidth(double strokeWidth) { this->strokeWidth = strokeWidth; }
 void GraphicsObject::setLayer(int layer) { this->layer = layer; }
 
 // getters - dont modify the object and hecnce const type
 std::string GraphicsObject::getId() const { return id; }
-ld GraphicsObject::getX() const { return x; }
-ld GraphicsObject::getY() const { return y; }
+double GraphicsObject::getX() const { return x; }
+double GraphicsObject::getY() const { return y; }
 std::string GraphicsObject::getFill() const { return fill; }
 std::string GraphicsObject::getStroke() const { return stroke; }
-ld GraphicsObject::getStrokeWidth() const { return strokeWidth; }
+double GraphicsObject::getStrokeWidth() const { return strokeWidth; }
 int GraphicsObject::getLayer() const { return layer; }

@@ -12,7 +12,7 @@ Polygon::Polygon(std::string xml, int layer)
     init(xml, layer, ShapeType::Polygon);
 }
 
-Polygon::Polygon(ld x, ld y, int layer, std::string fill, std::string stroke, ld strokeWidth)
+Polygon::Polygon(double x, double y, int layer, std::string fill, std::string stroke, double strokeWidth)
 {
     this->layer = layer;
     this->fill = fill;
@@ -42,9 +42,9 @@ void Polygon::creatingObject(int x, int y) // create a regular hexagon
 {
     int dx = x - mouseStartCreatingCoords.first;
     int dy = y - mouseStartCreatingCoords.second;
-    ld maxDist = std::max(abs(dx), abs(dy)); // maintain aspect ratio for regular hexagon
+    double maxDist = std::max(abs(dx), abs(dy)); // maintain aspect ratio for regular hexagon
     points.clear();                          // reset the points vector
-    ld rt3 = maxDist / sqrt(3);
+    double rt3 = maxDist / sqrt(3);
     // add 6 points
     points.emplace_back(mouseStartCreatingCoords.first + maxDist / 2, mouseStartCreatingCoords.second);
     points.emplace_back(mouseStartCreatingCoords.first + maxDist, mouseStartCreatingCoords.second + (maxDist - rt3) / 2);
@@ -79,14 +79,14 @@ bool Polygon::setPropValuePair(std::string propName, std::string propValue)
         if (cnt == 0)
         {
             points.emplace_back();
-            points.back().first = std::stold(attribute);
+            points.back().first = std::stod(attribute);
             minX = std::min(minX, points.back().first);
             maxX = std::max(maxX, points.back().first);
             cnt++;
         }
         else
         {
-            points.back().second = std::stold(attribute);
+            points.back().second = std::stod(attribute);
             minY = std::min(minY, points.back().second);
             maxY = std::max(maxY, points.back().second);
             cnt = 0;
@@ -122,7 +122,7 @@ void Polygon::drawShape(QPainter &painter) //render the shape
 
 void Polygon::updateBoundingBox()
 {
-    boundingBox->update(std::pair<ld, ld>(minX, minY), std::pair<ld, ld>(maxX, maxY));
+    boundingBox->update(std::pair<double, double>(minX, minY), std::pair<double, double>(maxX, maxY));
 }
 
 bool Polygon::underMouse(int x, int y) //use raycast algo to detect mouse inside the polygon

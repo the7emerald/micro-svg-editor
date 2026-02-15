@@ -9,14 +9,13 @@
 #include "boundingBox.h"
 #include "changeStack.h"
 
-typedef double ld;
 class MainWindow;
 class ClipBoard;
 class DrawingArea : public QWidget
 {
 private:
-    std::pair<ld, ld> size;
-    const std::pair<ld, ld> NEW_SIZE = {1500, 1000};
+    std::pair<double, double> size;
+    const std::pair<double, double> NEW_SIZE = {1500, 1000};
     void selectWidget(int x, int y);
     void undoRedoChanges(std::tuple < int, std::string, std::string> change);
     int selectedIndex = -1;

@@ -4,8 +4,6 @@
 #include <QWidget>
 #include <QPushButton>
 
-typedef double ld;
-
 class DrawingArea;
 
 class ToolBar : public QWidget
@@ -42,11 +40,11 @@ public:
     void toggleShapeEditTools(bool toggle);
 
 private:
-    ld openNumInputDialog(std::string title, std::string labelText, ld defaultValue, ld minVal, ld maxVal);
+    double openNumInputDialog(std::string title, std::string labelText, double defaultValue, double minVal, double maxVal);
     std::string openStrInputDialog(std::string title, std::string labelText, std::string defaultValue);
     bool isValidCanvas() const;
     bool isValidSelection() const;
-    void updateNumDialogProprty(std::function<ld()> getCurrValue, std::function<void(ld)> updateFunc, std::string title, std::string labelText);
+    void updateNumDialogProprty(std::function<double()> getCurrValue, std::function<void(double)> updateFunc, std::string title, std::string labelText);
 
 private slots:
     void fillBtnClicked();

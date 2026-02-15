@@ -6,7 +6,7 @@
 struct PathMove
 {
     char type;
-    std::vector<ld> coords;
+    std::vector<double> coords;
 
     PathMove(char type);
 };

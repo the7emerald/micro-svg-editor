@@ -14,7 +14,7 @@ Text::Text(std::string xml, std::string textData, int layer)
     init(xml, layer, ShapeType::Text); // initalize the rest of the properties using the xml
 }
 
-Text::Text(ld x, ld y, int layer, std::string textData, ld fontSize, std::string fill, std::string stroke, ld strokeWidth)
+Text::Text(double x, double y, int layer, std::string textData, double fontSize, std::string fill, std::string stroke, double strokeWidth)
 {
     this->x = x;
     this->y = y;
@@ -41,11 +41,11 @@ void Text::undoRedo(std::string xml) // override undo redo as we also need to se
 bool Text::setPropValuePair(std::string propName, std::string propValue) // get svg attributes
 {
     if (propName == "font-size")
-        this->setFontSize(std::stold(propValue));
+        this->setFontSize(std::stod(propValue));
     else if (propName == "x")
-        setX(std::stold(propValue));
+        setX(std::stod(propValue));
     else if (propName == "y")
-        setY(std::stold(propValue));
+        setY(std::stod(propValue));
     else
         return false;
     return true;
@@ -70,7 +70,7 @@ void Text::updateBoundingBox()
     textBoundingBox = path.boundingRect(); // use the bounding box of the path to set the text bounding box as from maths it is tedious
     double pad = strokeWidth / 2.0;
     textBoundingBox.adjust(-pad, -pad, pad, pad); // take into account the stroke width for the bounding box
-    boundingBox->update(std::pair<ld, ld>(textBoundingBox.x(), textBoundingBox.y()), std::pair<ld, ld>(textBoundingBox.x() + textBoundingBox.width(), textBoundingBox.y() + textBoundingBox.height()));
+    boundingBox->update(std::pair<double, double>(textBoundingBox.x(), textBoundingBox.y()), std::pair<double, double>(textBoundingBox.x() + textBoundingBox.width(), textBoundingBox.y() + textBoundingBox.height()));
 }
 
 bool Text::underMouse(int x, int y)
@@ -120,5 +120,5 @@ void Text::setText(std::string text)
     this->text = getSVGCompatibleText(text);
 }
 
-ld Text::getFontSize() const { return fontSize; }
+double Text::getFontSize() const { return fontSize; }
 std::string Text::getText() const { return text; }

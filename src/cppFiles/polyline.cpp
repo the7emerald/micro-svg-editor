@@ -13,7 +13,7 @@ Polyline::Polyline(std::string xml, int layer)
     init(xml, layer, ShapeType::Polyline);
 }
 
-Polyline::Polyline(ld x, ld y, int layer, std::string fill, std::string stroke, ld strokeWidth)
+Polyline::Polyline(double x, double y, int layer, std::string fill, std::string stroke, double strokeWidth)
 {
     this->x = x;
     this->y = y;
@@ -43,8 +43,8 @@ void Polyline::creatingObject(int x, int y) // track the mouse and record the po
         points.emplace_back(x, y);
     else
     {
-        ld dx = (points.back().first - x);
-        ld dy = (points.back().second - y);
+        double dx = (points.back().first - x);
+        double dy = (points.back().second - y);
         if (dx * dx + dy * dy < CREATE_TOLERANCE * CREATE_TOLERANCE) // if mouse moved atleast this dostance than record a new point in the drawing
             return;
         points.emplace_back(x, y);
@@ -72,12 +72,12 @@ bool Polyline::setPropValuePair(std::string propName, std::string propValue)
         if (cnt == 0)
         {
             points.emplace_back();
-            points.back().first = std::stold(attribute);
+            points.back().first = std::stod(attribute);
             cnt++;
         }
         else
         {
-            points.back().second = std::stold(attribute);
+            points.back().second = std::stod(attribute);
             cnt = 0;
         }
         i++;
@@ -121,7 +121,7 @@ void Polyline::updateBoundingBox() //set bbox using Qt functions
     pathBoundingBox = path.boundingRect();
     double pad = strokeWidth / 2.0;
     pathBoundingBox.adjust(-pad, -pad, pad, pad);
-    boundingBox->update(std::pair<ld, ld>(pathBoundingBox.x(), pathBoundingBox.y()), std::pair<ld, ld>(pathBoundingBox.x() + pathBoundingBox.width(), pathBoundingBox.y() + pathBoundingBox.height()));
+    boundingBox->update(std::pair<double, double>(pathBoundingBox.x(), pathBoundingBox.y()), std::pair<double, double>(pathBoundingBox.x() + pathBoundingBox.width(), pathBoundingBox.y() + pathBoundingBox.height()));
 }
 
 bool Polyline::underMouse(int x, int y) //check if mouse over the olyline

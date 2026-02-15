@@ -6,13 +6,13 @@
 class Polyline : public GraphicsObject
 {
 private:
-    std::vector<std::pair<ld, ld>> points;
+    std::vector<std::pair<double, double>> points;
     QRectF pathBoundingBox;
-    const ld CREATE_TOLERANCE=5;
+    const double CREATE_TOLERANCE=5;
 
 public:
     Polyline(std::string xml, int layer);
-    Polyline(ld x, ld y, int layer, std::string fill = "none", std::string stroke = "#000000", ld strokeWidth = 1);
+    Polyline(double x, double y, int layer, std::string fill = "none", std::string stroke = "#000000", double strokeWidth = 1);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
     void updateShapeForRender() override;

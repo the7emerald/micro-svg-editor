@@ -5,8 +5,6 @@
 
 #include <QColor>
 
-typedef double ld;
-
 bool isEndline(char c);
 bool isSpace(char c);
 bool isNumber(std::string s);
