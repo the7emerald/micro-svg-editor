@@ -146,7 +146,13 @@
 - The Text class also implements the parsing logic to initialize its attributes from the SVG file and the serialization logic to convert its attributes back to SVG format for saving.
 - The Text class uses Qt boudning box function to get bbox else we need to deal with glyph and stuff if using pure maths
 - uses a default font style
-- text parsing allows the use of &gt; and &lt; for > and < just like svg does 
+- text parsing allows the use of &gt; and &lt; for > and < just like svg does
+
+
+## SVG
+- inhertis fromg raphicsObject
+- setup like this to allow canvas resize and move and all functionalities in future extensions of the project
+- currently the svg object is not rendered as it is just a container for all the other objects and thus it doesnt have any specific attributes or rendering logic but it can be extended in the future to render the background or something like that if needed
 
 ## Google style guide
 - Include headers in the following order: Related header, C system headers, C++ standard library headers, other libraries' headers, your project's headers. Separate each non-empty group with one blank line.

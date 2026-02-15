@@ -12,12 +12,9 @@ public:
     SVG(std::string xml, int layer);
 
     bool setPropValuePair(std::string propName, std::string propValue) override;
-
-    void print() const override;
-
     void setHeight(ld h);
     void setWidth(ld w);
-    std::pair<ld, ld> getSize();
+    std::pair<ld, ld> getSize() const;
 };
 
 #endif
