@@ -8,14 +8,16 @@ enum class ChangeType
 {
     Create,
     Delete,
-    Edit
+    Edit,
+    None
 };
 
 struct Change
 {
     std::string before, after;
     int index;
-    Change(std::string before, std::string after,int index);
+    ChangeType type;
+    Change(std::string before, std::string after,int index, ChangeType type);
 };
 
 class ChangesStack
@@ -23,9 +25,9 @@ class ChangesStack
 public:
     ChangesStack();
     void clearStacks();
-    void addChange(std::string before, std::string after,  int index);
-    std::tuple<int, std::string, std::string> undo();
-    std::tuple<int, std::string, std::string> redo();
+    void addChange(std::string before, std::string after,  int index, ChangeType type);
+    std::tuple<int, std::string, std::string, ChangeType> undo();
+    std::tuple<int, std::string, std::string, ChangeType> redo();
 
 private:
     std::stack<Change> undoStack, redoStack;

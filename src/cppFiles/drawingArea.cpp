@@ -148,15 +148,17 @@ void DrawingArea::mouseReleaseEvent(QMouseEvent *event)
 {
     if (event->button() == Qt::LeftButton && isMouseDown) // on mouse release if left button and mouse was down before
     {
-        isMouseDown = false;
-        currentAction = CurrentAction::None;
-        creatingShapeEnum = ShapeType::Unknown;
         if (isValidSelection()) // if we had something selected then record the after state and add the change to the stack for undo redo
         {
             std::string after = (objects[selectedIndex])->getXML();
-            changesStack.addChange(before, after, selectedIndex);
+            if(currentAction==CurrentAction::Creating)
+                before="!" + getShape(creatingShapeEnum) + "!";
+            changesStack.addChange(before, after, selectedIndex, (currentAction==CurrentAction::Creating)?ChangeType::Create:ChangeType::Edit);
             before = "";
         }
+        isMouseDown = false;
+        currentAction = CurrentAction::None;
+        creatingShapeEnum = ShapeType::Unknown;
     }
 }
 
@@ -206,7 +208,7 @@ void DrawingArea::createShape(int x, int y)
     }
 }
 
-void DrawingArea::undoRedoChanges(std::tuple<int, std::string, std::string> change)
+void DrawingArea::undoRedoChanges(std::tuple<int, std::string, std::string, ChangeType> change)
 {
     if (std::get<0>(change) == -1)
         return;
@@ -333,7 +335,7 @@ void DrawingArea::updateFill(std::string fill)
     {
         before = (objects[selectedIndex])->getXML();
         objects[selectedIndex]->setFill(fill);
-        changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
+        changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex, ChangeType::Edit);
         repaint();
     }
 }
@@ -353,7 +355,7 @@ void DrawingArea::updateStroke(std::string stroke)
     {
         before = (objects[selectedIndex])->getXML();
         objects[selectedIndex]->setStroke(stroke);
-        changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
+        changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex, ChangeType::Edit);
         repaint();
     }
 }
@@ -364,7 +366,7 @@ void DrawingArea::updateStrokeWidth(double strokeWidth)
     {
         before = (objects[selectedIndex])->getXML();
         objects[selectedIndex]->setStrokeWidth(strokeWidth);
-        changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
+        changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex, ChangeType::Edit);
         repaint();
     }
 }
@@ -378,7 +380,7 @@ void DrawingArea::updateFontSize(double fontSize)
             before = (objects[selectedIndex])->getXML();
             Text *myText = dynamic_cast<Text *>(objects[selectedIndex].get());
             myText->setFontSize(fontSize);
-            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
+            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex, ChangeType::Edit);
             repaint();
         }
     }
@@ -393,7 +395,7 @@ void DrawingArea::updateText(std::string text)
             before = (objects[selectedIndex])->getXML();
             Text *myText = dynamic_cast<Text *>(objects[selectedIndex].get());
             myText->setText(text);
-            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
+            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex, ChangeType::Edit);
             repaint();
         }
     }
@@ -408,7 +410,7 @@ void DrawingArea::updateRx(double rx)
             before = (objects[selectedIndex])->getXML();
             Rect *myRect = dynamic_cast<Rect *>(objects[selectedIndex].get());
             myRect->setRx(rx);
-            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
+            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex, ChangeType::Edit);
             repaint();
         }
     }
@@ -423,7 +425,7 @@ void DrawingArea::updateRy(double ry)
             before = (objects[selectedIndex])->getXML();
             Rect *myRect = dynamic_cast<Rect *>(objects[selectedIndex].get());
             myRect->setRy(ry);
-            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex);
+            changesStack.addChange(before, (objects[selectedIndex])->getXML(), selectedIndex, ChangeType::Edit);
             repaint();
         }
     }
@@ -487,39 +489,9 @@ double DrawingArea::getSelectedRy()
     return 0.0;
 }
 
-void DrawingArea::createCircle()
+void DrawingArea::createShape(ShapeType shape)
 {
-   creatingShapeEnum = ShapeType::Circle;
-}
-
-void DrawingArea::createRect()
-{
-    creatingShapeEnum = ShapeType::Rect;
-}
-
-void DrawingArea::createRoundedRect()
-{
-    creatingShapeEnum = ShapeType::RoundedRect;
-}
-
-void DrawingArea::createLine()
-{
-    creatingShapeEnum = ShapeType::Line;
-}
-
-void DrawingArea::createText()
-{
-    creatingShapeEnum = ShapeType::Text;
-}
-
-void DrawingArea::createPolyline()
-{
-    creatingShapeEnum = ShapeType::Polyline;
-}
-
-void DrawingArea::createPolygon()
-{
-    creatingShapeEnum = ShapeType::Polygon;
+    creatingShapeEnum = shape;
 }
 
 void DrawingArea::copyObject()
@@ -539,7 +511,7 @@ void DrawingArea::cutObject()
         std::string shape = xml.substr(1, pos - 1);
         clipBoard->cutClip(xml);
         objects.erase(objects.begin() + selectedIndex);
-        changesStack.addChange(xml, "!" + shape + "!", selectedIndex);
+        changesStack.addChange(xml, "!" + shape + "!", selectedIndex, ChangeType::Delete);
         deselect();
         repaint();
     }
@@ -552,8 +524,8 @@ void DrawingArea::pasteObject()
         return;
     auto pos = xml.find(' ');
     std::string shape = xml.substr(1, pos - 1);
-    undoRedoChanges({objects.size(), xml, "!" + shape + "!"});
+    undoRedoChanges({objects.size(), xml, "!" + shape + "!", ChangeType::Create});
     selectedIndex = objects.size() - 1;
-    changesStack.addChange("!" + shape + "!", xml, selectedIndex);
+    changesStack.addChange("!" + shape + "!", xml, selectedIndex, ChangeType::Create);
     repaint();
 }

@@ -46,19 +46,19 @@ ToolBar::ToolBar(QWidget *parent, DrawingArea *drawingArea) : QWidget(parent)
 
     // connect each shape creatiion button to the drawingarea
     connect(circleButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createCircle(); });
+            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Circle); });
     connect(rectButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createRect(); });
+            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Rect); });
     connect(roundedRectButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createRoundedRect(); });
+            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::RoundedRect); });
     connect(lineButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createLine(); });
+            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Line); });
     connect(textButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createText(); });
+            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Text); });
     connect(polylineButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createPolyline(); });
+            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Polyline); });
     connect(polygonButton, &QPushButton::clicked, this, [this]
-            {if (isValidCanvas()) this->drawingArea->createPolygon(); });
+            {if (isValidCanvas()) this->drawingArea->createShape(ShapeType::Polygon); });
 }
 //TODO: deselect the shape when a shape edit is clicked
 // toggle the enabled state of shape creation buttons based on whether a canvas is open or not
