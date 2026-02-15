@@ -2,7 +2,7 @@
 set -e
 debugMode=$1
 
-APP=A1
+APP=MicroSVGEditor
 
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --parallel $(nproc)
