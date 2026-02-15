@@ -27,13 +27,10 @@ private:
     std::pair<double, double> size;
     const std::pair<double, double> NEW_SIZE = {1500, 1000};
     void selectWidget(int x, int y);
-    void undoRedoChanges(std::tuple < int, std::string, std::string,ChangeType> change);
+    void undoRedoChanges(std::tuple < int, std::string, ChangeType,ShapeType> change);
     int selectedIndex = -1;
     bool isMouseDown = false;
-    // bool isScaling = false;
-    // bool isCreating = false;
     std::pair<int, int> mouseStartCoord;
-    // std::string creatingShape = "";
     ShapeType creatingShapeEnum = ShapeType::Unknown;
     std::string before="";
     ChangesStack changesStack;

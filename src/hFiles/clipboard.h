@@ -3,7 +3,9 @@
 
 #include <string>
 
-enum ClipType{
+enum class ShapeType;
+enum class ClipType
+{
     CUT,
     COPY,
     NONE
@@ -11,15 +13,16 @@ enum ClipType{
 
 class ClipBoard
 {
-    private:
-    ClipType type=ClipType::NONE;
-    std::string xml="";
+private:
+    ClipType type = ClipType::NONE;
+    std::string xml = "";
+    ShapeType shapeType;
 
-    public:
+public:
     ClipBoard();
-    void cutClip(std::string xml);
-    void copyClip(std::string xml);
-    std::string pasteClip();
+    void cutClip(std::string xml, ShapeType shapeType);
+    void copyClip(std::string xml, ShapeType shapeType);
+    std::pair<std::string,ShapeType> pasteClip();
     void clearClip();
 };
 

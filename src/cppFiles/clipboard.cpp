@@ -1,32 +1,34 @@
 #include "clipboard.h"
 
+#include "shapeEnums.h"
+
 ClipBoard::ClipBoard()
 {
     clearClip();
 }
 
-void ClipBoard::cutClip(std::string xml)
+void ClipBoard::cutClip(std::string xml, ShapeType shapeType)
 {
     this->type = ClipType::CUT;
-    this->xml = xml; //update the clipboard with the new xml data
+    this->xml = xml; // update the clipboard with the new xml data
+    this->shapeType = shapeType;
 }
 
-void ClipBoard::copyClip(std::string xml)
+void ClipBoard::copyClip(std::string xml, ShapeType shapeType)
 {
     this->type = ClipType::COPY;
-    this->xml = xml; //update the clipboard with the new xml data
+    this->xml = xml; // update the clipboard with the new xml data
+    this->shapeType = shapeType;
 }
 
-std::string ClipBoard::pasteClip()
+std::pair<std::string, ShapeType> ClipBoard::pasteClip()
 {
-    if(this->type == ClipType::NONE)
-        return "";
-    else
-        return this->xml;   //return the xml data
+    return {this->xml, this->shapeType}; // return the xml data and shape type
 }
 
 void ClipBoard::clearClip()
 {
     this->type = ClipType::NONE;
-    this->xml = ""; //clear the clipboard data
+    this->xml = ""; // clear the clipboard data
+    this->shapeType = ShapeType::Unknown;
 }

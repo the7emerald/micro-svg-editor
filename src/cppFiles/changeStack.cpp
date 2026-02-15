@@ -1,20 +1,23 @@
 #include "changeStack.h"
-#include <iostream>
-Change::Change(std::string before, std::string after, int index, ChangeType type)
+
+#include "shapeEnums.h"
+
+Change::Change(std::string before, std::string after, int index, ChangeType type, ShapeType shapeType)
 {
     this->before = before;
     this->after = after;
-    this->index= index;
+    this->index = index;
     this->type = type;
+    this->shapeType = shapeType;
 }
+
 ChangesStack::ChangesStack() {}
-void ChangesStack::addChange(std::string before, std::string after,  int index, ChangeType type)
+
+void ChangesStack::addChange(std::string before, std::string after, int index, ChangeType type, ShapeType shapeType)
 {
-    if(before == after)
+    if (before == after && type == ChangeType::Edit) //avoid redudnat changes
         return;
-    std::cout<<"aded change"<<std::endl;
-    std::cout<<"from "<<before<<" to "<<after<<std::endl;
-    undoStack.push(Change(before,after,index,type));
+    undoStack.push(Change(before, after, index, type, shapeType));
     while (!redoStack.empty())
     {
         redoStack.pop();
@@ -33,26 +36,26 @@ void ChangesStack::clearStacks()
     }
 }
 
-std::tuple<int, std::string, std::string, ChangeType> ChangesStack::undo()
+std::tuple<int, std::string, ChangeType, ShapeType> ChangesStack::undo()
 {
     if (undoStack.empty())
-        return {-1,"","",ChangeType::None};
-    std::cout<<"undo change"<<std::endl;
-    std::cout<<"undoing from "<<undoStack.top().before<<" to "<<undoStack.top().after<<std::endl;
+        return {-1, "", ChangeType::None, ShapeType::Unknown};
     Change change = undoStack.top();
     undoStack.pop();
     redoStack.push(change);
-    return {change.index, change.before,change.after,change.type};
+    if (change.type == ChangeType::Delete) //invert the change type for undo
+        return {change.index, change.before, ChangeType::Create, change.shapeType};
+    if (change.type == ChangeType::Create)
+        return {change.index, change.before, ChangeType::Delete, change.shapeType};
+    return {change.index, change.before, change.type, change.shapeType}; //go to the before state
 }
 
-std::tuple<int, std::string, std::string, ChangeType> ChangesStack::redo()
+std::tuple<int, std::string, ChangeType, ShapeType> ChangesStack::redo()
 {
     if (redoStack.empty())
-        return {-1,"","",ChangeType::None};
-    std::cout<<"redo change"<<std::endl;
-    std::cout<<"redoing from "<<redoStack.top().before<<" to "<<redoStack.top().after<<std::endl;
+        return {-1, "", ChangeType::None, ShapeType::Unknown};
     Change change = redoStack.top();
     redoStack.pop();
     undoStack.push(change);
-    return {change.index, change.after,change.before,change.type};
+    return {change.index, change.after, change.type, change.shapeType}; //redo means going to the after state
 }
