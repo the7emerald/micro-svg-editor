@@ -1,6 +1,7 @@
 # Micro SVG Editor
 
 ## How to run the project
+### Using Shell Script
 1. Make the run script executable:
    ```bash
    chmod +x run.sh
@@ -9,10 +10,33 @@
    ```bash
    ./run.sh
    ```
-
-3. Run the project in debug mode:
+### Directly using Cmake Commands
+1. Create a build directory and navigate into it:
    ```bash
-   ./run.sh true
+   mkdir build
+   cd build
+   ```
+2. Run CMake to configure the project:
+   ```bash
+   cmake ..
+   ```
+3. Build the project:
+   ```bash
+   cmake --build .
+   ```
+4. Run the project:
+   ```bash
+   ./MicroSVGEditor
+   ```
+
+### Using CMake - Method 2
+1. Run CMake to configure and build the project in one step:
+   ```bash
+   cmake -S . -B build && cmake --build build
+   ```
+2. Run the project:
+   ```bash
+   ./build/MicroSVGEditor
    ```
 ## Using the editor
 - First create a new canvas or open an file to be able to use the editor

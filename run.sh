@@ -1,16 +1,9 @@
 #!/usr/bin/env bash
 set -e
-debugMode=$1
-
 APP=MicroSVGEditor
+BUILD_DIR=build
 
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --parallel $(nproc)
+cmake -S . -B build
+cmake --build build --parallel
 
-if [ "$debugMode" = true ]; then
-echo "Running in debug mode"
-gdb -tui ./build/$APP
-else 
-echo "Running in normal mode"
-./build/$APP
-fi
+./$BUILD_DIR/$APP
