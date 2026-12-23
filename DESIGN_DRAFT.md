@@ -1,4 +1,8 @@
-# Project structure
+# Original design and development notes
+
+These notes were written during development and include intermediate decisions and outdated TODOs. See [README.md](README.md) for the current feature set, architecture overview, setup, and limitations.
+
+## Project structure
 - main.cpp: entry point of the application, sets up the main window and starts the event loop
 - mainWindow.cpp: implementation of the MainWindow class, which is the main application window
 - menuBar.cpp: implementation of the MenuBar class, which creates the menu bar with buttons and emits signals whenever a button is pressed
